@@ -1,0 +1,44 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Encryption"
+        - name: "description"
+          value: "Encrypts plaintext using AES in CBC mode"
+      properties:
+        algorithm: "AES-CBC"
+        keySize: "128"
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Encrypt"
+            - name: "description"
+              value: "Performs AES-CBC encryption on a plaintext block"
+          properties:
+            mode: "CBC"
+    signature:
+      fqn: "aes_encrypt_cbc"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Decryption"
+        - name: "description"
+          value: "Decrypts ciphertext using AES in CBC mode"
+      properties:
+        algorithm: "AES-CBC"
+        keySize: "128"
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Decrypt"
+            - name: "description"
+              value: "Performs AES-CBC decryption on a ciphertext block"
+          properties:
+            mode: "CBC"
+    signature:
+      fqn: "aes_decrypt_cbc"
