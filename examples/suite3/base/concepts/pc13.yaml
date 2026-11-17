@@ -1,0 +1,38 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Replacement"
+        - name: "description"
+          value: "Replaces a value in the data"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Replace"
+            - name: "description"
+              value: "Replaces a name with a placeholder"
+          properties: {}
+    signature:
+      fqn: "message.replace"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Distribution"
+        - name: "description"
+          value: "Sends data to a remote endpoint over HTTP"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Distribute"
+            - name: "description"
+              value: "Uploads data via an HTTP POST request"
+          properties: {}
+    signature:
+      fqn: "requests.post"

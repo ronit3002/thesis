@@ -1,0 +1,11 @@
+.gradle/
+.idea/
+build/
+bin/
+examples/*/results/
+examples/*/cases/
+examples/*/concepts/
+examples/*/policies/
+examples/*/manifest.tsv
+examples/javatest/
+DS_Store\n.kotlin/\n

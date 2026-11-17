@@ -1,0 +1,57 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Encryption"
+        - name: "description"
+          value: "Encrypts a message with Fernet"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Encrypt"
+            - name: "description"
+              value: "Encrypts a message with Fernet"
+          properties: {}
+    signature:
+      fqn: "fernet.encrypt"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Decryption"
+        - name: "description"
+          value: "Decrypts a Fernet token back to plaintext"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Decrypt"
+            - name: "description"
+              value: "Decrypts a Fernet token back to plaintext"
+          properties: {}
+    signature:
+      fqn: "fernet.decrypt"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Distribution"
+        - name: "description"
+          value: "Uploads data via an HTTP POST request"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Distribute"
+            - name: "description"
+              value: "Uploads data via an HTTP POST request"
+          properties: {}
+    signature:
+      fqn: "requests.post"

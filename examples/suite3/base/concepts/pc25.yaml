@@ -1,0 +1,38 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "MultiPartyComputation"
+        - name: "description"
+          value: "Computes a sum with secure multi-party computation"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "MpcCompute"
+            - name: "description"
+              value: "Computes the sum without revealing the inputs"
+          properties: {}
+    signature:
+      fqn: "mpc.sum"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Handover"
+        - name: "description"
+          value: "Hands data to a requesting party over HTTP"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "ServeData"
+            - name: "description"
+              value: "Sends data to the requester"
+          properties: {}
+    signature:
+      fqn: "requests.post"

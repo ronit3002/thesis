@@ -1,0 +1,57 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ConsentCheck"
+        - name: "description"
+          value: "Checks that the user gave consent"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckConsent"
+            - name: "description"
+              value: "Checks that the user gave consent"
+          properties: {}
+    signature:
+      fqn: "check_consent"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ConsentLibrary"
+        - name: "description"
+          value: "Checks consent through a library"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckConsent"
+            - name: "description"
+              value: "Checks consent through a library"
+          properties: {}
+    signature:
+      fqn: "consent.verify"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Distribution"
+        - name: "description"
+          value: "Uploads data via an HTTP POST request"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Distribute"
+            - name: "description"
+              value: "Uploads data via an HTTP POST request"
+          properties: {}
+    signature:
+      fqn: "requests.post"

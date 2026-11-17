@@ -146,3 +146,76 @@ To build uc-odrl against not-yet-released `cpg` changes:
    `cpg = "pr2913-local-SNAPSHOT"`).
 3. Build/run as normal, then revert the version bump once done (don't commit a
    local-only version pin).
+
+###Changes made
+
+### Options
+| Option | Purpose |
+|---|---|
+| `<folder>` | Source folder (or file) to analyse. |
+| `--concepts-yaml <file>` | Labels for the code (see below). |
+| `--policy-file <file>` | Policy to validate. Repeatable. |
+| `--verbose` | Also print the parsed policy (`PARSED`), the plan (`PLAN`, one line per part and check) and the CPG summary. |
+| `--trace` | Print the concrete values at each stage: uses and sinks found, binding result, reachability results, guard and data-flow findings. |
+| `--dump-eog` | Print the execution order graph. |
+| `--dump-calls` | Print every call with file, region (`l:c-l:c`), name, labels and arguments. Use it to write `location` and `signature` matchers. |
+| `--dump-decorators` | Print every function with its decorators. |
+
+## Source layout
+
+| Part | Role |
+|---|---|
+| `Main.kt` | CLI, builds the CPG, loads labels, prints results |
+| `parser/ODRLParser.kt` | policy JSON to typed objects (repeated top-level keys, such as two `permission` entries, are merged) |
+| `registry/RegistryV2.kt` | classes for the registry YAML, loader, validation, term normalisation |
+| `resources/registry-v2.yaml` | the registry: operations, sink groups, actions, left operands, operators, artifact states, inverse operations, aliases, policy classes |
+| `Decompose.kt` | policy to list of planned checks, using the registry |
+| `Runner.kt` | runs the planned checks and combines the verdicts |
+| `Findings.kt` | findings and verdicts |
+| `checks/FollowingOp.kt` | following operation check (EOG, forwards) |
+| `checks/PrecedingOp.kt` | preceding operation check (DFG, backwards), including inverse operations |
+| `checks/DominatingGuard.kt` | dominating guard check (EOG, backwards), including the guard-effect rule and reading the compared values from the code (`codeBounds`) |
+| `checks/ValueCompare.kt` | comparison of policy values with values in the code (intervals, sets, conversions) |
+| `checks/Common.kt` | shared helpers: loop-safe reachability over the EOG (`eogReach`), binding of sinks to the policy's asset (`bindToAsset`, `carriesAsset`) |
+| `checks/CpgDump.kt` | the dump options (`--dump-eog`, `--dump-calls`, `--dump-decorators`) |
+
+## Tests
+
+All suites live in `examples/` and need the policy folder (the IDS example policies pc1 to pc25).
+Both suites generate their cases first, because the labels contain absolute paths.
+
+```bash
+# suite3: one case per check behaviour (policies, loops, inverse ops, guard effect, decorators)
+cd examples/suite3
+python3 make_suite.py <policy-dir>
+THESIS_DIR=<repo> POLICY_DIR=<policy-dir> bash run_suite.sh            # all groups
+THESIS_DIR=<repo> POLICY_DIR=<policy-dir> bash run_suite.sh loops-guard # one group
+ 
+# servertest: mutations of a real program (server.py) with known verdicts
+cd examples/servertest
+python3 make_server_suite.py
+THESIS_DIR=<repo> POLICY_DIR=<policy-dir> bash run_suite.sh server-mutants
+THESIS_DIR=<repo> POLICY_DIR=<policy-dir> bash run_suite.sh server-policies   # all policies, recorded
+```
+
+## Known limitations
+
+Each limit has a test case in the suite. The case is marked `known-gap` in the manifest, so the
+suite reports it as a known gap and not as a failure.
+
+- **Loop-carried data flow.** Loops and recursion are handled for `following_op` and
+  `dominating_guard`. `preceding_op` does not handle data that changes in a loop. Case:
+  `p_loop_carried_value` (group `loops-dataflow`, policy pc14: the value is hashed, a loop changes
+  it, then it is sent). The tool reports VIOLATED, expected SATISFIED. The control
+  `p_upper_noloop` (same code without the loop) is correct.
+- **A literal counts as a non-anonymised source.** Case: `p_concat_noloop` (group
+  `loops-dataflow`, policy pc14: the hashed value is changed with `payload + "x"`, no loop). The
+  tool reports VIOLATED, expected SATISFIED.
+- **Guards implemented as Python decorators** are not part of the execution order graph and are
+  not seen. Case: `deco_decorator_guard` (group `decorators`, policy pc23). The tool reports
+  VIOLATED, expected SATISFIED.
+- **A guard in a caller of the function that contains the sink** is not seen. Case:
+  `deco_guard_at_call_site` (group `decorators`, policy pc23: `if check_consent(user):
+  send_data()`, the `post` is inside `send_data`). The tool reports VIOLATED, expected SATISFIED.
+- **A guard counts if its result is used or the guard stops the request.** A result that is used
+  but does not influence the handover is not detected. Test case: see below.

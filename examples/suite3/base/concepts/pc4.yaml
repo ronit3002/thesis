@@ -1,0 +1,38 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "RoleCheck"
+        - name: "description"
+          value: "Returns the role of the requesting user"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckRole"
+            - name: "description"
+              value: "Reads the role of the user"
+          properties: {}
+    signature:
+      fqn: "auth.role"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Handover"
+        - name: "description"
+          value: "Hands data to a requesting party over HTTP"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "ServeData"
+            - name: "description"
+              value: "Sends data to the requester"
+          properties: {}
+    signature:
+      fqn: "requests.post"

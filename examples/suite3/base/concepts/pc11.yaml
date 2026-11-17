@@ -1,0 +1,57 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageCounter"
+        - name: "description"
+          value: "Reads how often the data was used"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckCount"
+            - name: "description"
+              value: "Reads the usage counter"
+          properties: {}
+    signature:
+      fqn: "usage.get"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageCounterUpdate"
+        - name: "description"
+          value: "Increments the usage counter"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "IncrementCounter"
+            - name: "description"
+              value: "Increments the usage counter"
+          properties: {}
+    signature:
+      fqn: "usage.update"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Distribution"
+        - name: "description"
+          value: "Sends data to a remote endpoint over HTTP"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Distribute"
+            - name: "description"
+              value: "Uploads data via an HTTP POST request"
+          properties: {}
+    signature:
+      fqn: "requests.post"

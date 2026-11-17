@@ -1,0 +1,500 @@
+version: 2
+
+operations:
+  ServeData:       {kind: sink,       description: "Generic handover of data to a requesting party (response, return value)"}
+  Send:            {kind: sink,       description: "Sends data over a channel (socket, message queue, HTTP response)"}
+  Read:            {kind: sink,       description: "Gives a party read access to the data"}
+  Distribute:      {kind: sink,       description: "Forwards or uploads data to a third party, e.g. HTTP POST"}
+  Display:         {kind: sink,       description: "Shows data to a user (UI, print, console)"}
+  Store:           {kind: sink,       description: "Persists the data (file write, database insert)"}
+  Process:         {kind: sink,       description: "Computes on or derives from the data"}
+
+  Receive:         {kind: source,     description: "Data enters the code from outside (socket receive, request, read of the protected asset)"}
+
+  Encrypt:         {kind: transform,  description: "Encrypts the data"}
+  Decrypt:         {kind: transform,  description: "Restores plaintext from encrypted data" }
+  Anonymize:       {kind: transform,  description: "Removes or masks identifying information"}
+  Replace:         {kind: transform,  description: "Replaces a field with a given value"}
+  Hash:            {kind: transform,  description: "Replaces a value with its hash"}
+  Shuffle:         {kind: transform,  description: "Replaces a value with an anagram of it"}
+  Add:             {kind: transform,  description: "Adds a given value to a numeric field"}
+  Multiply:        {kind: transform,  description: "Multiplies a numeric field by a given value"}
+  Divide:          {kind: transform,  description: "Divides a numeric field by a given value"}
+  Aggregate:       {kind: transform,  description: "Merges data into another dataset so it is not distinguishable"}
+  MpcCompute:      {kind: transform,  description: "Applies a secure multi-party computation function (e.g. SUM)"}
+
+  CheckConsumer:       {kind: guard,  description: "Checks the identity of the receiving party"}
+  CheckUser:           {kind: guard,  description: "Checks the requesting user, membership or site"}
+  CheckRole:           {kind: guard,  description: "Checks the role of the requesting user"}
+  CheckConnector:      {kind: guard,  description: "Checks which connector the request comes from"}
+  CheckApplication:    {kind: guard,  description: "Checks which application requests the data"}
+  CheckSystem:         {kind: guard,  description: "Checks the execution system or device of the consumer"}
+  CheckSecurityLevel:  {kind: guard,  description: "Checks the security level or certification of the consumer"}
+  CheckPurpose:        {kind: guard,  description: "Checks the declared purpose of the request"}
+  CheckLocation:       {kind: guard,  description: "Checks the geographic location of the consumer"}
+  CheckDateTime:       {kind: guard,  description: "Reads the current time to compare with an allowed time or interval"}
+  CheckElapsedTime:    {kind: guard,  description: "Checks elapsed time since an event, e.g. since the contract start"}
+  CheckCount:          {kind: guard,  description: "Checks how often the data was already used"}
+  CheckQuantity:       {kind: guard,  description: "Checks a quantity limit (amount of data or requests)"}
+  CheckRecurrence:     {kind: guard,  description: "Checks how often the action recurred in a period"}
+  CheckPayment:        {kind: guard,  description: "Checks that a payment has been made"}
+  CheckConsent:        {kind: guard,  description: "Checks that consent was obtained"}
+  CheckEvent:          {kind: guard,  description: "Checks that a named event is currently happening"}
+  CheckState:          {kind: guard,  description: "Checks an external boolean state, e.g. contract not expired"}
+  CheckClassification: {kind: guard,  description: "Checks the classification or concept of the data"}
+  IncrementCounter:    {kind: guard,  description: "Increases the usage counter before data is handed out"}
+
+  Delete:          {kind: obligation, description: "Deletes the data"}
+  Log:             {kind: obligation, description: "Writes a log entry about the use"}
+  Notify:          {kind: obligation, description: "Notifies a party about the use"}
+  TrackProvenance: {kind: obligation, description: "Records provenance of the use"}
+  AttachPolicy:    {kind: obligation, description: "Attaches the policy to forwarded data"}
+
+sink_groups:
+  use:        [ServeData, Send, Read, Distribute, Display, Store, Process]
+  distribute: [Send, ServeData, Distribute]
+  read:       [Read, ServeData]
+  display:    [Display, ServeData]
+  print:      [Display, ServeData]
+  execute:    [ServeData]
+  derive:     [ServeData, Send, Read, Distribute, Process]
+  grant_use:  [ServeData]
+  store:      [Store]
+  process:    [Process]
+
+
+actions:
+  odrl:use:      {source: odrl-core, sink_group: use}
+  odrl:display:  {source: odrl-core, sink_group: display}
+  odrl:print:    {source: odrl-core, sink_group: print}
+  odrl:execute:  {source: odrl-core, sink_group: execute}
+  odrl:derive:   {source: odrl-core, sink_group: derive}
+  odrl:compensate:
+    source: odrl-core
+    duty_side: both
+    duty:
+      default_timing: before_use
+      before_use: {pattern: dominating_guard, guard: CheckPayment}
+  odrl:obtainConsent:
+    source: odrl-core
+    duty_side: both
+    duty:
+      default_timing: before_use
+      before_use: {pattern: dominating_guard, guard: CheckConsent}
+
+  idsc:READ:
+    source: ids
+    included_in: [odrl:use]
+    sink_group: read
+    duty_side: provider
+  idsc:DISTRIBUTE:
+    source: ids
+    included_in: [odrl:use]
+    sink_group: distribute
+    duty_side: consumer
+  idsc:GRANT_USE:
+    source: ids
+    included_in: [odrl:use]
+    sink_group: grant_use
+    duty_side: consumer
+  idsc:NEXT_POLICY:
+    source: ids
+    included_in: [idsc:DISTRIBUTE]
+    sink_group: distribute
+    duty_side: consumer
+    duty:
+      default_timing: after_use
+      after_use: {pattern: following_op, required: [AttachPolicy]}
+
+  idsc:ANONYMIZE:
+    source: ids
+    included_in: [odrl:use]
+    duty_side: provider
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [Anonymize]}
+  idsc:ENCRYPT:
+    source: ids
+    included_in: [odrl:use]
+    duty_side: provider
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [Encrypt]}
+  idsc:REPLACE:
+    source: ids
+    duty_side: both
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [Replace]}
+  idsc:HASH:
+    source: ids
+    duty_side: both
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [Hash]}
+  idsc:SHUFFLE:
+    source: ids
+    duty_side: both
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [Shuffle]}
+  idsc:ADD:
+    source: ids
+    duty_side: both
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [Add]}
+  idsc:MULTIPLY:
+    source: ids
+    duty_side: both
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [Multiply]}
+  idsc:DIVIDE:
+    source: ids
+    duty_side: both
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [Divide]}
+  idsc:AGGREGATE_BY_PROVIDER:
+    source: ids
+    included_in: [idsc:AGGREGATE_BY_CONSUMER]
+    duty_side: provider
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [Aggregate]}
+  idsc:AGGREGATE_BY_CONSUMER:
+    source: ids
+    included_in: [odrl:use]
+    duty_side: consumer
+    duty:
+      default_timing: after_use
+      after_use: {pattern: following_op, required: [Aggregate]}
+  idsc:MPC:
+    source: odrl-profile        # not in the Action.ttl we have; used by the pc25 examples
+    duty_side: provider
+    duty:
+      default_timing: before_use
+      before_use: {pattern: preceding_op, required: [MpcCompute]}
+
+  idsc:DELETE:
+    source: ids
+    included_in: [odrl:use]
+    duty_side: consumer
+    duty:
+      default_timing: after_use
+      after_use: {pattern: following_op, required: [Delete]}
+  idsc:LOG:
+    source: ids
+    included_in: [odrl:use]
+    duty_side: consumer
+    duty:
+      default_timing: after_use
+      after_use: {pattern: following_op, required: [Log]}
+  idsc:NOTIFY:
+    source: ids
+    included_in: [idsc:LOG]
+    duty_side: both
+    duty:
+      default_timing: after_use
+      after_use: {pattern: following_op, required: [Notify]}
+  idsc:TRACK_PROVENANCE:
+    source: ids
+    included_in: [idsc:NOTIFY]
+    duty_side: consumer
+    duty:
+      default_timing: after_use
+      after_use: {pattern: following_op, required: [TrackProvenance]}
+  idsc:INCREMENT_COUNTER:
+    source: ids
+    duty_side: both
+    duty:
+      default_timing: before_use
+      before_use: {pattern: dominating_guard, guard: IncrementCounter}
+
+
+left_operands:
+  idsc:DATE_TIME:
+    source: ids
+    value_kind: datetime
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckDateTime, compare: true}]}
+    positions:
+      duty_action_refinement: {kind: parameter, note: "deadline of the duty, e.g. delete before date"}
+  idsc:POLICY_EVALUATION_TIME:
+    source: ids
+    value_kind: datetime
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckDateTime, compare: true}]}
+  idsc:ELAPSED_TIME:
+    source: ids
+    value_kind: duration
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckElapsedTime, compare: true}], note: "provider can only gate; cannot enforce expiry after handover"}
+    positions:
+      duty_action_refinement: {kind: parameter}
+  idsc:DELAY:
+    source: ids
+    value_kind: duration
+    default: {kind: parameter, note: "delay of a duty; not statically checkable"}
+
+  idsc:COUNT:
+    source: ids
+    value_kind: number
+    default:
+      kind: guard
+      checks:
+        - {pattern: dominating_guard, guard: CheckCount, compare: true}
+        - {pattern: dominating_guard, guard: IncrementCounter}
+  idsc:QUANTITY:
+    source: ids
+    value_kind: number
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckQuantity, compare: true}]}
+  idsc:RECURRENCE_RATE:
+    source: ids
+    value_kind: number
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckRecurrence, compare: true}]}
+
+  idsc:PAYMENT:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckPayment}]}
+  odrl:payAmount:
+    source: odrl-core
+    value_kind: decimal
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckPayment}]}
+    positions:
+      duty_action_refinement: {kind: parameter, note: "amount of the compensate duty"}
+
+  idsc:ROLE:
+    source: ids
+    value_kind: string
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckRole, compare: true}]}
+  idsc:USER:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckUser}]}
+  idsc:CONNECTOR:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckConnector}]}
+  idsc:APPLICATION:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckApplication}]}
+  idsc:SYSTEM:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckSystem}]}
+  idsc:SYSTEM_DEVICE:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckSystem}]}
+    positions:
+      duty_action_refinement: {kind: parameter, note: "target device of a duty, e.g. clearing house for log"}
+  idsc:SECURITY_LEVEL:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckSecurityLevel}]}
+  idsc:PURPOSE:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckPurpose}]}
+  idsc:ABSOLUTE_SPATIAL_POSITION:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckLocation}]}
+
+  idsc:EVENT:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckEvent}]}
+    positions:
+      duty_constraint:
+        kind: timing
+        timing_values: {"odrl:policyUsage": before_use}
+  idsc:STATE:
+    source: ids
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckState}]}
+
+  idsc:ARTIFACT_STATE:
+    source: ids
+    default:
+      kind: guard
+      checks: [{pattern: preceding_op, required_from_value: artifact_state}]
+  skos:concept:
+    source: external            # data classification; no IDS left operand exists
+    value_kind: string
+    default: {kind: guard, checks: [{pattern: dominating_guard, guard: CheckClassification, compare: true}]}
+
+  idsc:JSON_PATH:         {source: ids, default: {kind: parameter}}
+  idsc:XPATH:             {source: ids, default: {kind: parameter}}
+  idsc:PATH:              {source: ids, default: {kind: parameter}}
+  idsc:REPLACE_WITH:      {source: ids, default: {kind: parameter}}
+  idsc:OPERAND:           {source: ids, default: {kind: parameter}}
+  idsc:HASH_ALGORITHM:    {source: ids, default: {kind: parameter}}
+  idsc:LOG_LEVEL:         {source: ids, default: {kind: parameter}}
+  idsc:NOTIFICATION_LEVEL: {source: ids, default: {kind: parameter}}
+  idsc:ENDPOINT:          {source: ids, default: {kind: parameter}}
+  idsc:RECIPIENT:         {source: ids, default: {kind: parameter}}
+  idsc:MPC_FUNCTION:      {source: odrl-profile, default: {kind: parameter}}
+  idsc:QUERY:             {source: odrl-profile, default: {kind: parameter}}
+
+operators:
+  idsc:EQUALS:          {family: equality}
+  idsc:SAME_AS:         {family: equality}
+  idsc:NOT:             {family: equality}
+  odrl:eq:              {family: equality}
+  odrl:neq:             {family: equality}
+  idsc:GT:              {family: numeric}
+  idsc:GTEQ:            {family: numeric}
+  idsc:LT:              {family: numeric}
+  idsc:LTEQ:            {family: numeric}
+  odrl:gt:              {family: numeric}
+  odrl:gteq:            {family: numeric}
+  odrl:lt:              {family: numeric}
+  odrl:lteq:            {family: numeric}
+  idsc:IN:              {family: set}
+  odrl:isAnyOf:         {family: set}
+  odrl:isPartOf:        {family: set}
+  odrl:isAllOf:         {family: set}
+  odrl:isNoneOf:        {family: set}
+  idsc:STRING_EQ:       {family: string}
+  idsc:STRING_CONTAINS: {family: string}
+  idsc:STRING_IS_CONTAINED: {family: string}
+  idsc:MATCHES:         {family: string}
+  idsc:AFTER:           {family: temporal}
+  idsc:BEFORE:          {family: temporal}
+  idsc:CONTAINS:        {family: temporal}
+  idsc:TEMPORAL_DISJOINT: {family: temporal}
+  idsc:DURING:          {family: temporal}
+  idsc:TEMPORAL_EQUALS: {family: temporal}
+  idsc:FINISHED_BY:     {family: temporal}
+  idsc:FINISHES:        {family: temporal}
+  idsc:MEETS:           {family: temporal}
+  idsc:MET_BY:          {family: temporal}
+  idsc:OVERLAPS:        {family: temporal}
+  idsc:OVERLAPPED_BY:   {family: temporal}
+  idsc:STARTS:          {family: temporal}
+  idsc:STARTED_BY:      {family: temporal}
+  idsc:DURATION_EQ:     {family: duration}
+  idsc:LONGER:          {family: duration}
+  idsc:LONGER_EQ:       {family: duration}
+  idsc:SHORTER:         {family: duration}
+  idsc:SHORTER_EQ:      {family: duration}
+  idsc:COVERED_BY:      {family: spatial}
+  idsc:COVERS:          {family: spatial}
+  idsc:INSIDE:          {family: spatial}
+  idsc:SPATIAL_CONTAINS: {family: spatial}
+  idsc:SPATIAL_EQUALS:  {family: spatial}
+  idsc:SPATIAL_OVERLAP: {family: spatial}
+  idsc:SPATIAL_MEET:    {family: spatial}
+  idsc:DISJOINT:        {family: spatial}
+  idsc:MEMBER_OF:       {family: organisation}
+  idsc:HAS_MEMBERSHIP:  {family: organisation}
+  idsc:HAS_SITE:        {family: organisation}
+  idsc:HAS_STATE:       {family: state}
+  idsc:INSIDE_NETWORK:  {family: network}
+  idsc:DEFINES_AS:      {family: assignment}
+
+inverse_ops:
+  Encrypt: [Decrypt]
+
+artifact_states:
+  idsc:ENCRYPTED:     {op: Encrypt}
+  idsc:ANONYMIZED:    {op: Anonymize}
+  idsc:PSEUDONYMIZED: {op: Anonymize, note: "TODO: separate Pseudonymize operation?"}
+  idsc:COMBINED:      {op: null,      note: "no single operation; reported UNSUPPORTED"}
+
+value_sets:
+  idsc:LOG_LEVEL: [ON_DENY, ON_ALLOW, ON_DUTY_EXERCISED, ON_ACTION_OPERATED]   # from LeftOperand.ttl comment
+  idsc:NOTIFICATION_LEVEL: [ON_DENY, ON_ALLOW, ON_DUTY_EXERCISED, ON_ACTION_OPERATED]
+
+
+rule_parts:
+  assignee:
+    enabled: false
+    checks: [{pattern: dominating_guard, guard: CheckConsumer, compare: true}]
+  target:
+    enabled: false
+    note: "binds the source data; no check of its own"
+
+
+aliases:
+  actions:
+    inform: idsc:NOTIFY
+    "idsc:log": idsc:LOG
+  left_operands:
+    "ids:artifact_state": idsc:ARTIFACT_STATE
+    "vcard:hasRole": idsc:ROLE
+    spatial: idsc:ABSOLUTE_SPATIAL_POSITION     # approxixmation: odrl:spatial is broader
+  operators: {}
+
+# --- Policy classes (UsagePolicyClass.ttl) ---------------------------------------------------
+# Used as tests: decomposing the example policy must give exactly these parts.
+policy_classes:
+  idsc:ALLOW_DATA_USAGE:
+    pc: pc1
+    expect: {actions: [odrl:use, idsc:DISTRIBUTE], constraints: [], duties: [], parts: [assignee]}
+  idsc:CONNECTOR_RESTRICTED_DATA_USAGE:
+    pc: null
+    expect: {actions: [odrl:use], constraints: [idsc:CONNECTOR], duties: []}
+  idsc:APPLICATION_RESTRICTED_DATA_USAGE:
+    pc: null
+    expect: {actions: [odrl:use], constraints: [idsc:APPLICATION, idsc:SYSTEM], duties: []}
+  idsc:INTERVAL_RESTRICTED_DATA_USAGE:
+    pc: pc9
+    expect: {actions: [odrl:use], constraints: [idsc:DATE_TIME, idsc:DATE_TIME], duties: []}
+  idsc:DURATION_RESTRICTED_DATA_USAGE:
+    pc: pc10
+    expect: {actions: [odrl:use], constraints: [idsc:ELAPSED_TIME], duties: []}
+  idsc:LOCATION_RESTRICTED_DATA_USAGE:
+    pc: null
+    expect: {actions: [odrl:use], constraints: [idsc:ABSOLUTE_SPATIAL_POSITION], duties: []}
+  idsc:PREPATUAL_DATA_SALE:
+    pc: pc19
+    expect: {actions: [idsc:READ, odrl:use], constraints: [], duties: [odrl:compensate]}
+  idsc:DATA_RENTAL:
+    pc: pc20
+    expect: {actions: [idsc:READ, odrl:use], constraints: [], duties: [odrl:compensate]}
+  idsc:ROLE_RESTRICTED_DATA_USAGE:
+    pc: pc4
+    expect: {actions: [odrl:execute, odrl:display], constraints: [idsc:ROLE], duties: []}
+  idsc:PURPOSE_RESTRICTED_DATA_USAGE:
+    pc: null
+    expect: {actions: [odrl:use], constraints: [idsc:PURPOSE], duties: []}
+  idsc:EVENT_RESTRICTED_DATA_USAGE:
+    pc: null
+    expect: {actions: [odrl:use], constraints: [idsc:EVENT], duties: []}
+  idsc:RESTRICTED_NUMBER_OF_USAGES:
+    pc: pc11
+    expect: {actions: [odrl:use], constraints: [idsc:COUNT], duties: []}
+  idsc:SECURITY_LEVEL_RESTRICTED_POLICY:
+    pc: null                      # pc8 in the example set, not among your 16
+    expect: {actions: [odrl:derive, odrl:display], constraints: [idsc:SECURITY_LEVEL], duties: []}
+  idsc:USE_DATA_AND_DELETE_AFTER:
+    pc: pc12
+    expect: {actions: [odrl:use], constraints: [], duties: [idsc:DELETE]}
+  idsc:MODIFY_DATA_IN_TRANSIT:
+    pc: pc13
+    expect: {actions: [odrl:use], constraints: [], duties: [idsc:REPLACE]}
+  idsc:MODIFY_DATA_IN_REST:
+    pc: pc14
+    expect: {actions: [], constraints: [], duties: [idsc:ANONYMIZE]}
+  idsc:LOCAL_LOGGING:
+    pc: pc15
+    expect: {actions: [odrl:use], constraints: [], duties: [idsc:LOG]}
+  idsc:REMOTE_NOTIFICATION:
+    pc: pc16
+    expect: {actions: [odrl:use], constraints: [], duties: [idsc:NOTIFY]}
+  idsc:ATTACH_POLICY_FOR_THIRD_PARTY:
+    pc: null
+    expect: {actions: [idsc:DISTRIBUTE], constraints: [], duties: [idsc:NEXT_POLICY]}
+  idsc:DISTRIBUTE_ONLY_IF_ENCRYPTED:
+    pc: pc18
+    expect: {actions: [idsc:DISTRIBUTE], constraints: [idsc:ARTIFACT_STATE], duties: []}
+  idsc:STATE_RESTRICTED_POLICY:
+    pc: null
+    expect: {actions: [odrl:use], constraints: [idsc:STATE], duties: []}
+  custom:CONSENT:
+    pc: pc23
+    expect: {actions: [odrl:use], constraints: [], duties: [odrl:obtainConsent]}
+  custom:DATA_CLASSIFICATION:
+    pc: pc24
+    expect: {actions: [odrl:use], constraints: [skos:concept], duties: []}
+  custom:ANONYMIZE_WITH_MPC:
+    pc: pc25
+    expect: {actions: [idsc:READ], constraints: [], duties: [idsc:MPC]}
+
+verdict_combination:
+  - "any part VIOLATED -> policy VIOLATED"
+  - "else any part UNDECIDABLE or UNSUPPORTED -> policy UNDECIDABLE (unsupported parts are listed)"
+  - "else any part SATISFIED -> policy SATISFIED"
+  - "else (all parts NOT_APPLICABLE) -> policy NOT_APPLICABLE"

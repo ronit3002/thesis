@@ -5,40 +5,38 @@ concepts:
         - name: "conceptName"
           value: "Encryption"
         - name: "description"
-          value: "Encrypts plaintext using AES in CBC mode"
+          value: "Encrypts plaintext using Fernet (AES-CBC + HMAC)"
       properties:
-        algorithm: "AES-CBC"
-        keySize: "128"
+        algorithm: "Fernet"
       operations:
         - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
           constructorArguments:
             - name: "operationName"
               value: "Encrypt"
             - name: "description"
-              value: "Performs AES-CBC encryption on a plaintext block"
-          properties:
-            mode: "CBC"
-    signature:
-      fqn: "aes_encrypt_cbc"
+              value: "Performs Fernet symmetric encryption on a message"
+          properties: {}
+    location:
+      file: "examples/python/main.py"
+      region: "9:15-9:47"
+      type: "de.fraunhofer.aisec.cpg.graph.expressions.Call"
 
   - concept:
       name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
       constructorArguments:
         - name: "conceptName"
-          value: "Decryption"
+          value: "Distribution"
         - name: "description"
-          value: "Decrypts ciphertext using AES in CBC mode"
+          value: "Sends data to a remote endpoint over HTTP"
       properties:
-        algorithm: "AES-CBC"
-        keySize: "128"
+        protocol: "HTTP"
       operations:
         - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
           constructorArguments:
             - name: "operationName"
-              value: "Decrypt"
+              value: "Distribute"
             - name: "description"
-              value: "Performs AES-CBC decryption on a ciphertext block"
-          properties:
-            mode: "CBC"
+              value: "Uploads data via an HTTP POST request"
+          properties: {}
     signature:
-      fqn: "aes_decrypt_cbc"
+      fqn: "requests.post"
