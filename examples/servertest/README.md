@@ -1,6 +1,5 @@
 # server.py test pack
 
-    unzip servertest.zip && cd servertest
     python3 make_server_suite.py          # writes cases/, concepts/, manifest.tsv (uses this folder's absolute path)
     THESIS_DIR=~/Desktop/thesis POLICY_DIR=~/Desktop/analysis/policies bash run_suite.sh server-mutants
     THESIS_DIR=~/Desktop/thesis POLICY_DIR=~/Desktop/analysis/policies bash run_suite.sh server-policies

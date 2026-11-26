@@ -1,0 +1,270 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FtpFile"
+        - name: "description"
+          value: "Looks up the file the FTP command works on"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Looks up the file the FTP command works on"
+          properties: 
+            asset: "http://example.com/ids/data/ftp-file"
+    signature:
+      fqn: "session.getFileSystemView.getFile"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FtpFile"
+        - name: "description"
+          value: "Opens the requested file for reading (RETR)"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Opens the requested file for reading (RETR)"
+          properties: 
+            asset: "http://example.com/ids/data/ftp-file"
+    signature:
+      fqn: "openInputStream"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FtpFile"
+        - name: "description"
+          value: "Opens the requested file for reading (RETR)"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Opens the requested file for reading (RETR)"
+          properties: 
+            asset: "http://example.com/ids/data/ftp-file"
+    signature:
+      fqn: "this.openInputStream"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Permission"
+        - name: "description"
+          value: "Checks the user's permission for the file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the user's permission for the file"
+          properties: {}
+    signature:
+      fqn: "file.isReadable"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Permission"
+        - name: "description"
+          value: "Checks the user's permission for the file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the user's permission for the file"
+          properties: {}
+    signature:
+      fqn: "file.isWritable"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Permission"
+        - name: "description"
+          value: "Checks the user's permission for the file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the user's permission for the file"
+          properties: {}
+    signature:
+      fqn: "file.isRemovable"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Permission"
+        - name: "description"
+          value: "Checks the user's permission for the file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the user's permission for the file"
+          properties: {}
+    signature:
+      fqn: "toFile.isWritable"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Download"
+        - name: "description"
+          value: "Sends the file to the client"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Send"
+            - name: "description"
+              value: "Sends the file to the client"
+          properties: {}
+    signature:
+      fqn: "dataConnection.transferToClient"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Upload"
+        - name: "description"
+          value: "Writes the uploaded data into the file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes the uploaded data into the file"
+          properties: {}
+    signature:
+      fqn: "dataConnection.transferFromClient"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FileSystem"
+        - name: "description"
+          value: "Deletes the file or directory"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Process"
+            - name: "description"
+              value: "Deletes the file or directory"
+          properties: {}
+    signature:
+      fqn: "file.delete"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FileSystem"
+        - name: "description"
+          value: "Creates the directory"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Creates the directory"
+          properties: {}
+    signature:
+      fqn: "file.mkdir"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FileSystem"
+        - name: "description"
+          value: "Renames the file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Process"
+            - name: "description"
+              value: "Renames the file"
+          properties: {}
+    signature:
+      fqn: "frFile.move"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Logging"
+        - name: "description"
+          value: "Writes a log entry"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Log"
+            - name: "description"
+              value: "Writes a log entry"
+          properties: {}
+    signature:
+      fqn: "LOG.info"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Logging"
+        - name: "description"
+          value: "Writes a log entry"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Log"
+            - name: "description"
+              value: "Writes a log entry"
+          properties: {}
+    signature:
+      fqn: "this.LOG.info"
+

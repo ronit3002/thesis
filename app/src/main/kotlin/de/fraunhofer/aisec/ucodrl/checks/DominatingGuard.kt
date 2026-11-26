@@ -227,11 +227,20 @@ fun dominatingGuardCheck(
     return skipped +
         sinks.map { sink ->
             val r = eogReach(sink, forward = false, blocks = { it.hasOp(guardOps) })
+            val deco = decoratorGuard(result, sink, guardOps, policyValue)
             Trace.log {
                 "sink at line ${sink.location?.region?.startLine}: blockReached=${r.blockReached} (a $guardOps node is reached), unblockedEnd=${r.unblockedEnd}, complete=${r.complete}"
             }
+            if (deco.reason.isNotEmpty()) Trace.log { "decorator: ${deco.verdict} ${deco.reason}" }
+
+            if (deco.verdict == Verdict.SATISFIED)
+                return@map Finding(policyId, check, sink.location, Verdict.SATISFIED, deco.reason)
+
             val guarded = r.blockReached
             val unguarded = r.unblockedEnd
+
+            if (deco.verdict == Verdict.UNDECIDABLE && !(guarded && !unguarded))
+                return@map Finding(policyId, check, sink.location, Verdict.UNDECIDABLE, deco.reason)
 
             when {
                 !r.complete ->

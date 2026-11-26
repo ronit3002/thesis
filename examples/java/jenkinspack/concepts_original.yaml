@@ -1,0 +1,131 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageStatistics"
+        - name: "description"
+          value: "The JSON object that collects the usage statistics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "The JSON object that collects the usage statistics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-statistics"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/jenkinspack/original/UsageStatistics.java"
+      region: "152:24-152:40"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Encryption"
+        - name: "description"
+          value: "Wraps the stream in RSA+AES encryption"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Encrypt"
+            - name: "description"
+              value: "Wraps the stream in RSA+AES encryption"
+          properties: {}
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/jenkinspack/original/UsageStatistics.java"
+      region: "208:42-208:95"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Output"
+        - name: "description"
+          value: "Writes the statistics JSON into the stream"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes the statistics JSON into the stream"
+          properties: 
+            channel: "0"
+    signature:
+      fqn: "o.write"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Consent"
+        - name: "description"
+          value: "Checks that the admin has not opted out of usage statistics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckConsent"
+            - name: "description"
+              value: "Checks that the admin has not opted out of usage statistics"
+          properties: {}
+    signature:
+      fqn: "isEnabled"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Consent"
+        - name: "description"
+          value: "Checks that the admin has not opted out of usage statistics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckConsent"
+            - name: "description"
+              value: "Checks that the admin has not opted out of usage statistics"
+          properties: {}
+    signature:
+      fqn: "UsageStatistics.isEnabled"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Consent"
+        - name: "description"
+          value: "Checks that the admin has not opted out of usage statistics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckConsent"
+            - name: "description"
+              value: "Checks that the admin has not opted out of usage statistics"
+          properties: {}
+    signature:
+      fqn: "hudson.model.UsageStatistics.isEnabled"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Consent"
+        - name: "description"
+          value: "Checks that the admin has not opted out of usage statistics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckConsent"
+            - name: "description"
+              value: "Checks that the admin has not opted out of usage statistics"
+          properties: {}
+    signature:
+      fqn: "this.isEnabled"

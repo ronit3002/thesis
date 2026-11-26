@@ -1,0 +1,157 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "MemberPassword"
+        - name: "description"
+          value: "The clear-text password given to register"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "The clear-text password given to register"
+          properties: 
+            asset: "http://example.com/ids/data/member-password"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/mallpack/original/UmsMemberServiceImpl.java"
+      region: "78:43-78:58"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "MemberPassword"
+        - name: "description"
+          value: "The clear-text password given to updatePassword"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "The clear-text password given to updatePassword"
+          properties: 
+            asset: "http://example.com/ids/data/member-password"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/mallpack/original/UmsMemberServiceImpl.java"
+      region: "122:50-122:65"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PasswordHashing"
+        - name: "description"
+          value: "Hashes the password with the PasswordEncoder"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Hash"
+            - name: "description"
+              value: "Hashes the password with the PasswordEncoder"
+          properties: {}
+    signature:
+      fqn: "passwordEncoder.encode"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PasswordHashing"
+        - name: "description"
+          value: "Hashes the password with the PasswordEncoder"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Hash"
+            - name: "description"
+              value: "Hashes the password with the PasswordEncoder"
+          properties: {}
+    signature:
+      fqn: "this.passwordEncoder.encode"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "MemberStore"
+        - name: "description"
+          value: "Sets the password on the member that is saved"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Sets the password on the member that is saved"
+          properties: {}
+    signature:
+      fqn: "umsMember.setPassword"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AuthCode"
+        - name: "description"
+          value: "Checks the SMS auth code of the telephone number"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the SMS auth code of the telephone number"
+          properties: {}
+    signature:
+      fqn: "verifyAuthCode"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AuthCode"
+        - name: "description"
+          value: "Checks the SMS auth code of the telephone number"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the SMS auth code of the telephone number"
+          properties: {}
+    signature:
+      fqn: "this.verifyAuthCode"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AuthCode"
+        - name: "description"
+          value: "Checks the SMS auth code of the telephone number"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the SMS auth code of the telephone number"
+          properties: {}
+    signature:
+      fqn: "com.macro.mall.portal.service.impl.UmsMemberServiceImpl.verifyAuthCode"
+

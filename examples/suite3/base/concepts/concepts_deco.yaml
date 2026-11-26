@@ -55,3 +55,22 @@ concepts:
           properties: {}
     signature:
       fqn: "requests.post"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Decorator"
+        - name: "description"
+          value: "The call inside a decorator that runs the decorated function"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Proceed"
+            - name: "description"
+              value: "Calls the decorated function"
+          properties: {}
+    signature:
+      fqn: "f"

@@ -27,7 +27,8 @@ policies	pc19_20_pass	pc19_20.yaml	pc20-odrl-restrict-payment-rent-example.json	
 policies	pc19_20_fail	pc19_20.yaml	pc20-odrl-restrict-payment-rent-example.json	VIOLATED	
 policies	pc23_pass	pc23.yaml	pc23-odrl-obtain-consent-example.json	SATISFIED	
 policies	pc23_fail	pc23.yaml	pc23-odrl-obtain-consent-example.json	VIOLATED	
-policies	pc24_pass	pc24.yaml	pc24-odrl-restrict-data-classification-example.json	SATISFIED	
+policies	pc24_pass	pc24.yaml	pc24-odrl-restrict-data-classification-example.json	VIOLATED	
+policies	pc24_other	pc24.yaml	pc24-odrl-restrict-data-classification-example.json	VIOLATED	
 policies	pc24_fail	pc24.yaml	pc24-odrl-restrict-data-classification-example.json	VIOLATED	
 policies	pc25_pass	pc25.yaml	pc25-odrl-anonymize-with-mpc-example.json	SATISFIED	
 policies	pc25_fail	pc25.yaml	pc25-odrl-anonymize-with-mpc-example.json	VIOLATED	

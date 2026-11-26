@@ -1,0 +1,58 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "MasterPassword"
+        - name: "description"
+          value: "Reads the new master password"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the new master password"
+          properties: 
+            asset: "http://example.com/ids/data/master-password"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/hashpack/vault.py"
+      region: "75:24-75:59"
+      type: "de.fraunhofer.aisec.cpg.graph.expressions.Call"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Hashing"
+        - name: "description"
+          value: "Hashes a value with SHA-256"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Hash"
+            - name: "description"
+              value: "Hashes a value with SHA-256"
+          properties: {}
+    signature:
+      fqn: "hashlib.sha256"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FileStorage"
+        - name: "description"
+          value: "Writes to a file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes to a file"
+          properties: {}
+    signature:
+      fqn: "file.write"

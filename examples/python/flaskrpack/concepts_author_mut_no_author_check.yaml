@@ -1,0 +1,77 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "BlogPost"
+        - name: "description"
+          value: "Id of the post that is changed"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Id of the post that is changed"
+          properties: 
+            asset: "http://example.com/ids/data/blog-post"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/flaskrpack/mut_no_author_check/blog.py"
+      region: "88:12-88:14"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "BlogPost"
+        - name: "description"
+          value: "Id of the post that is changed"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Id of the post that is changed"
+          properties: 
+            asset: "http://example.com/ids/data/blog-post"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/flaskrpack/mut_no_author_check/blog.py"
+      region: "115:12-115:14"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Database"
+        - name: "description"
+          value: "Writes to the database"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes to the database"
+          properties: {}
+    signature:
+      fqn: "db.execute"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AuthorCheck"
+        - name: "description"
+          value: "Aborts with 403 if the user is not the author"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Aborts with 403 if the user is not the author"
+          properties: {}
+    signature:
+      fqn: "get_post"

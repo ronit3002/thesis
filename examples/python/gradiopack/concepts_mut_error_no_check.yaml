@@ -1,0 +1,255 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "106:25-106:29"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "106:25-106:45"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "117:47-117:51"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "117:47-117:67"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "242:27-242:31"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "242:27-242:47"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "253:21-253:28"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "253:21-253:33"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "230:12-232:6"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UsageData"
+        - name: "description"
+          value: "Usage data collected for analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Usage data collected for analytics"
+          properties: 
+            asset: "http://example.com/ids/data/usage-data"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/gradiopack/mut_error_no_check/analytics.py"
+      region: "208:12-219:6"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Consent"
+        - name: "description"
+          value: "Checks that the user has not opted out of analytics"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckConsent"
+            - name: "description"
+              value: "Checks that the user has not opted out of analytics"
+          properties: {}
+    signature:
+      fqn: "analytics_enabled"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Analytics"
+        - name: "description"
+          value: "Sends usage data to the analytics server"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Send"
+            - name: "description"
+              value: "Sends usage data to the analytics server"
+          properties: {}
+    signature:
+      fqn: "_do_analytics_request"
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Network"
+        - name: "description"
+          value: "HTTP GET request"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Send"
+            - name: "description"
+              value: "HTTP GET request"
+          properties: {}
+    signature:
+      fqn: "httpx.get"

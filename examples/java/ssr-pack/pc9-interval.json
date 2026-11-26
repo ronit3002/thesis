@@ -1,0 +1,29 @@
+{
+    "@context": [
+        "http://www.w3.org/ns/odrl.jsonld",
+        { "dc": "http://purl.org/dc/terms/",
+        "ids":"https://w3id.org/idsa/core/",
+        "idsc" : "https://w3id.org/idsa/code/" }
+    ],
+    "@type": "Agreement",
+    "uid": "http://example.com/policy/restrict-time-interval/registration-token",
+    "profile": "http://www.w3.org/ns/odrl/2/core",
+    "dc:creator": "Data Provider 123",
+    "dc:description": "Unchanged IDS time-interval policy (pc9), only the target changed. Used as a mismatch case: the code has no absolute dates.",
+    "dc:issued": "2022-05-19T12:00",
+    "permission": [{
+        "target": "http://example.com/ids/data/registration-token",
+        "assigner": "http://example.com/ids/party/123",
+        "assignee": "http://example.com/ids/party/456",
+        "action": "use",
+        "constraint": [{
+           "leftOperand": "dateTime",
+           "operator": "gteq",
+           "rightOperand": { "@value": "2022-06-01T08:00:00Z", "@type": "xsd:dateTimeStamp" }
+       },{
+           "leftOperand": "dateTime",
+           "operator": "lteq",
+           "rightOperand": { "@value": "2022-10-01T08:00:00Z", "@type": "xsd:dateTimeStamp" }
+       }]
+    }]
+}

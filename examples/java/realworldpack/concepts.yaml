@@ -1,0 +1,155 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ArticleStore"
+        - name: "description"
+          value: "Loads the article by its slug"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Loads the article by its slug"
+          properties: 
+            asset: "http://example.com/ids/data/article"
+    signature:
+      fqn: "articleRepository.findBySlug"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ArticleStore"
+        - name: "description"
+          value: "Loads the article by its slug"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Loads the article by its slug"
+          properties: 
+            asset: "http://example.com/ids/data/article"
+    signature:
+      fqn: "this.articleRepository.findBySlug"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ArticleStore"
+        - name: "description"
+          value: "Saves the changed article"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Saves the changed article"
+          properties: {}
+    signature:
+      fqn: "articleCommandService.updateArticle"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ArticleStore"
+        - name: "description"
+          value: "Saves the changed article"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Saves the changed article"
+          properties: {}
+    signature:
+      fqn: "this.articleCommandService.updateArticle"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ArticleStore"
+        - name: "description"
+          value: "Deletes the article"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Process"
+            - name: "description"
+              value: "Deletes the article"
+          properties: {}
+    signature:
+      fqn: "articleRepository.remove"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ArticleStore"
+        - name: "description"
+          value: "Deletes the article"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Process"
+            - name: "description"
+              value: "Deletes the article"
+          properties: {}
+    signature:
+      fqn: "this.articleRepository.remove"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Authorization"
+        - name: "description"
+          value: "Checks that the user is the author of the article"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks that the user is the author of the article"
+          properties: {}
+    signature:
+      fqn: "AuthorizationService.canWriteArticle"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Authorization"
+        - name: "description"
+          value: "Checks that the user is the author of the article"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks that the user is the author of the article"
+          properties: {}
+    signature:
+      fqn: "io.spring.core.service.AuthorizationService.canWriteArticle"
+

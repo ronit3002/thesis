@@ -1,0 +1,140 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FileData"
+        - name: "description"
+          value: "Opens the requested file for reading"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Opens the requested file for reading"
+          properties: 
+            asset: "http://example.com/ids/data/789"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      region: "166:22-166:61"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Transfer"
+        - name: "description"
+          value: "Sends the file to the FTP client"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Send"
+            - name: "description"
+              value: "Sends the file to the FTP client"
+          properties: {}
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      region: "169:27-169:90"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Logging"
+        - name: "description"
+          value: "Logs the download"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Log"
+            - name: "description"
+              value: "Logs the download"
+          properties: {}
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      region: "176:17-176:57"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Logging"
+        - name: "description"
+          value: "Logs the download"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Log"
+            - name: "description"
+              value: "Logs the download"
+          properties: {}
+    signature:
+      fqn: "LOG.info"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Logging"
+        - name: "description"
+          value: "Logs the download"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Log"
+            - name: "description"
+              value: "Logs the download"
+          properties: {}
+    signature:
+      fqn: "this.LOG.info"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Permission"
+        - name: "description"
+          value: "Checks read permission for the file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckRole"
+            - name: "description"
+              value: "Checks read permission for the file"
+          properties: {}
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      region: "119:18-119:35"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Permission"
+        - name: "description"
+          value: "Checks read permission for the file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks read permission for the file"
+          properties: {}
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      region: "119:18-119:35"
+

@@ -9,6 +9,7 @@ import com.github.ajalt.clikt.parameters.arguments.argument
 import com.github.ajalt.clikt.parameters.options.flag
 import com.github.ajalt.clikt.parameters.options.multiple
 import com.github.ajalt.clikt.parameters.options.option
+import com.github.ajalt.clikt.parameters.types.file
 import com.github.ajalt.clikt.parameters.types.int
 import de.fraunhofer.aisec.cpg.TranslationResult
 import de.fraunhofer.aisec.cpg.graph.*
@@ -97,10 +98,22 @@ class UcOdrl : CliktCommand(name = "uc-odrl") {
             )
             .flag()
 
+    private val dumpDfg by
+        option("--dump-dfg", help = "Debug: print the dfg of the analysed code.").flag()
+
     private val trace by
         option("--trace", help = "Debug: print what happens inside each check.").flag()
 
     private val dumpDecorators by option("--dump-decorators").flag()
+
+    private val functionSummaries by
+        option(
+                "--function-summaries",
+                help =
+                    "YAML or JSON file with DFG function summaries for library calls (repeatable)",
+            )
+            .file(mustExist = true, canBeDir = false)
+            .multiple()
 
     override fun run() {
         de.fraunhofer.aisec.ucodrl.checks.Trace.enabled = trace
@@ -138,6 +151,7 @@ class UcOdrl : CliktCommand(name = "uc-odrl") {
         if (dumpCalls) de.fraunhofer.aisec.ucodrl.checks.dumpCalls(translationResult)
         println()
         if (dumpDecorators) de.fraunhofer.aisec.ucodrl.checks.dumpDecorators(translationResult)
+        if (dumpDfg) de.fraunhofer.aisec.ucodrl.checks.dumpDfg(translationResult)
         val registry = RegistryV2Loader.loadDefault()
         val parser = parser.ODRLParser()
         policyFiles.forEach { path ->

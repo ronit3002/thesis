@@ -1,0 +1,39 @@
+{
+    "@context": [
+        "http://www.w3.org/ns/odrl.jsonld",
+        {
+            "dc": "http://purl.org/dc/terms/",
+            "ids": "https://w3id.org/idsa/core/",
+            "idsc": "https://w3id.org/idsa/code/"
+        }
+    ],
+    "@type": "Agreement",
+    "uid": "http://example.com/policy/member-password/hash-and-user-check",
+    "profile": "http://www.w3.org/ns/odrl/2/core",
+    "dc:creator": "Data Provider 123",
+    "dc:description": "Combined (adapted pc4 + hash policy): the member's password may only be used (stored) after the user was checked (auth code) and after it has been hashed.",
+    "dc:issued": "2026-11-21T12:00",
+    "permission": [
+        {
+            "target": "http://example.com/ids/data/member-password",
+            "assigner": "http://example.com/ids/party/123",
+            "assignee": "http://example.com/ids/party/456",
+            "action": "use",
+            "constraint": [
+                {
+                    "leftOperand": "user",
+                    "operator": "eq",
+                    "rightOperand": {
+                        "@value": "user who owns the telephone number (verified auth code)",
+                        "@type": "xsd:string"
+                    }
+                }
+            ],
+            "duty": [
+                {
+                    "action": "hash"
+                }
+            ]
+        }
+    ]
+}

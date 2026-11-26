@@ -1,0 +1,39 @@
+{
+    "@context": [
+        "http://www.w3.org/ns/odrl.jsonld",
+        {
+            "dc": "http://purl.org/dc/terms/",
+            "ids": "https://w3id.org/idsa/core/",
+            "idsc": "https://w3id.org/idsa/code/"
+        }
+    ],
+    "@type": "Agreement",
+    "uid": "http://example.com/policy/ftp/user-and-log",
+    "profile": "http://www.w3.org/ns/odrl/2/core",
+    "dc:creator": "Data Provider 123",
+    "dc:description": "Combined (pc4 adapted to USER + pc15 log duty): a file may only be used by a checked user, and every use must be logged.",
+    "dc:issued": "2026-11-20T12:00",
+    "permission": [
+        {
+            "target": "http://example.com/ids/data/ftp-file",
+            "assigner": "http://example.com/ids/party/123",
+            "assignee": "http://example.com/ids/party/456",
+            "action": "use",
+            "constraint": [
+                {
+                    "leftOperand": "user",
+                    "operator": "eq",
+                    "rightOperand": {
+                        "@value": "authorised FTP user",
+                        "@type": "xsd:string"
+                    }
+                }
+            ],
+            "duty": [
+                {
+                    "action": "log"
+                }
+            ]
+        }
+    ]
+}

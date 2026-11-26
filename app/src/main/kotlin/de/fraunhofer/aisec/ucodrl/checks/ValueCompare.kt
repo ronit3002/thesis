@@ -206,13 +206,14 @@ fun compareToPolicyAll(
 
 private val setOperators =
     setOf("odrl:isPartOf", "odrl:isAnyOf", "idsc:IN", "odrl:eq", "idsc:EQUALS")
+private val excludingSetOperators = setOf("odrl:isNoneOf")
 
 fun compareSets(policy: PolicyValue, bounds: List<Pair<String, Any?>>): Pair<Verdict, String> {
     if (!policy.resolvable) return Verdict.UNDECIDABLE to "policy value is a reference"
-    if (policy.operator !in setOperators)
-        return Verdict.UNDECIDABLE to "policy operator ${policy.operator} not supported for sets"
     if (policy.values.isEmpty() || policy.values.any { it.startsWith("?") })
         return Verdict.UNDECIDABLE to "policy value is a placeholder, not a concrete value"
+    if (policy.operator !in setOperators && policy.operator !in excludingSetOperators)
+        return Verdict.UNDECIDABLE to "policy operator ${policy.operator} not supported for sets"
     if (bounds.size != 1)
         return Verdict.UNDECIDABLE to
             "${bounds.size} comparisons on the same guard (and / or cannot be told apart)"
@@ -229,11 +230,18 @@ fun compareSets(policy: PolicyValue, bounds: List<Pair<String, Any?>>): Pair<Ver
             else -> return Verdict.UNDECIDABLE to "operator '$op' does not give a finite set"
         }
 
-    val allowed = policy.values.toSet()
-    val extra = code - allowed
+    val listed = policy.values.toSet()
+    if (policy.operator in excludingSetOperators) {
+        val excluded = code intersect listed
+        return if (excluded.isEmpty())
+            Verdict.SATISFIED to
+                "code lets through $code, none of them excluded by the policy ($listed)"
+        else Verdict.VIOLATED to "code lets through $excluded, which the policy excludes ($listed)"
+    }
+    val extra = code - listed
     return if (extra.isEmpty())
         Verdict.SATISFIED to "code lets through $code, all allowed by the policy"
     else
         Verdict.VIOLATED to
-            "code also lets through $extra, which the policy does not allow ($allowed)"
+            "code also lets through $extra, which the policy does not allow ($listed)"
 }

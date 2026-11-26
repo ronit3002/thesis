@@ -1,0 +1,118 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "VaultFile"
+        - name: "description"
+          value: "Reads the content of a (vault) file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the content of a (vault) file"
+          properties: 
+            asset: "http://example.com/ids/data/vault-content"
+    signature:
+      fqn: "self.read_data"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "VaultCipher"
+        - name: "description"
+          value: "Encrypts the content with the vault secret"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Encrypt"
+            - name: "description"
+              value: "Encrypts the content with the vault secret"
+          properties: {}
+    signature:
+      fqn: "self.vault.encrypt"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "VaultCipher"
+        - name: "description"
+          value: "Encrypts the content with the vault secret"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Encrypt"
+            - name: "description"
+              value: "Encrypts the content with the vault secret"
+          properties: {}
+    signature:
+      fqn: "new_vault.encrypt"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "VaultFile"
+        - name: "description"
+          value: "Writes data to a file or stdout"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes data to a file or stdout"
+          properties: {}
+    signature:
+      fqn: "self.write_data"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "VaultCipher"
+        - name: "description"
+          value: "Decrypts a vault: the result is the vault content in plain text"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Decrypts a vault: the result is the vault content in plain text"
+          properties: 
+            asset: "http://example.com/ids/data/vault-content"
+    signature:
+      fqn: "self.vault.decrypt"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "VaultCipher"
+        - name: "description"
+          value: "Decrypts a vault: the result is the vault content in plain text"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Decrypts a vault: the result is the vault content in plain text"
+          properties: 
+            asset: "http://example.com/ids/data/vault-content"
+    signature:
+      fqn: "self.vault.decrypt_and_get_vault_id"
+

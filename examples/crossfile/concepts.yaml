@@ -1,0 +1,40 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Store"
+        - name: "description"
+          value: "Reads the protected data"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the protected data"
+          properties: 
+            asset: "http://example.com/ids/data/789"
+    signature:
+      fqn: "store.read_asset"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Upload"
+        - name: "description"
+          value: "Uploads data via an HTTP POST request"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Distribute"
+            - name: "description"
+              value: "Uploads data via an HTTP POST request"
+          properties: {}
+    signature:
+      fqn: "requests.post"
+

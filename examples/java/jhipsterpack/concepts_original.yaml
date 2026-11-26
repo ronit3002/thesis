@@ -1,0 +1,140 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UserPassword"
+        - name: "description"
+          value: "The clear-text password given to completePasswordReset"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "The clear-text password given to completePasswordReset"
+          properties: 
+            asset: "http://example.com/ids/data/user-password"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/jhipsterpack/original/UserService.java"
+      region: "68:49-68:67"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UserPassword"
+        - name: "description"
+          value: "The clear-text password given to registerUser"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "The clear-text password given to registerUser"
+          properties: 
+            asset: "http://example.com/ids/data/user-password"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/jhipsterpack/original/UserService.java"
+      region: "94:52-94:67"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UserPassword"
+        - name: "description"
+          value: "The clear-text password given to changePassword"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "The clear-text password given to changePassword"
+          properties: 
+            asset: "http://example.com/ids/data/user-password"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/jhipsterpack/original/UserService.java"
+      region: "250:65-250:83"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PasswordHashing"
+        - name: "description"
+          value: "Hashes the password with the PasswordEncoder"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Hash"
+            - name: "description"
+              value: "Hashes the password with the PasswordEncoder"
+          properties: {}
+    signature:
+      fqn: "passwordEncoder.encode"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PasswordHashing"
+        - name: "description"
+          value: "Hashes the password with the PasswordEncoder"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Hash"
+            - name: "description"
+              value: "Hashes the password with the PasswordEncoder"
+          properties: {}
+    signature:
+      fqn: "this.passwordEncoder.encode"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UserStore"
+        - name: "description"
+          value: "Sets the password on the user entity that is saved"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Sets the password on the user entity that is saved"
+          properties: {}
+    signature:
+      fqn: "user.setPassword"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "UserStore"
+        - name: "description"
+          value: "Sets the password on the user entity that is saved"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Sets the password on the user entity that is saved"
+          properties: {}
+    signature:
+      fqn: "newUser.setPassword"
+

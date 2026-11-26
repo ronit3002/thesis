@@ -1,0 +1,38 @@
+{
+    "@context": [
+        "http://www.w3.org/ns/odrl.jsonld",
+        {
+            "dc": "http://purl.org/dc/terms/",
+            "ids": "https://w3id.org/idsa/core/",
+            "idsc": "https://w3id.org/idsa/code/"
+        }
+    ],
+    "@type": "Agreement",
+    "uid": "http://example.com/policy/password-store-entry/encrypted",
+    "profile": "http://www.w3.org/ns/odrl/2/core",
+    "dc:creator": "Data Provider 123",
+    "dc:description": "Adapted pc18 (artifact state): an entry of the password store may only be used (stored) when it is encrypted.",
+    "dc:issued": "2026-11-20T12:00",
+    "permission": [
+        {
+            "assigner": "http://example.com/ids/party/123",
+            "assignee": "http://example.com/ids/party/456",
+            "action": "use",
+            "target": {
+                "@type": "AssetCollection",
+                "source": "http://example.com/ids/data/store-entry",
+                "refinement": [
+                    {
+                        "leftOperand": "ids:artifact_state",
+                        "operator": "isAllOf",
+                        "rightOperand": [
+                            {
+                                "@id": "idsc:encrypted"
+                            }
+                        ]
+                    }
+                ]
+            }
+        }
+    ]
+}

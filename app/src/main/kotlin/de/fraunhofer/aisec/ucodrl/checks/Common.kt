@@ -8,7 +8,7 @@ import de.fraunhofer.aisec.cpg.graph.*
 import de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept
 import de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation
 import de.fraunhofer.aisec.cpg.graph.expressions.Call
-import de.fraunhofer.aisec.cpg.query.*
+import de.fraunhofer.aisec.cpg.graph.expressions.MemberCall
 import de.fraunhofer.aisec.ucodrl.Finding
 import de.fraunhofer.aisec.ucodrl.Verdict
 import de.fraunhofer.aisec.ucodrl.hasAssetSource
@@ -18,6 +18,15 @@ fun dataArgument(call: Call): Node? =
     call.argumentEdges.firstOrNull { it.name == "data" }?.end
         ?: call.arguments.getOrNull(1)
         ?: call.arguments.firstOrNull()
+
+fun dataArguments(call: Call, asset: String?): List<Node> {
+    if (asset != null) {
+        val candidates = call.arguments + listOfNotNull((call as? MemberCall)?.base)
+        val carrying = candidates.filter { carriesAsset(it, asset) }
+        if (carrying.isNotEmpty()) return carrying
+    }
+    return listOfNotNull(dataArgument(call))
+}
 
 fun carriesAsset(node: Node, asset: String): Boolean =
     node
@@ -52,11 +61,18 @@ fun bindToAsset(
     }
 
     val relevant = mutableListOf<Call>()
+
     val skipped = mutableListOf<Finding>()
     calls.forEach { c ->
-        val arg = dataArgument(c)
-        if (arg == null || carriesAsset(arg, asset))
-            relevant += c // unknown argument: keep, the check reports it
+        // a handover is relevant if ANY of its arguments carries the asset,
+        // not only the argument we would guess as "the data"
+        val base = (c as? MemberCall)?.base
+        if (
+            c.arguments.isEmpty() ||
+                c.arguments.any { carriesAsset(it, asset) } ||
+                (base != null && carriesAsset(base, asset))
+        )
+            relevant += c
         else
             skipped +=
                 Finding(

@@ -1,0 +1,199 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ProtectedData"
+        - name: "description"
+          value: "Reads the user account behind the token"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the protected asset"
+          properties: 
+            asset: "http://example.com/ids/data/registration-token"
+    signature:
+      fqn: "verificationToken.getUser"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ProtectedData"
+        - name: "description"
+          value: "Reads the user account behind the token"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the protected asset"
+          properties: 
+            asset: "http://example.com/ids/data/registration-token"
+    signature:
+      fqn: "passwordTokenRepository.findByToken.getUser"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ProtectedData"
+        - name: "description"
+          value: "Reads the user account behind the token"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the protected asset"
+          properties: 
+            asset: "http://example.com/ids/data/registration-token"
+    signature:
+      fqn: "this.passwordTokenRepository.findByToken.getUser"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ProtectedData"
+        - name: "description"
+          value: "Reads the token that the policy protects"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the protected asset"
+          properties: 
+            asset: "http://example.com/ids/data/registration-token"
+    signature:
+      fqn: "tokenRepository.findByToken"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ProtectedData"
+        - name: "description"
+          value: "Reads the token that the policy protects"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the protected asset"
+          properties: 
+            asset: "http://example.com/ids/data/registration-token"
+    signature:
+      fqn: "this.tokenRepository.findByToken"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ProtectedData"
+        - name: "description"
+          value: "Reads the token that the policy protects"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the protected asset"
+          properties: 
+            asset: "http://example.com/ids/data/registration-token"
+    signature:
+      fqn: "passwordTokenRepository.findByToken"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ProtectedData"
+        - name: "description"
+          value: "Reads the token that the policy protects"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the protected asset"
+          properties: 
+            asset: "http://example.com/ids/data/registration-token"
+    signature:
+      fqn: "this.passwordTokenRepository.findByToken"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Clock"
+        - name: "description"
+          value: "Reads the current time"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckDateTime"
+            - name: "description"
+              value: "Reads the current time"
+          properties: 
+            unit: "ms"
+    signature:
+      fqn: "cal.getTime"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Storage"
+        - name: "description"
+          value: "Stores the user account"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Stores the user account"
+          properties: {}
+    signature:
+      fqn: "userRepository.save"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Storage"
+        - name: "description"
+          value: "Stores the user account"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Stores the user account"
+          properties: {}
+    signature:
+      fqn: "this.userRepository.save"
+

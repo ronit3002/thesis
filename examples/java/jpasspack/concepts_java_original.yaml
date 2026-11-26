@@ -1,0 +1,202 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PasswordDatabase"
+        - name: "description"
+          value: "Hands the password entries to the save routine"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Hands the password entries to the save routine"
+          properties:
+            asset: "http://example.com/ids/data/password-database"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/jpasspack/java_original/jpass/ui/helper/FileHelper.java"
+      region: "128:75-128:105"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PasswordDatabase"
+        - name: "description"
+          value: "Hands the password entries to the save routine"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Hands the password entries to the save routine"
+          properties:
+            asset: "http://example.com/ids/data/password-database"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/jpasspack/java_original/jpass/ui/helper/FileHelper.java"
+      region: "234:85-234:115"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PasswordDatabase"
+        - name: "description"
+          value: "Hands the password entries to the save routine"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Hands the password entries to the save routine"
+          properties:
+            asset: "http://example.com/ids/data/password-database"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/jpasspack/java_original/jpass/ui/helper/FileHelper.java"
+      region: "348:89-348:119"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Encryption"
+        - name: "description"
+          value: "Wraps the file stream in AES-256 encryption"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Encrypt"
+            - name: "description"
+              value: "Wraps the file stream in AES-256 encryption"
+          properties: {}
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/jpasspack/java_original/jpass/data/EntriesRepository.java"
+      region: "148:53-148:170"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PasswordDatabase"
+        - name: "description"
+          value: "Hands the password entries to the save routine"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Hands the password entries to the save routine"
+          properties: 
+            asset: "http://example.com/ids/data/password-database"
+    signature:
+      fqn: "parent.getModel.getEntries"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Encryption"
+        - name: "description"
+          value: "Wraps the file stream in AES-256 encryption"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Encrypt"
+            - name: "description"
+              value: "Wraps the file stream in AES-256 encryption"
+          properties: {}
+    signature:
+      fqn: "jpass.crypt.io.CryptOutputStream"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Encryption"
+        - name: "description"
+          value: "Wraps the file stream in AES-256 encryption"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Encrypt"
+            - name: "description"
+              value: "Wraps the file stream in AES-256 encryption"
+          properties: {}
+    signature:
+      fqn: "CryptOutputStream"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FileStorage"
+        - name: "description"
+          value: "Writes the entries to the database file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes the entries to the database file"
+          properties:
+            channel: "1"
+    signature:
+      fqn: "CONVERTER.write"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FileStorage"
+        - name: "description"
+          value: "Writes the entries to the database file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes the entries to the database file"
+          properties:
+            channel: "1"
+    signature:
+      fqn: "EntriesRepository.CONVERTER.write"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "FileStorage"
+        - name: "description"
+          value: "Writes the entries to the database file"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes the entries to the database file"
+          properties:
+            channel: "1"
+    signature:
+      fqn: "jpass.data.EntriesRepository.CONVERTER.write"
+

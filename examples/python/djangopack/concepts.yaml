@@ -1,0 +1,212 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ModelObject"
+        - name: "description"
+          value: "Reads the model object that is changed or deleted"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the model object that is changed or deleted"
+          properties: 
+            asset: "http://example.com/ids/data/789"
+    signature:
+      fqn: "self.save_form"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "ModelObject"
+        - name: "description"
+          value: "Reads the model object that is changed or deleted"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the model object that is changed or deleted"
+          properties: 
+            asset: "http://example.com/ids/data/789"
+    signature:
+      fqn: "self.get_object"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Database"
+        - name: "description"
+          value: "Saves the model object"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Saves the model object"
+          properties: {}
+    signature:
+      fqn: "self.save_model"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Database"
+        - name: "description"
+          value: "Deletes the model object"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Process"
+            - name: "description"
+              value: "Deletes the model object"
+          properties: {}
+    signature:
+      fqn: "self.delete_model"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PermissionCheck"
+        - name: "description"
+          value: "Checks the user's model permission"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the user's model permission"
+          properties: {}
+    signature:
+      fqn: "self.has_add_permission"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PermissionCheck"
+        - name: "description"
+          value: "Checks the user's model permission"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the user's model permission"
+          properties: {}
+    signature:
+      fqn: "self.has_change_permission"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PermissionCheck"
+        - name: "description"
+          value: "Checks the user's model permission"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the user's model permission"
+          properties: {}
+    signature:
+      fqn: "self.has_view_or_change_permission"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "PermissionCheck"
+        - name: "description"
+          value: "Checks the user's model permission"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "CheckUser"
+            - name: "description"
+              value: "Checks the user's model permission"
+          properties: {}
+    signature:
+      fqn: "self.has_delete_permission"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AdminLog"
+        - name: "description"
+          value: "Writes an entry to the admin log"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Log"
+            - name: "description"
+              value: "Writes an entry to the admin log"
+          properties: {}
+    signature:
+      fqn: "self.log_addition"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AdminLog"
+        - name: "description"
+          value: "Writes an entry to the admin log"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Log"
+            - name: "description"
+              value: "Writes an entry to the admin log"
+          properties: {}
+    signature:
+      fqn: "self.log_change"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AdminLog"
+        - name: "description"
+          value: "Writes an entry to the admin log"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Log"
+            - name: "description"
+              value: "Writes an entry to the admin log"
+          properties: {}
+    signature:
+      fqn: "self.log_deletions"
+

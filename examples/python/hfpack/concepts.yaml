@@ -1,0 +1,236 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AccessToken"
+        - name: "description"
+          value: "Reads a stored access token by name"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads a stored access token by name"
+          properties: 
+            asset: "http://example.com/ids/data/hf-token"
+    signature:
+      fqn: "_get_token_by_name"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AccessToken"
+        - name: "description"
+          value: "Reads a stored access token by name"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads a stored access token by name"
+          properties: 
+            asset: "http://example.com/ids/data/hf-token"
+    signature:
+      fqn: "huggingface_hub._auth._get_token_by_name"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AccessToken"
+        - name: "description"
+          value: "Reads a stored access token by name"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads a stored access token by name"
+          properties: 
+            asset: "http://example.com/ids/data/hf-token"
+    signature:
+      fqn: "huggingface_hub.utils._auth._get_token_by_name"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AccessToken"
+        - name: "description"
+          value: "Reads a stored access token by name"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads a stored access token by name"
+          properties: 
+            asset: "http://example.com/ids/data/hf-token"
+    signature:
+      fqn: ".utils._auth._get_token_by_name"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AccessToken"
+        - name: "description"
+          value: "Reads a stored access token by name"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads a stored access token by name"
+          properties: 
+            asset: "http://example.com/ids/data/hf-token"
+    signature:
+      fqn: "utils._auth._get_token_by_name"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AccessToken"
+        - name: "description"
+          value: "Reads the access token typed by the user"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the access token typed by the user"
+          properties: 
+            asset: "http://example.com/ids/data/hf-token"
+    signature:
+      fqn: "getpass"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "AccessToken"
+        - name: "description"
+          value: "Reads the access token typed by the user"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the access token typed by the user"
+          properties: 
+            asset: "http://example.com/ids/data/hf-token"
+    signature:
+      fqn: "getpass.getpass"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "SecretFile"
+        - name: "description"
+          value: "Writes a secret to a file (permissions 0600, not encrypted)"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes a secret to a file (permissions 0600, not encrypted)"
+          properties: {}
+    signature:
+      fqn: "_write_secret"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "SecretFile"
+        - name: "description"
+          value: "Writes a secret to a file (permissions 0600, not encrypted)"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes a secret to a file (permissions 0600, not encrypted)"
+          properties: {}
+    signature:
+      fqn: "huggingface_hub._auth._write_secret"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "SecretFile"
+        - name: "description"
+          value: "Writes a secret to a file (permissions 0600, not encrypted)"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes a secret to a file (permissions 0600, not encrypted)"
+          properties: {}
+    signature:
+      fqn: "huggingface_hub.utils._auth._write_secret"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "SecretFile"
+        - name: "description"
+          value: "Writes a secret to a file (permissions 0600, not encrypted)"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes a secret to a file (permissions 0600, not encrypted)"
+          properties: {}
+    signature:
+      fqn: ".utils._auth._write_secret"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "SecretFile"
+        - name: "description"
+          value: "Writes a secret to a file (permissions 0600, not encrypted)"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes a secret to a file (permissions 0600, not encrypted)"
+          properties: {}
+    signature:
+      fqn: "utils._auth._write_secret"
+

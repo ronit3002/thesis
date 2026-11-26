@@ -1,0 +1,33 @@
+{
+    "@context": [
+        "http://www.w3.org/ns/odrl.jsonld",
+        { "dc": "http://purl.org/dc/terms/",
+        "ids":"https://w3id.org/idsa/core/",
+        "idsc" : "https://w3id.org/idsa/code/" }
+    ],
+    "@type": "Agreement",
+    "uid": "http://example.com/policy/obtain-consent/12",
+    "profile": "http://www.w3.org/ns/odrl/2/core",
+    "dc:creator": "Data Provider 123",
+    "dc:description": "this policy restricts the usage of the data to obtaining consent from the Data Provider/Owner.",
+    "dc:issued": "2022-05-25T12:00",
+    "ids:provider": "http://example.com/ids/party/dataprovider1",
+    "ids:consumer": "http://example.com/ids/party/456",
+    "permission": [{
+        "target": "http://example.com/ids/data/health-data-collection1",
+        "assigner": "http://example.com/ids/party/dataprovider1",
+        "assignee": "http://example.com/ids/party/456",
+        "action": "use",
+        "duty": [{
+           "action": [{
+              "rdf:value": { "@id": "odrl:obtainConsent" }
+            }],
+            "consentingParty": ["http://example.com/person/sara","http://example.com/ids/party/john"],
+            "constraint": [{
+                "leftOperand": "event",
+                "operator": "lt",
+                "rightOperand": { "@id": "odrl:policyUsage" }
+            }]
+        }]
+    }]
+}

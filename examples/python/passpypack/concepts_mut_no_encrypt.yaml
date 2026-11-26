@@ -1,0 +1,198 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "StoreEntry"
+        - name: "description"
+          value: "The key data given to set_key"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "The key data given to set_key"
+          properties: 
+            asset: "http://example.com/ids/data/store-entry"
+    location:
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/passpypack/mut_no_encrypt/passpy/store.py"
+      region: "246:29-246:37"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "StoreEntry"
+        - name: "description"
+          value: "A newly generated password"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "A newly generated password"
+          properties: 
+            asset: "http://example.com/ids/data/store-entry"
+    signature:
+      fqn: "passpy.util.gen_password"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "StoreEntry"
+        - name: "description"
+          value: "A newly generated password"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "A newly generated password"
+          properties: 
+            asset: "http://example.com/ids/data/store-entry"
+    signature:
+      fqn: "gen_password"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "StoreEntry"
+        - name: "description"
+          value: "Reads and decrypts a key: the result is the entry in plain text"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads and decrypts a key: the result is the entry in plain text"
+          properties: 
+            asset: "http://example.com/ids/data/store-entry"
+    signature:
+      fqn: "passpy.gpg.read_key"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "StoreEntry"
+        - name: "description"
+          value: "Reads and decrypts a key: the result is the entry in plain text"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads and decrypts a key: the result is the entry in plain text"
+          properties: 
+            asset: "http://example.com/ids/data/store-entry"
+    signature:
+      fqn: "read_key"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "StoreEntry"
+        - name: "description"
+          value: "Decrypts a key file: the result is the entry in plain text"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Decrypts a key file: the result is the entry in plain text"
+          properties: 
+            asset: "http://example.com/ids/data/store-entry"
+    signature:
+      fqn: "gpg.decrypt_file"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "GPG"
+        - name: "description"
+          value: "Encrypts the data for the GPG recipients"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Encrypt"
+            - name: "description"
+              value: "Encrypts the data for the GPG recipients"
+          properties: {}
+    signature:
+      fqn: "gpg.encrypt"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "StoreFile"
+        - name: "description"
+          value: "Writes to a file of the password store"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes to a file of the password store"
+          properties: {}
+    signature:
+      fqn: "key_file.write"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "StoreFile"
+        - name: "description"
+          value: "Writes to a file of the password store"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes to a file of the password store"
+          properties: {}
+    signature:
+      fqn: "gpg_id_file.write"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "StoreFile"
+        - name: "description"
+          value: "Writes to a file of the password store"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Store"
+            - name: "description"
+              value: "Writes to a file of the password store"
+          properties: {}
+    signature:
+      fqn: "attributes_file.write"
+
