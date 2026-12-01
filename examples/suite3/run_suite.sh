@@ -11,8 +11,8 @@
 # Full output of every run goes to results/, one line per case to results/summary.csv.
 
 THESIS_DIR="${THESIS_DIR:-$HOME/Desktop/thesis}"
-POLICY_DIR="${POLICY_DIR:-$HOME/Desktop/analysis/policies}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
+POLICY_DIR="${POLICY_DIR:-$HERE/../policies}"
 mkdir -p "$HERE/results"
 SUMMARY="$HERE/results/summary.csv"
 echo "group,case,policy,expected,got,status" > "$SUMMARY"

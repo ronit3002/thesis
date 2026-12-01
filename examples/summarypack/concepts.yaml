@@ -1,0 +1,59 @@
+concepts:
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "GitRemote"
+        - name: "description"
+          value: "Reads the asset"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Receive"
+            - name: "description"
+              value: "Reads the asset"
+          properties: 
+            asset: "http://example.com/ids/data/git-remote"
+    signature:
+      fqn: "store.read_asset"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Hashing"
+        - name: "description"
+          value: "MD5 hash"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Hash"
+            - name: "description"
+              value: "MD5 hash"
+          properties: {}
+    signature:
+      fqn: "hashlib.md5"
+
+  - concept:
+      name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
+      constructorArguments:
+        - name: "conceptName"
+          value: "Analytics"
+        - name: "description"
+          value: "Sends the analytics report"
+      properties: {}
+      operations:
+        - name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMOperation"
+          constructorArguments:
+            - name: "operationName"
+              value: "Send"
+            - name: "description"
+              value: "Sends the analytics report"
+          properties: {}
+    signature:
+      fqn: "requests.post"
+

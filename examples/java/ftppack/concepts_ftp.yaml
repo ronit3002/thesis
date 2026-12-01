@@ -17,7 +17,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/789"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
       region: "166:22-166:61"
 
   - concept:
@@ -37,7 +37,7 @@ concepts:
               value: "Sends the file to the FTP client"
           properties: {}
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
       region: "169:27-169:90"
 
   - concept:
@@ -57,7 +57,7 @@ concepts:
               value: "Logs the download"
           properties: {}
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
       region: "176:17-176:57"
 
   - concept:
@@ -115,7 +115,7 @@ concepts:
               value: "Checks read permission for the file"
           properties: {}
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
       region: "119:18-119:35"
 
   - concept:
@@ -135,6 +135,6 @@ concepts:
               value: "Checks read permission for the file"
           properties: {}
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/ftppack/java/org/apache/ftpserver/command/impl/RETR.java"
       region: "119:18-119:35"
 

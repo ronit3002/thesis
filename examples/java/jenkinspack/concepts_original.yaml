@@ -17,7 +17,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/usage-statistics"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/jenkinspack/original/UsageStatistics.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/jenkinspack/original/UsageStatistics.java"
       region: "152:24-152:40"
   - concept:
       name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
@@ -36,7 +36,7 @@ concepts:
               value: "Wraps the stream in RSA+AES encryption"
           properties: {}
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/jenkinspack/original/UsageStatistics.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/jenkinspack/original/UsageStatistics.java"
       region: "208:42-208:95"
   - concept:
       name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"

@@ -17,7 +17,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/master-password"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/hashpack/vault.py"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/python/hashpack/vault.py"
       region: "75:24-75:59"
       type: "de.fraunhofer.aisec.cpg.graph.expressions.Call"
   - concept:

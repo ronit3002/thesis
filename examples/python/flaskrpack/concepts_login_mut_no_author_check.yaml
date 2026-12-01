@@ -17,7 +17,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/blog-post"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/flaskrpack/mut_no_author_check/blog.py"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/python/flaskrpack/mut_no_author_check/blog.py"
       region: "88:12-88:14"
   - concept:
       name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
@@ -37,7 +37,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/blog-post"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/flaskrpack/mut_no_author_check/blog.py"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/python/flaskrpack/mut_no_author_check/blog.py"
       region: "115:12-115:14"
   - concept:
       name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
@@ -74,7 +74,7 @@ concepts:
               value: "Checks that a user is logged in"
           properties: {}
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/flaskrpack/mut_no_author_check/auth.py"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/python/flaskrpack/mut_no_author_check/auth.py"
       region: "24:12-24:26"
   - concept:
       name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"

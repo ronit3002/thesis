@@ -1,0 +1,358 @@
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :spotlessInternalRegisterDependencies UP-TO-DATE
+> Task :app:spotlessKotlin UP-TO-DATE
+> Task :app:spotlessKotlinApply UP-TO-DATE
+> Task :app:spotlessKotlinGradle UP-TO-DATE
+> Task :app:spotlessKotlinGradleApply UP-TO-DATE
+> Task :app:spotlessApply UP-TO-DATE
+> Task :app:compileKotlin UP-TO-DATE
+> Task :app:compileJava NO-SOURCE
+> Task :app:processResources UP-TO-DATE
+> Task :app:classes UP-TO-DATE
+
+> Task :app:run
+uc-odrl is starting... scanning: /Users/ronitsajnani/Desktop/thesis/examples/java/mallpack/mut_no_hash_register
+20:52:42,877 INFO  ProjectBuilder Component 'application' rooted at /Users/ronitsajnani/Desktop/thesis/examples/java/mallpack/mut_no_hash_register
+20:52:42,887 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaExternalTypeHierarchyResolver
+20:52:42,887 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaImportResolver
+20:52:42,888 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaExtraPass
+20:52:42,889 INFO  TranslationConfiguration$Builder Passes before enforcing order: [TypeHierarchyResolver, SymbolResolver, ImportResolver, DFGPass, DynamicInvokeResolver, EvaluationOrderGraphPass, TypeResolver, PointsToPass, ResolveCallAmbiguityPass, ResolveMemberAmbiguityPass, BasicBlockCollectorPass, SccPass, LoadPersistedConcepts, JavaExternalTypeHierarchyResolver, JavaImportResolver, JavaExtraPass]
+20:52:42,896 INFO  TranslationConfiguration$Builder The following mermaid graph represents the pass dependencies: 
+```mermaid
+flowchart TD;
+    subgraph FirstPassesSubgraph ["First Passes"];
+    end;
+    subgraph LastPassesSubgraph ["Last Passes"];
+    end;
+    FirstPassesSubgraph~~~NormalPassesSubgraph;
+    subgraph NormalPassesSubgraph ["Normal Passes"];
+        ControlFlowSensitiveDFGPass-.->DynamicInvokeResolver;
+        PointsToPass-.->DynamicInvokeResolver;
+        BasicBlockCollectorPass-.->SccPass;
+        ControlFlowSensitiveDFGPass-.->LoadPersistedConcepts;
+        TypeResolver-->TypeHierarchyResolver;
+        TypeResolver-->SymbolResolver;
+        TypeHierarchyResolver-->SymbolResolver;
+        EvaluationOrderGraphPass-->SymbolResolver;
+        ImportResolver-->SymbolResolver;
+        SymbolResolver-->DFGPass;
+        NonLocalVariablesIdentificationPass-->DFGPass;
+        SymbolResolver-->DynamicInvokeResolver;
+        DFGPass-->DynamicInvokeResolver;
+        ImportResolver-->TypeResolver;
+        SymbolResolver-->PointsToPass;
+        EvaluationOrderGraphPass-->PointsToPass;
+        DFGPass-->PointsToPass;
+        TypeResolver-->ResolveCallAmbiguityPass;
+        ImportResolver-->ResolveMemberAmbiguityPass;
+        EvaluationOrderGraphPass-->BasicBlockCollectorPass;
+        EvaluationOrderGraphPass-->SccPass;
+        DFGPass-->LoadPersistedConcepts;
+        TypeHierarchyResolver-->JavaExternalTypeHierarchyResolver;
+        TypeHierarchyResolver-->JavaImportResolver;
+        TypeResolver-->JavaExtraPass;
+        ResolveCallAmbiguityPass-.->EvaluationOrderGraphPass;
+        ResolveMemberAmbiguityPass-.->EvaluationOrderGraphPass;
+        ResolveMemberAmbiguityPass-.->ResolveCallAmbiguityPass;
+        LoadPersistedConcepts-.->ConceptPass;
+        JavaExternalTypeHierarchyResolver-.->JavaImportResolver;
+        JavaExtraPass-.->SymbolResolver;
+    end;
+    NormalPassesSubgraph~~~LastPassesSubgraph;
+```
+20:52:42,896 INFO  PassOrderingHelper Passes after enforcing order: [[ImportResolver], [TypeResolver, ResolveMemberAmbiguityPass], [TypeHierarchyResolver, ResolveCallAmbiguityPass, JavaExtraPass], [EvaluationOrderGraphPass, JavaExternalTypeHierarchyResolver], [SymbolResolver, BasicBlockCollectorPass, JavaImportResolver], [NonLocalVariablesIdentificationPass, SccPass], [DFGPass], [PointsToPass, LoadPersistedConcepts], [DynamicInvokeResolver]]
+20:52:42,906 INFO  MeasurementHolder TranslationManager: Translation into full graph
+20:52:42,907 INFO  MeasurementHolder TranslationManager: Executing Language Frontend
+20:52:42,909 INFO  TranslationManager Parsing /Users/ronitsajnani/Desktop/thesis/examples/java/mallpack/mut_no_hash_register/UmsMemberServiceImpl.java
+20:52:42,922 INFO  JavaLanguageFrontend Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/mallpack/mut_no_hash_register
+20:52:42,943 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file
+20:52:42,993 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file done in 48 ms
+20:52:42,994 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG
+20:52:43,206 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG done in 212 ms
+20:52:43,207 INFO  TranslationManager Parsing /Users/ronitsajnani/Desktop/thesis/examples/java/mallpack/mut_no_hash_register/Asserts.java
+20:52:43,207 INFO  JavaLanguageFrontend Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/mallpack/mut_no_hash_register
+20:52:43,207 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file
+20:52:43,208 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file done in 0 ms
+20:52:43,208 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG
+20:52:43,218 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG done in 9 ms
+20:52:43,218 INFO  MeasurementHolder TranslationManager: Executing Language Frontend done in 311 ms
+20:52:43,219 INFO  MeasurementHolder ImportResolver: Executing Pass
+20:52:43,226 WARN  ScopeManager unknown: Could not find the scope java needed to resolve java.lang
+20:52:43,234 INFO  MeasurementHolder ImportResolver: Executing Pass done in 14 ms
+20:52:43,234 INFO  MeasurementHolder TypeResolver: Executing Pass
+20:52:43,235 WARN  ScopeManager unknown: Could not find the scope org.slf4j needed to resolve org.slf4j.Logger
+20:52:43,236 WARN  ScopeManager unknown: Could not find the scope org.slf4j needed to resolve org.slf4j.Logger
+20:52:43,236 WARN  ScopeManager unknown: Could not find the scope org needed to resolve org.slf4j
+20:52:43,236 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.crypto.password needed to resolve org.springframework.security.crypto.password.PasswordEncoder
+20:52:43,236 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.crypto.password needed to resolve org.springframework.security.crypto.password.PasswordEncoder
+20:52:43,236 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.crypto needed to resolve org.springframework.security.crypto.password
+20:52:43,236 WARN  ScopeManager unknown: Could not find the scope org.springframework.security needed to resolve org.springframework.security.crypto
+20:52:43,236 WARN  ScopeManager unknown: Could not find the scope org.springframework needed to resolve org.springframework.security
+20:52:43,236 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.security.util needed to resolve com.macro.mall.security.util.JwtTokenUtil
+20:52:43,237 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.security.util needed to resolve com.macro.mall.security.util.JwtTokenUtil
+20:52:43,237 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.security needed to resolve com.macro.mall.security.util
+20:52:43,237 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.mapper needed to resolve com.macro.mall.mapper.UmsMemberMapper
+20:52:43,237 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.mapper needed to resolve com.macro.mall.mapper.UmsMemberMapper
+20:52:43,237 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.model needed to resolve com.macro.mall.model.UmsMember
+20:52:43,238 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.model needed to resolve com.macro.mall.model.UmsMember
+20:52:43,238 WARN  ScopeManager unknown: Could not find the scope java.util needed to resolve java.util.List
+20:52:43,238 WARN  ScopeManager unknown: Could not find the scope java.util needed to resolve java.util.List
+20:52:43,241 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.core.context needed to resolve org.springframework.security.core.context.SecurityContext
+20:52:43,241 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.core.context needed to resolve org.springframework.security.core.context.SecurityContext
+20:52:43,241 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.core needed to resolve org.springframework.security.core.context
+20:52:43,241 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.portal.domain needed to resolve com.macro.mall.portal.domain.MemberDetails
+20:52:43,241 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.portal.domain needed to resolve com.macro.mall.portal.domain.MemberDetails
+20:52:43,242 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.core.userdetails needed to resolve org.springframework.security.core.userdetails.UserDetails
+20:52:43,242 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.core.userdetails needed to resolve org.springframework.security.core.userdetails.UserDetails
+20:52:43,242 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.authentication needed to resolve org.springframework.security.authentication.BadCredentialsException
+20:52:43,242 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.authentication needed to resolve org.springframework.security.authentication.BadCredentialsException
+20:52:43,244 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.common.api needed to resolve com.macro.mall.common.api.IErrorCode
+20:52:43,244 WARN  ScopeManager unknown: Could not find the scope com.macro.mall.common.api needed to resolve com.macro.mall.common.api.IErrorCode
+20:52:43,244 INFO  MeasurementHolder TypeResolver: Executing Pass done in 10 ms
+20:52:43,244 INFO  MeasurementHolder ResolveMemberAmbiguityPass: Executing Pass
+20:52:43,252 INFO  MeasurementHolder ResolveMemberAmbiguityPass: Executing Pass done in 8 ms
+20:52:43,252 INFO  MeasurementHolder TypeHierarchyResolver: Executing Pass
+20:52:43,254 INFO  MeasurementHolder TypeHierarchyResolver: Executing Pass done in 1 ms
+20:52:43,254 INFO  MeasurementHolder ResolveCallAmbiguityPass: Executing Pass
+20:52:43,255 INFO  MeasurementHolder ResolveCallAmbiguityPass: Executing Pass done in 0 ms
+20:52:43,255 INFO  MeasurementHolder JavaExtraPass: Executing Pass
+20:52:43,259 INFO  MeasurementHolder JavaExtraPass: Executing Pass done in 3 ms
+20:52:43,259 INFO  MeasurementHolder EvaluationOrderGraphPass: Executing Pass
+20:52:43,270 INFO  MeasurementHolder EvaluationOrderGraphPass: Executing Pass done in 10 ms
+20:52:43,270 INFO  MeasurementHolder JavaExternalTypeHierarchyResolver: Executing Pass
+20:52:43,271 INFO  JavaExternalTypeHierarchyResolver Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/mallpack/mut_no_hash_register
+20:52:43,283 INFO  MeasurementHolder JavaExternalTypeHierarchyResolver: Executing Pass done in 13 ms
+20:52:43,283 INFO  MeasurementHolder SymbolResolver: Executing Pass
+20:52:43,294 WARN  SymbolResolver UmsMemberServiceImpl.java:41:66: Did not find a declaration for class
+20:52:43,294 WARN  SymbolResolver UmsMemberServiceImpl.java:41:42: Cannot resolve call to UNKNOWN.getLogger because the base type is unknown
+20:52:43,300 ERROR Inference UmsMemberServiceImpl.java:62:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:43,300 WARN  SymbolResolver UmsMemberServiceImpl.java:64:14: Cannot resolve call to UNKNOWN.isEmpty because the base type is unknown
+20:52:43,302 WARN  SymbolResolver UmsMemberServiceImpl.java:81:13: Cannot resolve call to UNKNOWN.fail because the base type is unknown
+20:52:43,302 ERROR Inference UmsMemberServiceImpl.java:85:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:43,303 ERROR Inference UmsMemberServiceImpl.java:86:20: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:43,303 WARN  SymbolResolver UmsMemberServiceImpl.java:88:14: Cannot resolve call to UNKNOWN.isEmpty because the base type is unknown
+20:52:43,303 WARN  SymbolResolver UmsMemberServiceImpl.java:89:13: Cannot resolve call to UNKNOWN.fail because the base type is unknown
+20:52:43,305 ERROR Inference UmsMemberServiceImpl.java:100:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:43,306 WARN  SymbolResolver UmsMemberServiceImpl.java:102:14: Cannot resolve call to UNKNOWN.isEmpty because the base type is unknown
+20:52:43,307 ERROR Inference UmsMemberServiceImpl.java:103:40: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:43,309 ERROR Inference UmsMemberServiceImpl.java:124:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:43,310 WARN  SymbolResolver UmsMemberServiceImpl.java:126:12: Cannot resolve call to UNKNOWN.isEmpty because the base type is unknown
+20:52:43,310 WARN  SymbolResolver UmsMemberServiceImpl.java:127:13: Cannot resolve call to UNKNOWN.fail because the base type is unknown
+20:52:43,310 WARN  SymbolResolver UmsMemberServiceImpl.java:131:13: Cannot resolve call to UNKNOWN.fail because the base type is unknown
+20:52:43,312 WARN  SymbolResolver UmsMemberServiceImpl.java:141:31: Cannot resolve call to UNKNOWN.getContext because the base type is unknown
+20:52:43,318 WARN  SymbolResolver UmsMemberServiceImpl.java:175:13: Cannot resolve call to UNKNOWN.getContext because the base type is unknown
+20:52:43,318 WARN  SymbolResolver UmsMemberServiceImpl.java:175:13: Cannot resolve call to UNKNOWN.setAuthentication because the base type is unknown
+20:52:43,319 WARN  SymbolResolver UmsMemberServiceImpl.java:190:12: Cannot resolve call to UNKNOWN.isEmpty because the base type is unknown
+20:52:43,319 WARN  ScopeManager UmsMemberServiceImpl.java:194:16: Could not find the scope java.lang.String needed to resolve java.lang.String.equals
+20:52:43,319 WARN  ScopeManager UmsMemberServiceImpl.java:194:16: Could not find the scope java.lang needed to resolve java.lang.String
+20:52:43,321 INFO  MeasurementHolder SymbolResolver: Executing Pass done in 37 ms
+20:52:43,321 INFO  MeasurementHolder BasicBlockCollectorPass: Executing Pass
+20:52:43,331 INFO  MeasurementHolder BasicBlockCollectorPass: Executing Pass done in 10 ms
+20:52:43,332 INFO  MeasurementHolder JavaImportResolver: Executing Pass
+20:52:43,333 INFO  MeasurementHolder JavaImportResolver: Executing Pass done in 1 ms
+20:52:43,333 INFO  MeasurementHolder NonLocalVariablesIdentificationPass: Executing Pass
+20:52:43,342 INFO  MeasurementHolder NonLocalVariablesIdentificationPass: Executing Pass done in 8 ms
+20:52:43,342 INFO  MeasurementHolder SccPass: Executing Pass
+20:52:43,350 INFO  MeasurementHolder SccPass: Executing Pass done in 8 ms
+20:52:43,350 INFO  MeasurementHolder DFGPass: Executing Pass
+20:52:43,351 INFO  DFGPass Function summaries database has 0 entries
+20:52:43,357 INFO  MeasurementHolder DFGPass: Executing Pass done in 6 ms
+20:52:43,357 INFO  MeasurementHolder PointsToPass: Executing Pass
+20:52:43,363 INFO  OrderingHelpersKt Ordering all functions according to their dependencies
+20:52:43,363 INFO  OrderingHelpersKt Ordered 68 functions
+20:52:43,371 INFO  PointsToPass Analyzing function com.macro.mall.common.exception.ApiException.ApiException. Complexity: 0. (Function 1 / 68)
+20:52:43,382 INFO  PointsToPass Analyzing function com.macro.mall.common.exception.ApiException.ApiException. Complexity: 0. (Function 2 / 68)
+20:52:43,382 INFO  PointsToPass Analyzing function com.macro.mall.common.exception.Asserts.Asserts. Complexity: 0. (Function 3 / 68)
+20:52:43,383 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberLevelMapper.selectByExample. Complexity: 0. (Function 4 / 68)
+20:52:43,383 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberMapper.insert. Complexity: 0. (Function 5 / 68)
+20:52:43,383 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberMapper.selectByExample. Complexity: 0. (Function 6 / 68)
+20:52:43,384 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberMapper.selectByPrimaryKey. Complexity: 0. (Function 7 / 68)
+20:52:43,384 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberMapper.updateByPrimaryKeySelective. Complexity: 0. (Function 8 / 68)
+20:52:43,384 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.UmsMember. Complexity: 0. (Function 9 / 68)
+20:52:43,384 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.getId. Complexity: 0. (Function 10 / 68)
+20:52:43,385 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setCreateTime. Complexity: 0. (Function 11 / 68)
+20:52:43,385 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setId. Complexity: 0. (Function 12 / 68)
+20:52:43,385 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setIntegration. Complexity: 0. (Function 13 / 68)
+20:52:43,386 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setMemberLevelId. Complexity: 0. (Function 14 / 68)
+20:52:43,387 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setPassword. Complexity: 0. (Function 15 / 68)
+20:52:43,387 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setPassword. Complexity: 0. (Function 16 / 68)
+20:52:43,387 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setPassword. Complexity: 0. (Function 17 / 68)
+20:52:43,388 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setPhone. Complexity: 0. (Function 18 / 68)
+20:52:43,388 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setStatus. Complexity: 0. (Function 19 / 68)
+20:52:43,388 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setUsername. Complexity: 0. (Function 20 / 68)
+20:52:43,389 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberExample.UmsMemberExample. Complexity: 0. (Function 21 / 68)
+20:52:43,389 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberExample.createCriteria. Complexity: 0. (Function 22 / 68)
+20:52:43,389 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberExample.or. Complexity: 0. (Function 23 / 68)
+20:52:43,390 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberLevelExample.UmsMemberLevelExample. Complexity: 0. (Function 24 / 68)
+20:52:43,390 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberLevelExample.createCriteria. Complexity: 0. (Function 25 / 68)
+20:52:43,390 INFO  PointsToPass Analyzing function com.macro.mall.portal.domain.MemberDetails.MemberDetails. Complexity: 0. (Function 26 / 68)
+20:52:43,390 INFO  PointsToPass Analyzing function com.macro.mall.portal.domain.MemberDetails.getUmsMember. Complexity: 0. (Function 27 / 68)
+20:52:43,390 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.delMember. Complexity: 0. (Function 28 / 68)
+20:52:43,391 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.delMember. Complexity: 0. (Function 29 / 68)
+20:52:43,391 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.getAuthCode. Complexity: 0. (Function 30 / 68)
+20:52:43,391 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.getMember. Complexity: 0. (Function 31 / 68)
+20:52:43,392 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.setAuthCode. Complexity: 0. (Function 32 / 68)
+20:52:43,392 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.setMember. Complexity: 0. (Function 33 / 68)
+20:52:43,392 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.UmsMemberServiceImpl. Complexity: 0. (Function 34 / 68)
+20:52:43,392 INFO  PointsToPass Analyzing function com.macro.mall.security.util.JwtTokenUtil.generateToken. Complexity: 0. (Function 35 / 68)
+20:52:43,393 INFO  PointsToPass Analyzing function com.macro.mall.security.util.JwtTokenUtil.refreshHeadToken. Complexity: 0. (Function 36 / 68)
+20:52:43,393 INFO  PointsToPass Analyzing function java.lang.String.equals. Complexity: 0. (Function 37 / 68)
+20:52:43,393 INFO  PointsToPass Analyzing function java.lang.StringBuilder.StringBuilder. Complexity: 0. (Function 38 / 68)
+20:52:43,393 INFO  PointsToPass Analyzing function java.lang.StringBuilder.append. Complexity: 0. (Function 39 / 68)
+20:52:43,393 INFO  PointsToPass Analyzing function java.lang.StringBuilder.toString. Complexity: 0. (Function 40 / 68)
+20:52:43,394 INFO  PointsToPass Analyzing function java.util.Date.Date. Complexity: 0. (Function 41 / 68)
+20:52:43,394 INFO  PointsToPass Analyzing function java.util.List.get. Complexity: 0. (Function 42 / 68)
+20:52:43,394 INFO  PointsToPass Analyzing function java.util.Random.Random. Complexity: 0. (Function 43 / 68)
+20:52:43,394 INFO  PointsToPass Analyzing function java.util.Random.nextInt. Complexity: 0. (Function 44 / 68)
+20:52:43,394 INFO  PointsToPass Analyzing function org.slf4j.Logger.warn. Complexity: 0. (Function 45 / 68)
+20:52:43,395 INFO  PointsToPass Analyzing function org.springframework.security.authentication.BadCredentialsException.BadCredentialsException. Complexity: 0. (Function 46 / 68)
+20:52:43,395 INFO  PointsToPass Analyzing function org.springframework.security.authentication.UsernamePasswordAuthenticationToken.UsernamePasswordAuthenticationToken. Complexity: 0. (Function 47 / 68)
+20:52:43,395 INFO  PointsToPass Analyzing function org.springframework.security.core.Authentication.getPrincipal. Complexity: 0. (Function 48 / 68)
+20:52:43,396 INFO  PointsToPass Analyzing function org.springframework.security.core.AuthenticationException.getMessage. Complexity: 0. (Function 49 / 68)
+20:52:43,396 INFO  PointsToPass Analyzing function org.springframework.security.core.context.SecurityContext.getAuthentication. Complexity: 0. (Function 50 / 68)
+20:52:43,396 INFO  PointsToPass Analyzing function org.springframework.security.core.userdetails.UserDetails.getAuthorities. Complexity: 0. (Function 51 / 68)
+20:52:43,396 INFO  PointsToPass Analyzing function org.springframework.security.core.userdetails.UserDetails.getPassword. Complexity: 0. (Function 52 / 68)
+20:52:43,396 INFO  PointsToPass Analyzing function org.springframework.security.core.userdetails.UsernameNotFoundException.UsernameNotFoundException. Complexity: 0. (Function 53 / 68)
+20:52:43,396 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.encode. Complexity: 0. (Function 54 / 68)
+20:52:43,396 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.matches. Complexity: 0. (Function 55 / 68)
+20:52:43,397 INFO  PointsToPass Analyzing function com.macro.mall.common.exception.Asserts.fail. Complexity: 0. (Function 56 / 68)
+20:52:43,409 INFO  PointsToPass Analyzing function com.macro.mall.common.exception.Asserts.fail. Complexity: 0. (Function 57 / 68)
+20:52:43,411 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.generateAuthCode. Complexity: 1. (Function 58 / 68)
+20:52:43,442 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.getById. Complexity: 0. (Function 59 / 68)
+20:52:43,443 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.getByUsername. Complexity: 2. (Function 60 / 68)
+20:52:43,451 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.getCurrentMember. Complexity: 0. (Function 61 / 68)
+20:52:43,454 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.refreshToken. Complexity: 0. (Function 62 / 68)
+20:52:43,455 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.updateIntegration. Complexity: 0. (Function 63 / 68)
+20:52:43,458 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.verifyAuthCode. Complexity: 1. (Function 64 / 68)
+20:52:43,460 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.loadUserByUsername. Complexity: 1. (Function 65 / 68)
+20:52:43,462 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.register. Complexity: 3. (Function 66 / 68)
+20:52:43,476 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.updatePassword. Complexity: 2. (Function 67 / 68)
+20:52:43,487 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.login. Complexity: 0. (Function 68 / 68)
+20:52:43,494 INFO  PointsToPass Analyzing function com.macro.mall.common.exception.Asserts.Asserts. Complexity: 0. (Function 71 / 68)
+20:52:43,494 INFO  PointsToPass Analyzing function com.macro.mall.common.exception.ApiException.ApiException. Complexity: 0. (Function 72 / 68)
+20:52:43,494 INFO  PointsToPass Analyzing function com.macro.mall.common.exception.ApiException.ApiException. Complexity: 0. (Function 73 / 68)
+20:52:43,494 INFO  PointsToPass Analyzing function com.macro.mall.security.util.JwtTokenUtil.generateToken. Complexity: 0. (Function 74 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.security.util.JwtTokenUtil.refreshHeadToken. Complexity: 0. (Function 75 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberMapper.selectByExample. Complexity: 0. (Function 76 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberMapper.selectByPrimaryKey. Complexity: 0. (Function 77 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberMapper.insert. Complexity: 0. (Function 78 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberMapper.updateByPrimaryKeySelective. Complexity: 0. (Function 79 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.mapper.UmsMemberLevelMapper.selectByExample. Complexity: 0. (Function 80 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setUsername. Complexity: 0. (Function 81 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setPhone. Complexity: 0. (Function 82 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setPassword. Complexity: 0. (Function 83 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setCreateTime. Complexity: 0. (Function 84 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setStatus. Complexity: 0. (Function 85 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setMemberLevelId. Complexity: 0. (Function 86 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setPassword. Complexity: 0. (Function 87 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setPassword. Complexity: 0. (Function 88 / 68)
+20:52:43,495 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.getId. Complexity: 0. (Function 89 / 68)
+20:52:43,496 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setId. Complexity: 0. (Function 90 / 68)
+20:52:43,496 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.setIntegration. Complexity: 0. (Function 91 / 68)
+20:52:43,496 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMember.UmsMember. Complexity: 0. (Function 92 / 68)
+20:52:43,496 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberExample.createCriteria. Complexity: 0. (Function 93 / 68)
+20:52:43,496 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberExample.or. Complexity: 0. (Function 94 / 68)
+20:52:43,496 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberExample.UmsMemberExample. Complexity: 0. (Function 95 / 68)
+20:52:43,496 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberLevelExample.createCriteria. Complexity: 0. (Function 96 / 68)
+20:52:43,496 INFO  PointsToPass Analyzing function com.macro.mall.model.UmsMemberLevelExample.UmsMemberLevelExample. Complexity: 0. (Function 97 / 68)
+20:52:43,497 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.getMember. Complexity: 0. (Function 98 / 68)
+20:52:43,497 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.setMember. Complexity: 0. (Function 99 / 68)
+20:52:43,497 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.setAuthCode. Complexity: 0. (Function 100 / 68)
+20:52:43,497 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.delMember. Complexity: 0. (Function 101 / 68)
+20:52:43,497 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.delMember. Complexity: 0. (Function 102 / 68)
+20:52:43,497 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.UmsMemberCacheService.getAuthCode. Complexity: 0. (Function 103 / 68)
+20:52:43,499 INFO  PointsToPass Analyzing function com.macro.mall.portal.service.impl.UmsMemberServiceImpl.UmsMemberServiceImpl. Complexity: 0. (Function 115 / 68)
+20:52:43,500 INFO  PointsToPass Analyzing function com.macro.mall.portal.domain.MemberDetails.getUmsMember. Complexity: 0. (Function 116 / 68)
+20:52:43,500 INFO  PointsToPass Analyzing function com.macro.mall.portal.domain.MemberDetails.MemberDetails. Complexity: 0. (Function 117 / 68)
+20:52:43,500 INFO  PointsToPass Analyzing function java.lang.StringBuilder.append. Complexity: 0. (Function 118 / 68)
+20:52:43,500 INFO  PointsToPass Analyzing function java.lang.StringBuilder.toString. Complexity: 0. (Function 119 / 68)
+20:52:43,500 INFO  PointsToPass Analyzing function java.lang.StringBuilder.StringBuilder. Complexity: 0. (Function 120 / 68)
+20:52:43,500 INFO  PointsToPass Analyzing function java.util.List.get. Complexity: 0. (Function 121 / 68)
+20:52:43,500 INFO  PointsToPass Analyzing function java.util.Date.Date. Complexity: 0. (Function 122 / 68)
+20:52:43,501 INFO  PointsToPass Analyzing function java.util.Random.nextInt. Complexity: 0. (Function 123 / 68)
+20:52:43,501 INFO  PointsToPass Analyzing function java.util.Random.Random. Complexity: 0. (Function 124 / 68)
+20:52:43,501 INFO  PointsToPass Analyzing function java.lang.String.equals. Complexity: 0. (Function 125 / 68)
+20:52:43,501 INFO  PointsToPass Analyzing function org.slf4j.Logger.warn. Complexity: 0. (Function 126 / 68)
+20:52:43,501 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.encode. Complexity: 0. (Function 127 / 68)
+20:52:43,501 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.matches. Complexity: 0. (Function 128 / 68)
+20:52:43,501 INFO  PointsToPass Analyzing function org.springframework.security.core.Authentication.getPrincipal. Complexity: 0. (Function 129 / 68)
+20:52:43,501 INFO  PointsToPass Analyzing function org.springframework.security.core.AuthenticationException.getMessage. Complexity: 0. (Function 130 / 68)
+20:52:43,502 INFO  PointsToPass Analyzing function org.springframework.security.core.context.SecurityContext.getAuthentication. Complexity: 0. (Function 131 / 68)
+20:52:43,502 INFO  PointsToPass Analyzing function org.springframework.security.core.userdetails.UserDetails.getPassword. Complexity: 0. (Function 132 / 68)
+20:52:43,502 INFO  PointsToPass Analyzing function org.springframework.security.core.userdetails.UserDetails.getAuthorities. Complexity: 0. (Function 133 / 68)
+20:52:43,502 INFO  PointsToPass Analyzing function org.springframework.security.core.userdetails.UsernameNotFoundException.UsernameNotFoundException. Complexity: 0. (Function 134 / 68)
+20:52:43,502 INFO  PointsToPass Analyzing function org.springframework.security.authentication.BadCredentialsException.BadCredentialsException. Complexity: 0. (Function 135 / 68)
+20:52:43,502 INFO  PointsToPass Analyzing function org.springframework.security.authentication.UsernamePasswordAuthenticationToken.UsernamePasswordAuthenticationToken. Complexity: 0. (Function 136 / 68)
+20:52:43,502 INFO  MeasurementHolder PointsToPass: Executing Pass done in 144 ms
+20:52:43,502 INFO  MeasurementHolder LoadPersistedConcepts: Executing Pass
+20:52:43,593 INFO  MeasurementHolder LoadPersistedConcepts: Executing Pass done in 90 ms
+20:52:43,593 INFO  MeasurementHolder DynamicInvokeResolver: Executing Pass
+20:52:43,595 INFO  MeasurementHolder DynamicInvokeResolver: Executing Pass done in 1 ms
+20:52:43,595 INFO  MeasurementHolder TranslationManager: Translation into full graph done in 687 ms
+20:52:43,596 INFO  TranslationManager Translated 0 LoC in total (687,000ms / LoC)
+20:52:43,596 INFO  UcOdrl Benchmark: analyzed code in 0 s.
+
+--- CPG summary ---
+Build time: 0 s
+Components: 1
+  - application (2 translation units)
+Languages (1): JavaLanguage
+Translation units: 2
+Translated files: 2
+Functions: 68
+Records: 29
+Namespaces: 31
+--- LLM concepts ---
+Concepts: 8
+  - AuthCode: Checks the SMS auth code of the telephone number
+  - MemberStore: Sets the password on the member that is saved
+  - MemberStore: Sets the password on the member that is saved
+  - MemberPassword: The clear-text password given to register
+  - AuthCode: Checks the SMS auth code of the telephone number
+  - MemberStore: Sets the password on the member that is saved
+  - PasswordHashing: Hashes the password with the PasswordEncoder
+  - MemberPassword: The clear-text password given to updatePassword
+Operations: 8
+  - CheckUser: Checks the SMS auth code of the telephone number
+  - Store: Sets the password on the member that is saved
+  - Store: Sets the password on the member that is saved
+  - Receive: The clear-text password given to register
+  - CheckUser: Checks the SMS auth code of the telephone number
+  - Store: Sets the password on the member that is saved
+  - Hash: Hashes the password with the PasswordEncoder
+  - Receive: The clear-text password given to updatePassword
+
+
+--- policy-hash-and-user-check ---
+PARSED rule: actions=[use] constraints=[user eq [user who owns the telephone number (verified auth code)]] target=http://example.com/ids/data/member-password
+PLAN permission[0].constraint[0] -> DOMINATING_GUARD CheckUser on sinks [use] | value=null | asset=http://example.com/ids/data/member-password
+PLAN permission[0].duty[0] -> PRECEDING_OP [Hash] on sinks [use] | value=null | asset=http://example.com/ids/data/member-password
+    [trace] sinks labelled [ServeData, Send, Read, Distribute, Display, Store, Process] at lines [95, 106, 134]; bound: 2, skipped: 1
+    [trace] sink at line 95: blockReached=true (a [CheckUser] node is reached), unblockedEnd=false, complete=true
+    [trace] guard calls before the sink: [com.macro.mall.portal.service.impl.UmsMemberServiceImpl.verifyAuthCode@80 ignored=false]
+    [trace] sink at line 134: blockReached=true (a [CheckUser] node is reached), unblockedEnd=false, complete=true
+    [trace] guard calls before the sink: [com.macro.mall.portal.service.impl.UmsMemberServiceImpl.verifyAuthCode@130 ignored=false]
+    [trace] sink at line 95: data argument ['password'], paths that reach [Hash]: 0, paths that do not: 1
+    [trace] sink at line 134: data argument ['passwordEncoder.enco'], paths that reach [Hash]: 1, paths that do not: 0
+  NOT_APPLICABLE  permission[0].constraint[0]: dominating_guard([CheckUser] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UmsMemberServiceImpl.java(106:9-106:37)  does not carry the protected asset http://example.com/ids/data/member-password
+  SATISFIED  permission[0].constraint[0]: dominating_guard([CheckUser] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UmsMemberServiceImpl.java(95:9-95:41)  guard [CheckUser] precedes handover on all paths
+  SATISFIED  permission[0].constraint[0]: dominating_guard([CheckUser] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UmsMemberServiceImpl.java(134:9-134:65)  guard [CheckUser] precedes handover on all paths
+  NOT_APPLICABLE  permission[0].duty[0]: preceding_op([Hash] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UmsMemberServiceImpl.java(106:9-106:37)  does not carry the protected asset http://example.com/ids/data/member-password
+  VIOLATED  permission[0].duty[0]: preceding_op([Hash] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UmsMemberServiceImpl.java(95:9-95:41)  path of the asset to handover without [Hash]
+  SATISFIED  permission[0].duty[0]: preceding_op([Hash] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UmsMemberServiceImpl.java(134:9-134:65)  [Hash] applied before handover on all paths of the asset
+  POLICY VERDICT: VIOLATED
+
+BUILD SUCCESSFUL in 1s
+17 actionable tasks: 1 executed, 16 up-to-date

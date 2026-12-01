@@ -1,0 +1,376 @@
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :spotlessInternalRegisterDependencies UP-TO-DATE
+> Task :app:spotlessKotlin UP-TO-DATE
+> Task :app:spotlessKotlinApply UP-TO-DATE
+> Task :app:spotlessKotlinGradle UP-TO-DATE
+> Task :app:spotlessKotlinGradleApply UP-TO-DATE
+> Task :app:spotlessApply UP-TO-DATE
+> Task :app:compileKotlin UP-TO-DATE
+> Task :app:compileJava NO-SOURCE
+> Task :app:processResources UP-TO-DATE
+> Task :app:classes UP-TO-DATE
+
+> Task :app:run
+uc-odrl is starting... scanning: /Users/ronitsajnani/Desktop/thesis/examples/java/jenkinspack/mut_no_encryption
+20:52:30,879 INFO  ProjectBuilder Component 'application' rooted at /Users/ronitsajnani/Desktop/thesis/examples/java/jenkinspack/mut_no_encryption
+20:52:30,889 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaExternalTypeHierarchyResolver
+20:52:30,889 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaImportResolver
+20:52:30,889 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaExtraPass
+20:52:30,890 INFO  TranslationConfiguration$Builder Passes before enforcing order: [TypeHierarchyResolver, SymbolResolver, ImportResolver, DFGPass, DynamicInvokeResolver, EvaluationOrderGraphPass, TypeResolver, PointsToPass, ResolveCallAmbiguityPass, ResolveMemberAmbiguityPass, BasicBlockCollectorPass, SccPass, LoadPersistedConcepts, JavaExternalTypeHierarchyResolver, JavaImportResolver, JavaExtraPass]
+20:52:30,897 INFO  TranslationConfiguration$Builder The following mermaid graph represents the pass dependencies: 
+```mermaid
+flowchart TD;
+    subgraph FirstPassesSubgraph ["First Passes"];
+    end;
+    subgraph LastPassesSubgraph ["Last Passes"];
+    end;
+    FirstPassesSubgraph~~~NormalPassesSubgraph;
+    subgraph NormalPassesSubgraph ["Normal Passes"];
+        ControlFlowSensitiveDFGPass-.->DynamicInvokeResolver;
+        PointsToPass-.->DynamicInvokeResolver;
+        BasicBlockCollectorPass-.->SccPass;
+        ControlFlowSensitiveDFGPass-.->LoadPersistedConcepts;
+        TypeResolver-->TypeHierarchyResolver;
+        TypeResolver-->SymbolResolver;
+        TypeHierarchyResolver-->SymbolResolver;
+        EvaluationOrderGraphPass-->SymbolResolver;
+        ImportResolver-->SymbolResolver;
+        SymbolResolver-->DFGPass;
+        NonLocalVariablesIdentificationPass-->DFGPass;
+        SymbolResolver-->DynamicInvokeResolver;
+        DFGPass-->DynamicInvokeResolver;
+        ImportResolver-->TypeResolver;
+        SymbolResolver-->PointsToPass;
+        EvaluationOrderGraphPass-->PointsToPass;
+        DFGPass-->PointsToPass;
+        TypeResolver-->ResolveCallAmbiguityPass;
+        ImportResolver-->ResolveMemberAmbiguityPass;
+        EvaluationOrderGraphPass-->BasicBlockCollectorPass;
+        EvaluationOrderGraphPass-->SccPass;
+        DFGPass-->LoadPersistedConcepts;
+        TypeHierarchyResolver-->JavaExternalTypeHierarchyResolver;
+        TypeHierarchyResolver-->JavaImportResolver;
+        TypeResolver-->JavaExtraPass;
+        ResolveCallAmbiguityPass-.->EvaluationOrderGraphPass;
+        ResolveMemberAmbiguityPass-.->EvaluationOrderGraphPass;
+        ResolveMemberAmbiguityPass-.->ResolveCallAmbiguityPass;
+        LoadPersistedConcepts-.->ConceptPass;
+        JavaExternalTypeHierarchyResolver-.->JavaImportResolver;
+        JavaExtraPass-.->SymbolResolver;
+    end;
+    NormalPassesSubgraph~~~LastPassesSubgraph;
+```
+20:52:30,897 INFO  PassOrderingHelper Passes after enforcing order: [[ImportResolver], [TypeResolver, ResolveMemberAmbiguityPass], [TypeHierarchyResolver, ResolveCallAmbiguityPass, JavaExtraPass], [EvaluationOrderGraphPass, JavaExternalTypeHierarchyResolver], [SymbolResolver, BasicBlockCollectorPass, JavaImportResolver], [NonLocalVariablesIdentificationPass, SccPass], [DFGPass], [PointsToPass, LoadPersistedConcepts], [DynamicInvokeResolver]]
+20:52:30,907 INFO  MeasurementHolder TranslationManager: Translation into full graph
+20:52:30,908 INFO  MeasurementHolder TranslationManager: Executing Language Frontend
+20:52:30,910 INFO  TranslationManager Parsing /Users/ronitsajnani/Desktop/thesis/examples/java/jenkinspack/mut_no_encryption/UsageStatistics.java
+20:52:30,923 INFO  JavaLanguageFrontend Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/jenkinspack/mut_no_encryption
+20:52:30,944 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file
+20:52:30,997 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file done in 51 ms
+20:52:30,997 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG
+20:52:31,214 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG done in 216 ms
+20:52:31,214 INFO  MeasurementHolder TranslationManager: Executing Language Frontend done in 306 ms
+20:52:31,215 INFO  MeasurementHolder ImportResolver: Executing Pass
+20:52:31,222 WARN  ScopeManager unknown: Could not find the scope java needed to resolve java.lang
+20:52:31,230 INFO  MeasurementHolder ImportResolver: Executing Pass done in 14 ms
+20:52:31,230 INFO  MeasurementHolder TypeResolver: Executing Pass
+20:52:31,231 WARN  ScopeManager unknown: Could not find the scope java.util.logging needed to resolve java.util.logging.Logger
+20:52:31,231 WARN  ScopeManager unknown: Could not find the scope java.util.logging needed to resolve java.util.logging.Logger
+20:52:31,231 WARN  ScopeManager unknown: Could not find the scope java.util needed to resolve java.util.logging
+20:52:31,232 WARN  ScopeManager unknown: Could not find the scope java.security.interfaces needed to resolve java.security.interfaces.RSAPublicKey
+20:52:31,232 WARN  ScopeManager unknown: Could not find the scope java.security.interfaces needed to resolve java.security.interfaces.RSAPublicKey
+20:52:31,232 WARN  ScopeManager unknown: Could not find the scope java.security needed to resolve java.security.interfaces
+20:52:31,233 WARN  ScopeManager unknown: Could not find the scope java.security.spec needed to resolve java.security.spec.X509EncodedKeySpec
+20:52:31,233 WARN  ScopeManager unknown: Could not find the scope java.security.spec needed to resolve java.security.spec.X509EncodedKeySpec
+20:52:31,233 WARN  ScopeManager unknown: Could not find the scope jenkins.model needed to resolve jenkins.model.Jenkins
+20:52:31,234 WARN  ScopeManager unknown: Could not find the scope jenkins.model needed to resolve jenkins.model.Jenkins
+20:52:31,234 WARN  ScopeManager unknown: Could not find the scope jenkins needed to resolve jenkins.model
+20:52:31,234 WARN  ScopeManager unknown: Could not find the scope net.sf.json needed to resolve net.sf.json.JSONObject
+20:52:31,234 WARN  ScopeManager unknown: Could not find the scope net.sf.json needed to resolve net.sf.json.JSONObject
+20:52:31,234 WARN  ScopeManager unknown: Could not find the scope net.sf needed to resolve net.sf.json
+20:52:31,234 WARN  ScopeManager unknown: Could not find the scope net needed to resolve net.sf
+20:52:31,235 WARN  ScopeManager unknown: Could not find the scope hudson.model.ArchitectureMonitor needed to resolve hudson.model.ArchitectureMonitor.DescriptorImpl
+20:52:31,235 WARN  ScopeManager unknown: Could not find the scope hudson.model.ArchitectureMonitor needed to resolve hudson.model.ArchitectureMonitor.DescriptorImpl
+20:52:31,236 WARN  ScopeManager unknown: Could not find the scope java.io needed to resolve java.io.ByteArrayOutputStream
+20:52:31,236 WARN  ScopeManager unknown: Could not find the scope java.io needed to resolve java.io.ByteArrayOutputStream
+20:52:31,236 WARN  ScopeManager unknown: Could not find the scope java.util.zip needed to resolve java.util.zip.GZIPOutputStream
+20:52:31,236 WARN  ScopeManager unknown: Could not find the scope java.util.zip needed to resolve java.util.zip.GZIPOutputStream
+20:52:31,237 WARN  ScopeManager unknown: Could not find the scope java.nio.charset needed to resolve java.nio.charset.Charset
+20:52:31,237 WARN  ScopeManager unknown: Could not find the scope java.nio.charset needed to resolve java.nio.charset.Charset
+20:52:31,237 WARN  ScopeManager unknown: Could not find the scope java.nio needed to resolve java.nio.charset
+20:52:31,237 WARN  ScopeManager unknown: Could not find the scope java.util.Base64 needed to resolve java.util.Base64.Encoder
+20:52:31,237 WARN  ScopeManager unknown: Could not find the scope java.util.Base64 needed to resolve java.util.Base64.Encoder
+20:52:31,238 WARN  ScopeManager unknown: Could not find the scope hudson.security needed to resolve hudson.security.Permission
+20:52:31,238 WARN  ScopeManager unknown: Could not find the scope hudson.security needed to resolve hudson.security.Permission
+20:52:31,238 WARN  ScopeManager unknown: Could not find the scope org.kohsuke.stapler needed to resolve org.kohsuke.stapler.StaplerRequest2
+20:52:31,238 WARN  ScopeManager unknown: Could not find the scope org.kohsuke.stapler needed to resolve org.kohsuke.stapler.StaplerRequest2
+20:52:31,238 WARN  ScopeManager unknown: Could not find the scope org.kohsuke needed to resolve org.kohsuke.stapler
+20:52:31,238 WARN  ScopeManager unknown: Could not find the scope org needed to resolve org.kohsuke
+20:52:31,242 WARN  ScopeManager unknown: Could not find the scope javax.crypto needed to resolve javax.crypto.Cipher
+20:52:31,242 WARN  ScopeManager unknown: Could not find the scope javax.crypto needed to resolve javax.crypto.Cipher
+20:52:31,242 WARN  ScopeManager unknown: Could not find the scope javax needed to resolve javax.crypto
+20:52:31,243 WARN  ScopeManager unknown: Could not find the scope javax.crypto.spec needed to resolve javax.crypto.spec.IvParameterSpec
+20:52:31,243 WARN  ScopeManager unknown: Could not find the scope javax.crypto.spec needed to resolve javax.crypto.spec.IvParameterSpec
+20:52:31,245 WARN  ScopeManager unknown: Could not find the scope java.math needed to resolve java.math.BigInteger
+20:52:31,245 WARN  ScopeManager unknown: Could not find the scope java.math needed to resolve java.math.BigInteger
+20:52:31,246 INFO  MeasurementHolder TypeResolver: Executing Pass done in 15 ms
+20:52:31,246 INFO  MeasurementHolder ResolveMemberAmbiguityPass: Executing Pass
+20:52:31,253 INFO  MeasurementHolder ResolveMemberAmbiguityPass: Executing Pass done in 7 ms
+20:52:31,253 INFO  MeasurementHolder TypeHierarchyResolver: Executing Pass
+20:52:31,257 INFO  MeasurementHolder TypeHierarchyResolver: Executing Pass done in 3 ms
+20:52:31,257 INFO  MeasurementHolder ResolveCallAmbiguityPass: Executing Pass
+20:52:31,258 INFO  MeasurementHolder ResolveCallAmbiguityPass: Executing Pass done in 0 ms
+20:52:31,258 INFO  MeasurementHolder JavaExtraPass: Executing Pass
+20:52:31,262 INFO  MeasurementHolder JavaExtraPass: Executing Pass done in 3 ms
+20:52:31,262 INFO  MeasurementHolder EvaluationOrderGraphPass: Executing Pass
+20:52:31,270 INFO  MeasurementHolder EvaluationOrderGraphPass: Executing Pass done in 8 ms
+20:52:31,270 INFO  MeasurementHolder JavaExternalTypeHierarchyResolver: Executing Pass
+20:52:31,271 INFO  JavaExternalTypeHierarchyResolver Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/jenkinspack/mut_no_encryption
+20:52:31,283 INFO  MeasurementHolder JavaExternalTypeHierarchyResolver: Executing Pass done in 12 ms
+20:52:31,283 INFO  MeasurementHolder SymbolResolver: Executing Pass
+20:52:31,290 WARN  SymbolResolver UsageStatistics.java:79:56: Did not find a declaration for class
+20:52:31,294 WARN  SymbolResolver UsageStatistics.java:79:39: Cannot resolve call to UNKNOWN.getLogger because the base type is unknown
+20:52:31,295 WARN  SymbolResolver UsageStatistics.java:323:37: Cannot resolve call to UNKNOWN.toMillis because the base type is unknown
+20:52:31,295 WARN  SymbolResolver UsageStatistics.java:326:66: Did not find a declaration for class
+20:52:31,295 WARN  SymbolResolver UsageStatistics.java:326:38: Cannot resolve call to UNKNOWN.getBoolean because the base type is unknown
+20:52:31,296 WARN  SymbolResolver UsageStatistics.java:112:20: Cannot resolve call to UNKNOWN.currentTimeMillis because the base type is unknown
+20:52:31,296 WARN  SymbolResolver UsageStatistics.java:130:16: Cannot resolve call to UNKNOWN.get because the base type is unknown
+20:52:31,296 WARN  SymbolResolver UsageStatistics.java:130:16: Cannot resolve call to UNKNOWN.isUsageStatisticsCollected because the base type is unknown
+20:52:31,296 WARN  SymbolResolver UsageStatistics.java:130:76: Cannot resolve call to UNKNOWN.useCompliantAlgorithms because the base type is unknown
+20:52:31,297 WARN  SymbolResolver UsageStatistics.java:136:41: Cannot resolve call to UNKNOWN.getInstance because the base type is unknown
+20:52:31,297 WARN  SymbolResolver UsageStatistics.java:137:87: Cannot resolve call to UNKNOWN.fromHexString because the base type is unknown
+20:52:31,298 WARN  SymbolResolver UsageStatistics.java:150:21: Cannot resolve call to UNKNOWN.get because the base type is unknown
+20:52:31,299 ERROR Inference UsageStatistics.java:155:35: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:31,300 WARN  SymbolResolver UsageStatistics.java:163:37: Cannot resolve call to UNKNOWN.getProperty because the base type is unknown
+20:52:31,300 WARN  SymbolResolver UsageStatistics.java:164:35: Cannot resolve call to UNKNOWN.getProperty because the base type is unknown
+20:52:31,300 WARN  SymbolResolver UsageStatistics.java:165:38: Cannot resolve call to UNKNOWN.getProperty because the base type is unknown
+20:52:31,301 WARN  SymbolResolver UsageStatistics.java:168:83: Did not find a declaration for class
+20:52:31,302 ERROR Inference UsageStatistics.java:175:33: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:31,303 WARN  SymbolResolver UsageStatistics.java:187:48: Cannot resolve call to UNKNOWN.all because the base type is unknown
+20:52:31,303 WARN  SymbolResolver UsageStatistics.java:187:48: Cannot resolve call to UNKNOWN.toArray because the base type is unknown
+20:52:31,303 WARN  SymbolResolver UsageStatistics.java:189:45: Did not find a declaration for class
+20:52:31,304 ERROR Inference UsageStatistics.java:200:22: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:31,305 WARN  SymbolResolver UsageStatistics.java:214:20: Cannot resolve call to UNKNOWN.getEncoder because the base type is unknown
+20:52:31,305 WARN  SymbolResolver UsageStatistics.java:233:17: Cannot resolve call to UNKNOWN.get because the base type is unknown
+20:52:31,305 WARN  ScopeManager UsageStatistics.java:233:52: Could not find the scope java.lang.Boolean needed to resolve java.lang.Boolean.TRUE
+20:52:31,305 WARN  ScopeManager UsageStatistics.java:233:52: Could not find the scope java.lang.Boolean needed to resolve java.lang.Boolean.TRUE
+20:52:31,306 WARN  PassHelperKt We should infer a variable java.lang.Boolean.TRUE in null, but this is not yet implemented.
+20:52:31,306 WARN  SymbolResolver UsageStatistics.java:233:52: Did not find a declaration for java.lang.Boolean.TRUE
+20:52:31,306 WARN  SymbolResolver UsageStatistics.java:233:17: Cannot resolve call to UNKNOWN.setNoUsageStatistics because the base type is unknown
+20:52:31,306 WARN  SymbolResolver UsageStatistics.java:235:17: Cannot resolve call to UNKNOWN.get because the base type is unknown
+20:52:31,306 WARN  SymbolResolver UsageStatistics.java:235:17: Cannot resolve call to UNKNOWN.setNoUsageStatistics because the base type is unknown
+20:52:31,306 WARN  ScopeManager UsageStatistics.java:235:98: Could not find the scope java.lang.Boolean needed to resolve java.lang.Boolean.TRUE
+20:52:31,306 WARN  ScopeManager UsageStatistics.java:235:98: Could not find the scope java.lang.Boolean needed to resolve java.lang.Boolean.TRUE
+20:52:31,306 WARN  PassHelperKt We should infer a variable java.lang.Boolean.TRUE in null, but this is not yet implemented.
+20:52:31,306 WARN  SymbolResolver UsageStatistics.java:235:98: Did not find a declaration for java.lang.Boolean.TRUE
+20:52:31,306 WARN  ScopeManager UsageStatistics.java:303:21: Could not find the scope java.lang.String needed to resolve java.lang.String.indexOf
+20:52:31,306 WARN  ScopeManager UsageStatistics.java:303:21: Could not find the scope java.lang needed to resolve java.lang.String
+20:52:31,307 WARN  SymbolResolver UsageStatistics.java:308:25: Cannot resolve call to UNKNOWN.getInstance because the base type is unknown
+20:52:31,309 WARN  SymbolResolver UsageStatistics.java:256:32: Cannot resolve call to UNKNOWN.getInstance because the base type is unknown
+20:52:31,309 WARN  SymbolResolver UsageStatistics.java:262:26: Cannot resolve call to UNKNOWN.getCipher because the base type is unknown
+20:52:31,311 WARN  SymbolResolver UsageStatistics.java:292:26: Cannot resolve call to UNKNOWN.getCipher because the base type is unknown
+20:52:31,312 INFO  MeasurementHolder SymbolResolver: Executing Pass done in 29 ms
+20:52:31,313 INFO  MeasurementHolder BasicBlockCollectorPass: Executing Pass
+20:52:31,320 INFO  MeasurementHolder BasicBlockCollectorPass: Executing Pass done in 7 ms
+20:52:31,320 INFO  MeasurementHolder JavaImportResolver: Executing Pass
+20:52:31,322 INFO  MeasurementHolder JavaImportResolver: Executing Pass done in 1 ms
+20:52:31,322 INFO  MeasurementHolder NonLocalVariablesIdentificationPass: Executing Pass
+20:52:31,326 INFO  MeasurementHolder NonLocalVariablesIdentificationPass: Executing Pass done in 4 ms
+20:52:31,326 INFO  MeasurementHolder SccPass: Executing Pass
+20:52:31,338 INFO  MeasurementHolder SccPass: Executing Pass done in 11 ms
+20:52:31,338 INFO  MeasurementHolder DFGPass: Executing Pass
+20:52:31,339 INFO  DFGPass Function summaries database has 0 entries
+20:52:31,345 INFO  MeasurementHolder DFGPass: Executing Pass done in 6 ms
+20:52:31,345 INFO  MeasurementHolder PointsToPass: Executing Pass
+20:52:31,352 INFO  OrderingHelpersKt Ordering all functions according to their dependencies
+20:52:31,352 INFO  OrderingHelpersKt Ordered 72 functions
+20:52:31,360 INFO  PointsToPass Analyzing function hudson.PluginWrapper.getShortName. Complexity: 0. (Function 1 / 72)
+20:52:31,371 INFO  PointsToPass Analyzing function hudson.PluginWrapper.getVersion. Complexity: 0. (Function 2 / 72)
+20:52:31,372 INFO  PointsToPass Analyzing function hudson.PluginWrapper.isActive. Complexity: 0. (Function 3 / 72)
+20:52:31,372 INFO  PointsToPass Analyzing function hudson.model.ArchitectureMonitor.DescriptorImpl.get. Complexity: 0. (Function 4 / 72)
+20:52:31,374 INFO  PointsToPass Analyzing function hudson.model.Computer.getNode. Complexity: 0. (Function 5 / 72)
+20:52:31,374 INFO  PointsToPass Analyzing function hudson.model.Computer.getNumExecutors. Complexity: 0. (Function 6 / 72)
+20:52:31,374 INFO  PointsToPass Analyzing function hudson.model.FormException.FormException. Complexity: 0. (Function 7 / 72)
+20:52:31,375 INFO  PointsToPass Analyzing function hudson.model.TopLevelItem.getDescriptor. Complexity: 0. (Function 8 / 72)
+20:52:31,377 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.UsageStatistics. Complexity: 0. (Function 9 / 72)
+20:52:31,386 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.getName. Complexity: 0. (Function 10 / 72)
+20:52:31,386 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.getRequiredGlobalConfigPagePermission. Complexity: 0. (Function 11 / 72)
+20:52:31,387 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.isEnabled. Complexity: 0. (Function 12 / 72)
+20:52:31,390 INFO  PointsToPass Analyzing function java.io.ByteArrayOutputStream.ByteArrayOutputStream. Complexity: 0. (Function 13 / 72)
+20:52:31,390 INFO  PointsToPass Analyzing function java.io.ByteArrayOutputStream.toByteArray. Complexity: 0. (Function 14 / 72)
+20:52:31,390 INFO  PointsToPass Analyzing function java.io.DataInputStream.DataInputStream. Complexity: 0. (Function 15 / 72)
+20:52:31,390 INFO  PointsToPass Analyzing function java.io.DataInputStream.readFully. Complexity: 0. (Function 16 / 72)
+20:52:31,391 INFO  PointsToPass Analyzing function java.io.FilterInputStream.FilterInputStream. Complexity: 0. (Function 17 / 72)
+20:52:31,391 INFO  PointsToPass Analyzing function java.io.FilterOutputStream.FilterOutputStream. Complexity: 0. (Function 18 / 72)
+20:52:31,391 INFO  PointsToPass Analyzing function java.io.OutputStream.write. Complexity: 0. (Function 19 / 72)
+20:52:31,392 INFO  PointsToPass Analyzing function java.io.OutputStreamWriter.OutputStreamWriter. Complexity: 0. (Function 20 / 72)
+20:52:31,392 INFO  PointsToPass Analyzing function java.lang.Error.Error. Complexity: 0. (Function 21 / 72)
+20:52:31,392 INFO  PointsToPass Analyzing function java.lang.String.equals. Complexity: 0. (Function 22 / 72)
+20:52:31,392 INFO  PointsToPass Analyzing function java.lang.String.indexOf. Complexity: 0. (Function 23 / 72)
+20:52:31,393 INFO  PointsToPass Analyzing function java.lang.String.substring. Complexity: 0. (Function 24 / 72)
+20:52:31,393 INFO  PointsToPass Analyzing function java.lang.Throwable.getMessage. Complexity: 0. (Function 25 / 72)
+20:52:31,393 INFO  PointsToPass Analyzing function java.math.BigInteger.bitLength. Complexity: 0. (Function 26 / 72)
+20:52:31,393 INFO  PointsToPass Analyzing function java.security.KeyFactory.generatePublic. Complexity: 0. (Function 27 / 72)
+20:52:31,393 INFO  PointsToPass Analyzing function java.security.interfaces.RSAKey.getModulus. Complexity: 0. (Function 28 / 72)
+20:52:31,393 INFO  PointsToPass Analyzing function java.security.spec.X509EncodedKeySpec.X509EncodedKeySpec. Complexity: 0. (Function 29 / 72)
+20:52:31,394 INFO  PointsToPass Analyzing function java.util.ArrayList.ArrayList. Complexity: 0. (Function 30 / 72)
+20:52:31,394 INFO  PointsToPass Analyzing function java.util.ArrayList.add. Complexity: 0. (Function 31 / 72)
+20:52:31,394 INFO  PointsToPass Analyzing function java.util.Base64.Encoder.encodeToString. Complexity: 0. (Function 32 / 72)
+20:52:31,394 INFO  PointsToPass Analyzing function java.util.logging.Logger.log. Complexity: 0. (Function 33 / 72)
+20:52:31,395 INFO  PointsToPass Analyzing function java.util.logging.Logger.log. Complexity: 0. (Function 34 / 72)
+20:52:31,395 INFO  PointsToPass Analyzing function java.util.zip.GZIPOutputStream.GZIPOutputStream. Complexity: 0. (Function 35 / 72)
+20:52:31,395 INFO  PointsToPass Analyzing function javax.crypto.Cipher.doFinal. Complexity: 0. (Function 36 / 72)
+20:52:31,395 INFO  PointsToPass Analyzing function javax.crypto.Cipher.doFinal. Complexity: 0. (Function 37 / 72)
+20:52:31,396 INFO  PointsToPass Analyzing function javax.crypto.Cipher.init. Complexity: 0. (Function 38 / 72)
+20:52:31,396 INFO  PointsToPass Analyzing function javax.crypto.Cipher.init. Complexity: 0. (Function 39 / 72)
+20:52:31,396 INFO  PointsToPass Analyzing function javax.crypto.CipherInputStream.CipherInputStream. Complexity: 0. (Function 40 / 72)
+20:52:31,396 INFO  PointsToPass Analyzing function javax.crypto.CipherOutputStream.CipherOutputStream. Complexity: 0. (Function 41 / 72)
+20:52:31,397 INFO  PointsToPass Analyzing function javax.crypto.KeyGenerator.generateKey. Complexity: 0. (Function 42 / 72)
+20:52:31,397 INFO  PointsToPass Analyzing function javax.crypto.SecretKey.getEncoded. Complexity: 0. (Function 43 / 72)
+20:52:31,397 INFO  PointsToPass Analyzing function javax.crypto.spec.IvParameterSpec.IvParameterSpec. Complexity: 0. (Function 44 / 72)
+20:52:31,397 INFO  PointsToPass Analyzing function javax.crypto.spec.SecretKeySpec.SecretKeySpec. Complexity: 0. (Function 45 / 72)
+20:52:31,397 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.allItems. Complexity: 0. (Function 46 / 72)
+20:52:31,397 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getComputers. Complexity: 0. (Function 47 / 72)
+20:52:31,397 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getDescriptorByType. Complexity: 0. (Function 48 / 72)
+20:52:31,398 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getLegacyInstanceId. Complexity: 0. (Function 49 / 72)
+20:52:31,398 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getPluginManager. Complexity: 0. (Function 50 / 72)
+20:52:31,398 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getServletContext. Complexity: 0. (Function 51 / 72)
+20:52:31,398 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.JSONObject. Complexity: 0. (Function 52 / 72)
+20:52:31,398 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.has. Complexity: 0. (Function 53 / 72)
+20:52:31,398 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 54 / 72)
+20:52:31,399 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 55 / 72)
+20:52:31,399 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 56 / 72)
+20:52:31,399 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 57 / 72)
+20:52:31,399 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 58 / 72)
+20:52:31,399 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 59 / 72)
+20:52:31,400 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 60 / 72)
+20:52:31,400 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.write. Complexity: 0. (Function 61 / 72)
+20:52:31,400 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.UsageStatistics. Complexity: 0. (Function 62 / 72)
+20:52:31,401 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.configure. Complexity: 0. (Function 63 / 72)
+20:52:31,406 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.getKey. Complexity: 0. (Function 64 / 72)
+20:52:31,410 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.getKeyAlgorithm. Complexity: 0. (Function 65 / 72)
+20:52:31,413 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.getStatData. Complexity: 16. (Function 66 / 72)
+20:52:31,659 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.isDue. Complexity: 2. (Function 67 / 72)
+20:52:31,660 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.toCipher. Complexity: 0. (Function 68 / 72)
+20:52:31,661 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.CombinedCipherInputStream.CombinedCipherInputStream. Complexity: 0. (Function 69 / 72)
+20:52:31,666 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.CombinedCipherOutputStream.CombinedCipherOutputStream. Complexity: 0. (Function 70 / 72)
+20:52:31,670 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.CombinedCipherInputStream.CombinedCipherInputStream. Complexity: 0. (Function 71 / 72)
+20:52:31,671 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.CombinedCipherOutputStream.CombinedCipherOutputStream. Complexity: 0. (Function 72 / 72)
+20:52:31,673 INFO  PointsToPass Analyzing function hudson.PluginWrapper.isActive. Complexity: 0. (Function 73 / 72)
+20:52:31,674 INFO  PointsToPass Analyzing function hudson.PluginWrapper.getShortName. Complexity: 0. (Function 74 / 72)
+20:52:31,674 INFO  PointsToPass Analyzing function hudson.PluginWrapper.getVersion. Complexity: 0. (Function 75 / 72)
+20:52:31,676 INFO  PointsToPass Analyzing function hudson.model.UsageStatistics.getName. Complexity: 0. (Function 84 / 72)
+20:52:31,676 INFO  PointsToPass Analyzing function hudson.model.Computer.getNode. Complexity: 0. (Function 87 / 72)
+20:52:31,676 INFO  PointsToPass Analyzing function hudson.model.Computer.getNumExecutors. Complexity: 0. (Function 88 / 72)
+20:52:31,676 INFO  PointsToPass Analyzing function hudson.model.TopLevelItem.getDescriptor. Complexity: 0. (Function 89 / 72)
+20:52:31,676 INFO  PointsToPass Analyzing function hudson.model.FormException.FormException. Complexity: 0. (Function 90 / 72)
+20:52:31,678 INFO  PointsToPass Analyzing function hudson.model.ArchitectureMonitor.DescriptorImpl.get. Complexity: 0. (Function 91 / 72)
+20:52:31,678 INFO  PointsToPass Analyzing function java.lang.Error.Error. Complexity: 0. (Function 92 / 72)
+20:52:31,678 INFO  PointsToPass Analyzing function java.lang.Throwable.getMessage. Complexity: 0. (Function 93 / 72)
+20:52:31,678 INFO  PointsToPass Analyzing function java.util.ArrayList.add. Complexity: 0. (Function 94 / 72)
+20:52:31,678 INFO  PointsToPass Analyzing function java.util.ArrayList.ArrayList. Complexity: 0. (Function 95 / 72)
+20:52:31,678 INFO  PointsToPass Analyzing function java.util.logging.Logger.log. Complexity: 0. (Function 96 / 72)
+20:52:31,678 INFO  PointsToPass Analyzing function java.util.logging.Logger.log. Complexity: 0. (Function 97 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.util.zip.GZIPOutputStream.GZIPOutputStream. Complexity: 0. (Function 98 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.util.Base64.Encoder.encodeToString. Complexity: 0. (Function 99 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.security.KeyFactory.generatePublic. Complexity: 0. (Function 100 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.security.interfaces.RSAKey.getModulus. Complexity: 0. (Function 101 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.security.spec.X509EncodedKeySpec.X509EncodedKeySpec. Complexity: 0. (Function 102 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.io.ByteArrayOutputStream.toByteArray. Complexity: 0. (Function 103 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.io.ByteArrayOutputStream.ByteArrayOutputStream. Complexity: 0. (Function 104 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.io.OutputStream.write. Complexity: 0. (Function 105 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.io.OutputStreamWriter.OutputStreamWriter. Complexity: 0. (Function 106 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.io.FilterOutputStream.FilterOutputStream. Complexity: 0. (Function 107 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.io.FilterInputStream.FilterInputStream. Complexity: 0. (Function 108 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.io.DataInputStream.readFully. Complexity: 0. (Function 109 / 72)
+20:52:31,679 INFO  PointsToPass Analyzing function java.io.DataInputStream.DataInputStream. Complexity: 0. (Function 110 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function java.math.BigInteger.bitLength. Complexity: 0. (Function 111 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function java.lang.String.indexOf. Complexity: 0. (Function 112 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function java.lang.String.substring. Complexity: 0. (Function 113 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function java.lang.String.equals. Complexity: 0. (Function 114 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getLegacyInstanceId. Complexity: 0. (Function 115 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getServletContext. Complexity: 0. (Function 116 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getComputers. Complexity: 0. (Function 117 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getDescriptorByType. Complexity: 0. (Function 118 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.getPluginManager. Complexity: 0. (Function 119 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function jenkins.model.Jenkins.allItems. Complexity: 0. (Function 120 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 121 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 122 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 123 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 124 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 125 / 72)
+20:52:31,680 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 126 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.put. Complexity: 0. (Function 127 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.write. Complexity: 0. (Function 128 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.has. Complexity: 0. (Function 129 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function net.sf.json.JSONObject.JSONObject. Complexity: 0. (Function 130 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function javax.crypto.Cipher.init. Complexity: 0. (Function 131 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function javax.crypto.Cipher.doFinal. Complexity: 0. (Function 132 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function javax.crypto.Cipher.init. Complexity: 0. (Function 133 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function javax.crypto.Cipher.doFinal. Complexity: 0. (Function 134 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function javax.crypto.SecretKey.getEncoded. Complexity: 0. (Function 135 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function javax.crypto.KeyGenerator.generateKey. Complexity: 0. (Function 136 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function javax.crypto.CipherOutputStream.CipherOutputStream. Complexity: 0. (Function 137 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function javax.crypto.CipherInputStream.CipherInputStream. Complexity: 0. (Function 138 / 72)
+20:52:31,681 INFO  PointsToPass Analyzing function javax.crypto.spec.IvParameterSpec.IvParameterSpec. Complexity: 0. (Function 139 / 72)
+20:52:31,682 INFO  PointsToPass Analyzing function javax.crypto.spec.SecretKeySpec.SecretKeySpec. Complexity: 0. (Function 140 / 72)
+20:52:31,682 INFO  MeasurementHolder PointsToPass: Executing Pass done in 336 ms
+20:52:31,682 INFO  MeasurementHolder LoadPersistedConcepts: Executing Pass
+20:52:31,769 WARN  LoadPersistedConcepts Found 2 nodes for location UsageStatistics.java(152:24-152:40). Expected exactly one node.
+20:52:31,774 WARN  LoadPersistedConcepts Found 0 nodes for location UsageStatistics.java(208:42-208:95). Expected exactly one node.
+20:52:31,778 INFO  MeasurementHolder LoadPersistedConcepts: Executing Pass done in 96 ms
+20:52:31,779 INFO  MeasurementHolder DynamicInvokeResolver: Executing Pass
+20:52:31,780 INFO  MeasurementHolder DynamicInvokeResolver: Executing Pass done in 1 ms
+20:52:31,781 INFO  MeasurementHolder TranslationManager: Translation into full graph done in 872 ms
+20:52:31,782 INFO  TranslationManager Translated 0 LoC in total (872,000ms / LoC)
+20:52:31,782 INFO  UcOdrl Benchmark: analyzed code in 0 s.
+
+--- CPG summary ---
+Build time: 0 s
+Components: 1
+  - application (1 translation units)
+Languages (1): JavaLanguage
+Translation units: 1
+Translated files: 1
+Functions: 72
+Records: 53
+Namespaces: 29
+--- LLM concepts ---
+Concepts: 4
+  - Consent: Checks that the admin has not opted out of usage statistics
+  - UsageStatistics: The JSON object that collects the usage statistics
+  - UsageStatistics: The JSON object that collects the usage statistics
+  - Output: Writes the statistics JSON into the stream
+Operations: 4
+  - CheckConsent: Checks that the admin has not opted out of usage statistics
+  - Receive: The JSON object that collects the usage statistics
+  - Receive: The JSON object that collects the usage statistics
+  - Store: Writes the statistics JSON into the stream
+
+
+--- policy-encrypted-consent ---
+PARSED rule: actions=[use] constraints=[] target=http://example.com/ids/data/usage-statistics
+PLAN permission[0].target.refinement[0] -> PRECEDING_OP [Encrypt] on sinks [use] | value=null | asset=http://example.com/ids/data/usage-statistics
+PLAN permission[0].duty[0] -> DOMINATING_GUARD CheckConsent on sinks [use] | value=null | asset=http://example.com/ids/data/usage-statistics
+    [trace] sink at line 211: data argument ['o'], paths that reach [Encrypt]: 0, paths that do not: 1
+    [trace]   channel paths without [Encrypt]: [PATH_ENDED: Reference@211 <- Variable@210 <- New@210 <- Construction@210 <- Constructor@null <- Parameter@null <- Reference@210 <- Variable@209 <- New@209 <- Construction@209 <- Constructor@null <- Parameter@null <- Reference@209 <- Variable@205 <- New@205 <- Construction@205 <- Constructor@null, PATH_ENDED: Reference@211 <- Variable@210 <- New@210 <- Construction@210 <- Constructor@null <- Parameter@null <- MemberAccess@210 <- Field@null, PATH_ENDED: Reference@211 <- Variable@210 <- New@210 <- Construction@210 <- Constructor@null <- Parameter@null <- MemberAccess@210 <- Reference@210]
+    [trace] sinks labelled [ServeData, Send, Read, Distribute, Display, Store, Process] at lines [211]; bound: 1, skipped: 0
+    [trace] sink at line 211: blockReached=false (a [CheckConsent] node is reached), unblockedEnd=true, complete=true
+  VIOLATED  permission[0].target.refinement[0]: preceding_op([Encrypt] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UsageStatistics.java(211:17-211:28)  path of the asset to handover without [Encrypt], and the channel is not protected on all paths
+  VIOLATED  permission[0].duty[0]: dominating_guard([CheckConsent] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UsageStatistics.java(211:17-211:28)  no guard [CheckConsent] before handover
+  POLICY VERDICT: VIOLATED
+
+BUILD SUCCESSFUL in 1s
+17 actionable tasks: 1 executed, 16 up-to-date

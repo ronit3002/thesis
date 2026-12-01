@@ -1,0 +1,25 @@
+# DFG function summaries for library methods that write into their base object.
+# Without a summary, a call without a body only passes data from its arguments into its result.
+- functionDeclaration:
+    language: de.fraunhofer.aisec.cpg.frontends.python.PythonLanguage
+    methodName: update
+  dataFlows:
+    - from: param0
+      to: base
+      dfgType: full
+
+- functionDeclaration:
+    language: de.fraunhofer.aisec.cpg.frontends.python.PythonLanguage
+    methodName: append
+  dataFlows:
+    - from: param0
+      to: base
+      dfgType: full
+
+- functionDeclaration:
+    language: de.fraunhofer.aisec.cpg.frontends.python.PythonLanguage
+    methodName: extend
+  dataFlows:
+    - from: param0
+      to: base
+      dfgType: full

@@ -17,7 +17,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/blog-post"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/flaskrpack/flaskr/blog.py"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/python/flaskrpack/flaskr/blog.py"
       region: "88:12-88:14"
   - concept:
       name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"
@@ -37,7 +37,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/blog-post"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/flaskrpack/flaskr/blog.py"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/python/flaskrpack/flaskr/blog.py"
       region: "115:12-115:14"
   - concept:
       name: "de.fraunhofer.aisec.cpg.graph.concepts.GenericLLMConcept"

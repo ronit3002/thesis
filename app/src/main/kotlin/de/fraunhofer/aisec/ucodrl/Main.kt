@@ -127,7 +127,7 @@ class UcOdrl : CliktCommand(name = "uc-odrl") {
 
         val project =
             try {
-                setupProject(folderToScan, neo4j, conceptsFile)
+                setupProject(folderToScan, neo4j, conceptsFile, functionSummaries)
             } catch (e: IllegalArgumentException) {
                 log.error("Failed to set up project: {}", e.message)
                 exitProcess(2)
@@ -213,7 +213,12 @@ class UcOdrl : CliktCommand(name = "uc-odrl") {
  * @throws IllegalArgumentException if the path does not point to an existing, non-hidden file or
  *   directory.
  */
-fun setupProject(folder: String, withNeo4j: Boolean = false, conceptsFile: File? = null): Project {
+fun setupProject(
+    folder: String,
+    withNeo4j: Boolean = false,
+    conceptsFile: File? = null,
+    functionSummaries: List<File> = emptyList(),
+): Project {
     val path = Paths.get(folder).toAbsolutePath().normalize()
     val file = path.toFile()
     require(file.exists() && !file.isHidden) { "Please use a correct path. It was: $path" }
@@ -229,12 +234,17 @@ fun setupProject(folder: String, withNeo4j: Boolean = false, conceptsFile: File?
                     use<LoadPersistedConcepts>()
                 }
             }
-            if (conceptsFile != null) {
+            if (conceptsFile != null || functionSummaries.isNotEmpty()) {
                 translation { builder ->
-                    builder.configurePass(
-                        LoadPersistedConcepts::class,
-                        LoadPersistedConcepts.Configuration(conceptFiles = listOf(conceptsFile)),
-                    )
+                    if (conceptsFile != null) {
+                        builder.configurePass(
+                            LoadPersistedConcepts::class,
+                            LoadPersistedConcepts.Configuration(conceptFiles = listOf(conceptsFile)),
+                        )
+                    }
+                    if (functionSummaries.isNotEmpty()) {
+                        builder.registerFunctionSummaries(*functionSummaries.toTypedArray())
+                    }
                 }
             }
         }

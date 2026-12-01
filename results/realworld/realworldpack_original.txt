@@ -1,0 +1,325 @@
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :spotlessInternalRegisterDependencies UP-TO-DATE
+> Task :app:spotlessKotlin UP-TO-DATE
+> Task :app:spotlessKotlinApply UP-TO-DATE
+> Task :app:spotlessKotlinGradle UP-TO-DATE
+> Task :app:spotlessKotlinGradleApply UP-TO-DATE
+> Task :app:spotlessApply UP-TO-DATE
+> Task :app:compileKotlin UP-TO-DATE
+> Task :app:compileJava NO-SOURCE
+> Task :app:processResources UP-TO-DATE
+> Task :app:classes UP-TO-DATE
+
+> Task :app:run
+uc-odrl is starting... scanning: /Users/ronitsajnani/Desktop/thesis/examples/java/realworldpack/original
+20:52:32,723 INFO  ProjectBuilder Component 'application' rooted at /Users/ronitsajnani/Desktop/thesis/examples/java/realworldpack/original
+20:52:32,733 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaExternalTypeHierarchyResolver
+20:52:32,733 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaImportResolver
+20:52:32,733 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaExtraPass
+20:52:32,734 INFO  TranslationConfiguration$Builder Passes before enforcing order: [TypeHierarchyResolver, SymbolResolver, ImportResolver, DFGPass, DynamicInvokeResolver, EvaluationOrderGraphPass, TypeResolver, PointsToPass, ResolveCallAmbiguityPass, ResolveMemberAmbiguityPass, BasicBlockCollectorPass, SccPass, LoadPersistedConcepts, JavaExternalTypeHierarchyResolver, JavaImportResolver, JavaExtraPass]
+20:52:32,741 INFO  TranslationConfiguration$Builder The following mermaid graph represents the pass dependencies: 
+```mermaid
+flowchart TD;
+    subgraph FirstPassesSubgraph ["First Passes"];
+    end;
+    subgraph LastPassesSubgraph ["Last Passes"];
+    end;
+    FirstPassesSubgraph~~~NormalPassesSubgraph;
+    subgraph NormalPassesSubgraph ["Normal Passes"];
+        ControlFlowSensitiveDFGPass-.->DynamicInvokeResolver;
+        PointsToPass-.->DynamicInvokeResolver;
+        BasicBlockCollectorPass-.->SccPass;
+        ControlFlowSensitiveDFGPass-.->LoadPersistedConcepts;
+        TypeResolver-->TypeHierarchyResolver;
+        TypeResolver-->SymbolResolver;
+        TypeHierarchyResolver-->SymbolResolver;
+        EvaluationOrderGraphPass-->SymbolResolver;
+        ImportResolver-->SymbolResolver;
+        SymbolResolver-->DFGPass;
+        NonLocalVariablesIdentificationPass-->DFGPass;
+        SymbolResolver-->DynamicInvokeResolver;
+        DFGPass-->DynamicInvokeResolver;
+        ImportResolver-->TypeResolver;
+        SymbolResolver-->PointsToPass;
+        EvaluationOrderGraphPass-->PointsToPass;
+        DFGPass-->PointsToPass;
+        TypeResolver-->ResolveCallAmbiguityPass;
+        ImportResolver-->ResolveMemberAmbiguityPass;
+        EvaluationOrderGraphPass-->BasicBlockCollectorPass;
+        EvaluationOrderGraphPass-->SccPass;
+        DFGPass-->LoadPersistedConcepts;
+        TypeHierarchyResolver-->JavaExternalTypeHierarchyResolver;
+        TypeHierarchyResolver-->JavaImportResolver;
+        TypeResolver-->JavaExtraPass;
+        ResolveCallAmbiguityPass-.->EvaluationOrderGraphPass;
+        ResolveMemberAmbiguityPass-.->EvaluationOrderGraphPass;
+        ResolveMemberAmbiguityPass-.->ResolveCallAmbiguityPass;
+        LoadPersistedConcepts-.->ConceptPass;
+        JavaExternalTypeHierarchyResolver-.->JavaImportResolver;
+        JavaExtraPass-.->SymbolResolver;
+    end;
+    NormalPassesSubgraph~~~LastPassesSubgraph;
+```
+20:52:32,741 INFO  PassOrderingHelper Passes after enforcing order: [[ImportResolver], [TypeResolver, ResolveMemberAmbiguityPass], [TypeHierarchyResolver, ResolveCallAmbiguityPass, JavaExtraPass], [EvaluationOrderGraphPass, JavaExternalTypeHierarchyResolver], [SymbolResolver, BasicBlockCollectorPass, JavaImportResolver], [NonLocalVariablesIdentificationPass, SccPass], [DFGPass], [PointsToPass, LoadPersistedConcepts], [DynamicInvokeResolver]]
+20:52:32,751 INFO  MeasurementHolder TranslationManager: Translation into full graph
+20:52:32,752 INFO  MeasurementHolder TranslationManager: Executing Language Frontend
+20:52:32,754 INFO  TranslationManager Parsing /Users/ronitsajnani/Desktop/thesis/examples/java/realworldpack/original/AuthorizationService.java
+20:52:32,767 INFO  JavaLanguageFrontend Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/realworldpack/original
+20:52:32,788 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file
+20:52:32,818 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file done in 28 ms
+20:52:32,819 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG
+20:52:32,906 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG done in 87 ms
+20:52:32,906 INFO  TranslationManager Parsing /Users/ronitsajnani/Desktop/thesis/examples/java/realworldpack/original/ArticleMutation.java
+20:52:32,906 INFO  JavaLanguageFrontend Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/realworldpack/original
+20:52:32,907 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file
+20:52:32,912 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file done in 5 ms
+20:52:32,912 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG
+20:52:32,930 ERROR Handler ArticleMutation.java:38:59: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:32,957 ERROR Handler ArticleMutation.java:57:56: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:32,958 ERROR Handler ArticleMutation.java:58:59: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:32,977 ERROR Handler ArticleMutation.java:74:59: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:32,979 ERROR Handler ArticleMutation.java:76:56: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:32,984 ERROR Handler ArticleMutation.java:87:59: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:32,985 ERROR Handler ArticleMutation.java:89:56: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:32,989 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:32,994 ERROR Handler ArticleMutation.java:104:59: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:32,995 ERROR Handler ArticleMutation.java:106:56: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:33,001 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG done in 88 ms
+20:52:33,001 INFO  MeasurementHolder TranslationManager: Executing Language Frontend done in 249 ms
+20:52:33,001 INFO  MeasurementHolder ImportResolver: Executing Pass
+20:52:33,008 WARN  ScopeManager unknown: Could not find the scope java needed to resolve java.lang
+20:52:33,017 INFO  MeasurementHolder ImportResolver: Executing Pass done in 15 ms
+20:52:33,017 INFO  MeasurementHolder TypeResolver: Executing Pass
+20:52:33,018 WARN  ScopeManager unknown: Could not find the scope io.spring.core.user needed to resolve io.spring.core.user.User
+20:52:33,018 WARN  ScopeManager unknown: Could not find the scope io.spring.core.user needed to resolve io.spring.core.user.User
+20:52:33,019 WARN  ScopeManager unknown: Could not find the scope io.spring.core.article needed to resolve io.spring.core.article.Article
+20:52:33,019 WARN  ScopeManager unknown: Could not find the scope io.spring.core.article needed to resolve io.spring.core.article.Article
+20:52:33,019 WARN  ScopeManager unknown: Could not find the scope io.spring.core.comment needed to resolve io.spring.core.comment.Comment
+20:52:33,019 WARN  ScopeManager unknown: Could not find the scope io.spring.core.comment needed to resolve io.spring.core.comment.Comment
+20:52:33,020 WARN  ScopeManager unknown: Could not find the scope io.spring.application.article needed to resolve io.spring.application.article.ArticleCommandService
+20:52:33,020 WARN  ScopeManager unknown: Could not find the scope io.spring.application.article needed to resolve io.spring.application.article.ArticleCommandService
+20:52:33,020 WARN  ScopeManager unknown: Could not find the scope io.spring.application needed to resolve io.spring.application.article
+20:52:33,020 WARN  ScopeManager unknown: Could not find the scope io.spring.core.favorite needed to resolve io.spring.core.favorite.ArticleFavoriteRepository
+20:52:33,020 WARN  ScopeManager unknown: Could not find the scope io.spring.core.favorite needed to resolve io.spring.core.favorite.ArticleFavoriteRepository
+20:52:33,020 WARN  ScopeManager unknown: Could not find the scope io.spring.graphql.types needed to resolve io.spring.graphql.types.CreateArticleInput
+20:52:33,021 WARN  ScopeManager unknown: Could not find the scope io.spring.graphql.types needed to resolve io.spring.graphql.types.CreateArticleInput
+20:52:33,021 WARN  ScopeManager unknown: Could not find the scope graphql.execution needed to resolve graphql.execution.DataFetcherResult
+20:52:33,021 WARN  ScopeManager unknown: Could not find the scope graphql.execution needed to resolve graphql.execution.DataFetcherResult
+20:52:33,021 WARN  ScopeManager unknown: Could not find the scope java.util needed to resolve java.util.List<T>
+20:52:33,021 WARN  ScopeManager unknown: Could not find the scope java.util needed to resolve java.util.List<T>
+20:52:33,022 WARN  ScopeManager unknown: Could not find the scope io.spring.api.exception needed to resolve io.spring.api.exception.NoAuthorizationException
+20:52:33,022 WARN  ScopeManager unknown: Could not find the scope io.spring.api.exception needed to resolve io.spring.api.exception.NoAuthorizationException
+20:52:33,022 WARN  ScopeManager unknown: Could not find the scope io.spring.api needed to resolve io.spring.api.exception
+20:52:33,024 INFO  MeasurementHolder TypeResolver: Executing Pass done in 7 ms
+20:52:33,024 INFO  MeasurementHolder ResolveMemberAmbiguityPass: Executing Pass
+20:52:33,032 INFO  MeasurementHolder ResolveMemberAmbiguityPass: Executing Pass done in 7 ms
+20:52:33,032 INFO  MeasurementHolder TypeHierarchyResolver: Executing Pass
+20:52:33,035 INFO  MeasurementHolder TypeHierarchyResolver: Executing Pass done in 2 ms
+20:52:33,035 INFO  MeasurementHolder ResolveCallAmbiguityPass: Executing Pass
+20:52:33,035 INFO  MeasurementHolder ResolveCallAmbiguityPass: Executing Pass done in 0 ms
+20:52:33,035 INFO  MeasurementHolder JavaExtraPass: Executing Pass
+20:52:33,037 INFO  MeasurementHolder JavaExtraPass: Executing Pass done in 2 ms
+20:52:33,037 INFO  MeasurementHolder EvaluationOrderGraphPass: Executing Pass
+20:52:33,042 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:33,042 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:33,042 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:33,042 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:33,042 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:33,043 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:33,043 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:33,043 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:33,043 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:33,044 INFO  MeasurementHolder EvaluationOrderGraphPass: Executing Pass done in 6 ms
+20:52:33,044 INFO  MeasurementHolder JavaExternalTypeHierarchyResolver: Executing Pass
+20:52:33,045 INFO  JavaExternalTypeHierarchyResolver Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/realworldpack/original
+20:52:33,050 INFO  MeasurementHolder JavaExternalTypeHierarchyResolver: Executing Pass done in 5 ms
+20:52:33,050 INFO  MeasurementHolder SymbolResolver: Executing Pass
+20:52:33,058 ERROR Inference AuthorizationService.java:9:12: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:33,059 ERROR Inference AuthorizationService.java:13:12: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:33,060 ERROR Inference AuthorizationService.java:13:56: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:33,061 WARN  SymbolResolver ArticleMutation.java:38:17: Cannot resolve call to UNKNOWN.getCurrentUser because the base type is unknown
+20:52:33,061 WARN  SymbolResolver ArticleMutation.java:38:17: Cannot resolve call to UNKNOWN.orElseThrow because the base type is unknown
+20:52:33,061 WARN  SymbolResolver ArticleMutation.java:40:9: Cannot resolve call to UNKNOWN.builder because the base type is unknown
+20:52:33,061 WARN  SymbolResolver ArticleMutation.java:40:9: Cannot resolve call to UNKNOWN.title because the base type is unknown
+20:52:33,061 WARN  SymbolResolver ArticleMutation.java:40:9: Cannot resolve call to UNKNOWN.description because the base type is unknown
+20:52:33,062 WARN  SymbolResolver ArticleMutation.java:40:9: Cannot resolve call to UNKNOWN.body because the base type is unknown
+20:52:33,062 WARN  SymbolResolver ArticleMutation.java:44:51: Cannot resolve call to UNKNOWN.emptyList because the base type is unknown
+20:52:33,062 WARN  SymbolResolver ArticleMutation.java:40:9: Cannot resolve call to UNKNOWN.tagList because the base type is unknown
+20:52:33,062 WARN  SymbolResolver ArticleMutation.java:40:9: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,063 WARN  SymbolResolver ArticleMutation.java:47:12: Cannot resolve call to UNKNOWN.newResult because the base type is unknown
+20:52:33,063 WARN  SymbolResolver ArticleMutation.java:48:15: Cannot resolve call to UNKNOWN.newBuilder because the base type is unknown
+20:52:33,063 WARN  SymbolResolver ArticleMutation.java:48:15: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,063 WARN  SymbolResolver ArticleMutation.java:47:12: Cannot resolve call to UNKNOWN.data because the base type is unknown
+20:52:33,063 WARN  SymbolResolver ArticleMutation.java:47:12: Cannot resolve call to UNKNOWN.localContext because the base type is unknown
+20:52:33,063 WARN  SymbolResolver ArticleMutation.java:47:12: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,064 ERROR Inference ArticleMutation.java:57:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:33,064 WARN  SymbolResolver ArticleMutation.java:58:17: Cannot resolve call to UNKNOWN.getCurrentUser because the base type is unknown
+20:52:33,064 WARN  SymbolResolver ArticleMutation.java:58:17: Cannot resolve call to UNKNOWN.orElseThrow because the base type is unknown
+20:52:33,064 WARN  SymbolResolver ArticleMutation.java:59:10: Cannot resolve call to UNKNOWN.canWriteArticle because the base type is unknown
+20:52:33,065 WARN  SymbolResolver ArticleMutation.java:66:12: Cannot resolve call to UNKNOWN.newResult because the base type is unknown
+20:52:33,065 WARN  SymbolResolver ArticleMutation.java:67:15: Cannot resolve call to UNKNOWN.newBuilder because the base type is unknown
+20:52:33,066 WARN  SymbolResolver ArticleMutation.java:67:15: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,066 WARN  SymbolResolver ArticleMutation.java:66:12: Cannot resolve call to UNKNOWN.data because the base type is unknown
+20:52:33,066 WARN  SymbolResolver ArticleMutation.java:66:12: Cannot resolve call to UNKNOWN.localContext because the base type is unknown
+20:52:33,066 WARN  SymbolResolver ArticleMutation.java:66:12: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,066 WARN  SymbolResolver ArticleMutation.java:74:17: Cannot resolve call to UNKNOWN.getCurrentUser because the base type is unknown
+20:52:33,066 WARN  SymbolResolver ArticleMutation.java:74:17: Cannot resolve call to UNKNOWN.orElseThrow because the base type is unknown
+20:52:33,066 ERROR Inference ArticleMutation.java:76:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:33,067 WARN  SymbolResolver ArticleMutation.java:79:12: Cannot resolve call to UNKNOWN.newResult because the base type is unknown
+20:52:33,067 WARN  SymbolResolver ArticleMutation.java:80:15: Cannot resolve call to UNKNOWN.newBuilder because the base type is unknown
+20:52:33,067 WARN  SymbolResolver ArticleMutation.java:80:15: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,067 WARN  SymbolResolver ArticleMutation.java:79:12: Cannot resolve call to UNKNOWN.data because the base type is unknown
+20:52:33,067 WARN  SymbolResolver ArticleMutation.java:79:12: Cannot resolve call to UNKNOWN.localContext because the base type is unknown
+20:52:33,067 WARN  SymbolResolver ArticleMutation.java:79:12: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,067 WARN  SymbolResolver ArticleMutation.java:87:17: Cannot resolve call to UNKNOWN.getCurrentUser because the base type is unknown
+20:52:33,067 WARN  SymbolResolver ArticleMutation.java:87:17: Cannot resolve call to UNKNOWN.orElseThrow because the base type is unknown
+20:52:33,068 ERROR Inference ArticleMutation.java:89:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:33,068 ERROR Inference ArticleMutation.java:90:5: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:33,068 WARN  SymbolResolver ArticleMutation.java:96:12: Cannot resolve call to UNKNOWN.newResult because the base type is unknown
+20:52:33,068 WARN  SymbolResolver ArticleMutation.java:97:15: Cannot resolve call to UNKNOWN.newBuilder because the base type is unknown
+20:52:33,068 WARN  SymbolResolver ArticleMutation.java:97:15: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,068 WARN  SymbolResolver ArticleMutation.java:96:12: Cannot resolve call to UNKNOWN.data because the base type is unknown
+20:52:33,068 WARN  SymbolResolver ArticleMutation.java:96:12: Cannot resolve call to UNKNOWN.localContext because the base type is unknown
+20:52:33,068 WARN  SymbolResolver ArticleMutation.java:96:12: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,068 WARN  SymbolResolver ArticleMutation.java:104:17: Cannot resolve call to UNKNOWN.getCurrentUser because the base type is unknown
+20:52:33,068 WARN  SymbolResolver ArticleMutation.java:104:17: Cannot resolve call to UNKNOWN.orElseThrow because the base type is unknown
+20:52:33,069 ERROR Inference ArticleMutation.java:106:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:33,069 WARN  SymbolResolver ArticleMutation.java:108:10: Cannot resolve call to UNKNOWN.canWriteArticle because the base type is unknown
+20:52:33,069 WARN  SymbolResolver ArticleMutation.java:113:12: Cannot resolve call to UNKNOWN.newBuilder because the base type is unknown
+20:52:33,069 WARN  SymbolResolver ArticleMutation.java:113:12: Cannot resolve call to UNKNOWN.success because the base type is unknown
+20:52:33,069 WARN  SymbolResolver ArticleMutation.java:113:12: Cannot resolve call to UNKNOWN.build because the base type is unknown
+20:52:33,070 INFO  MeasurementHolder SymbolResolver: Executing Pass done in 19 ms
+20:52:33,070 INFO  MeasurementHolder BasicBlockCollectorPass: Executing Pass
+20:52:33,075 INFO  MeasurementHolder BasicBlockCollectorPass: Executing Pass done in 4 ms
+20:52:33,075 INFO  MeasurementHolder JavaImportResolver: Executing Pass
+20:52:33,076 INFO  MeasurementHolder JavaImportResolver: Executing Pass done in 1 ms
+20:52:33,076 INFO  MeasurementHolder NonLocalVariablesIdentificationPass: Executing Pass
+20:52:33,079 INFO  MeasurementHolder NonLocalVariablesIdentificationPass: Executing Pass done in 2 ms
+20:52:33,079 INFO  MeasurementHolder SccPass: Executing Pass
+20:52:33,083 INFO  MeasurementHolder SccPass: Executing Pass done in 3 ms
+20:52:33,083 INFO  MeasurementHolder DFGPass: Executing Pass
+20:52:33,083 INFO  DFGPass Function summaries database has 0 entries
+20:52:33,088 INFO  MeasurementHolder DFGPass: Executing Pass done in 4 ms
+20:52:33,088 INFO  MeasurementHolder PointsToPass: Executing Pass
+20:52:33,091 INFO  OrderingHelpersKt Ordering all functions according to their dependencies
+20:52:33,091 INFO  OrderingHelpersKt Ordered 31 functions
+20:52:33,099 INFO  PointsToPass Analyzing function io.spring.api.exception.NoAuthorizationException.NoAuthorizationException. Complexity: 0. (Function 1 / 31)
+20:52:33,108 INFO  PointsToPass Analyzing function io.spring.application.article.ArticleCommandService.createArticle. Complexity: 0. (Function 2 / 31)
+20:52:33,110 INFO  PointsToPass Analyzing function io.spring.application.article.ArticleCommandService.updateArticle. Complexity: 0. (Function 3 / 31)
+20:52:33,110 INFO  PointsToPass Analyzing function io.spring.application.article.UpdateArticleParam.UpdateArticleParam. Complexity: 0. (Function 4 / 31)
+20:52:33,112 INFO  PointsToPass Analyzing function io.spring.core.article.Article.getId. Complexity: 0. (Function 5 / 31)
+20:52:33,112 INFO  PointsToPass Analyzing function io.spring.core.article.Article.getUserId. Complexity: 0. (Function 6 / 31)
+20:52:33,113 INFO  PointsToPass Analyzing function io.spring.core.article.ArticleRepository.findBySlug. Complexity: 0. (Function 7 / 31)
+20:52:33,113 INFO  PointsToPass Analyzing function io.spring.core.article.ArticleRepository.remove. Complexity: 0. (Function 8 / 31)
+20:52:33,113 INFO  PointsToPass Analyzing function io.spring.core.comment.Comment.getUserId. Complexity: 0. (Function 9 / 31)
+20:52:33,113 INFO  PointsToPass Analyzing function io.spring.core.favorite.ArticleFavorite.ArticleFavorite. Complexity: 0. (Function 10 / 31)
+20:52:33,114 INFO  PointsToPass Analyzing function io.spring.core.favorite.ArticleFavoriteRepository.find. Complexity: 0. (Function 11 / 31)
+20:52:33,115 INFO  PointsToPass Analyzing function io.spring.core.favorite.ArticleFavoriteRepository.remove. Complexity: 0. (Function 12 / 31)
+20:52:33,115 INFO  PointsToPass Analyzing function io.spring.core.favorite.ArticleFavoriteRepository.save. Complexity: 0. (Function 13 / 31)
+20:52:33,115 INFO  PointsToPass Analyzing function io.spring.core.service.AuthorizationService.AuthorizationService. Complexity: 0. (Function 14 / 31)
+20:52:33,115 INFO  PointsToPass Analyzing function io.spring.core.user.User.getId. Complexity: 0. (Function 15 / 31)
+20:52:33,116 INFO  PointsToPass Analyzing function io.spring.graphql.ArticleMutation.ArticleMutation. Complexity: 0. (Function 16 / 31)
+20:52:33,116 INFO  PointsToPass Analyzing function io.spring.graphql.types.CreateArticleInput.getBody. Complexity: 0. (Function 17 / 31)
+20:52:33,116 INFO  PointsToPass Analyzing function io.spring.graphql.types.CreateArticleInput.getDescription. Complexity: 0. (Function 18 / 31)
+20:52:33,116 INFO  PointsToPass Analyzing function io.spring.graphql.types.CreateArticleInput.getTagList. Complexity: 0. (Function 19 / 31)
+20:52:33,116 INFO  PointsToPass Analyzing function io.spring.graphql.types.CreateArticleInput.getTitle. Complexity: 0. (Function 20 / 31)
+20:52:33,116 INFO  PointsToPass Analyzing function io.spring.graphql.types.UpdateArticleInput.getBody. Complexity: 0. (Function 21 / 31)
+20:52:33,117 INFO  PointsToPass Analyzing function io.spring.graphql.types.UpdateArticleInput.getDescription. Complexity: 0. (Function 22 / 31)
+20:52:33,117 INFO  PointsToPass Analyzing function io.spring.graphql.types.UpdateArticleInput.getTitle. Complexity: 0. (Function 23 / 31)
+20:52:33,117 INFO  PointsToPass Analyzing function io.spring.core.service.AuthorizationService.canWriteArticle. Complexity: 0. (Function 24 / 31)
+20:52:33,131 INFO  PointsToPass Analyzing function io.spring.core.service.AuthorizationService.canWriteComment. Complexity: 0. (Function 25 / 31)
+20:52:33,136 INFO  PointsToPass Analyzing function io.spring.graphql.ArticleMutation.. Complexity: 0. (Function 26 / 31)
+20:52:33,137 INFO  PointsToPass Analyzing function io.spring.graphql.ArticleMutation.createArticle. Complexity: 0. (Function 27 / 31)
+20:52:33,146 INFO  PointsToPass Analyzing function io.spring.graphql.ArticleMutation.deleteArticle. Complexity: 1. (Function 28 / 31)
+20:52:33,151 INFO  PointsToPass Analyzing function io.spring.graphql.ArticleMutation.favoriteArticle. Complexity: 0. (Function 29 / 31)
+20:52:33,156 INFO  PointsToPass Analyzing function io.spring.graphql.ArticleMutation.unfavoriteArticle. Complexity: 0. (Function 30 / 31)
+20:52:33,159 INFO  PointsToPass Analyzing function io.spring.graphql.ArticleMutation.updateArticle. Complexity: 1. (Function 31 / 31)
+20:52:33,166 INFO  PointsToPass Analyzing function io.spring.core.service.AuthorizationService.AuthorizationService. Complexity: 0. (Function 34 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.user.User.getId. Complexity: 0. (Function 35 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.article.Article.getUserId. Complexity: 0. (Function 36 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.article.Article.getId. Complexity: 0. (Function 37 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.article.ArticleRepository.findBySlug. Complexity: 0. (Function 38 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.article.ArticleRepository.remove. Complexity: 0. (Function 39 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.comment.Comment.getUserId. Complexity: 0. (Function 40 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.favorite.ArticleFavoriteRepository.save. Complexity: 0. (Function 41 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.favorite.ArticleFavoriteRepository.find. Complexity: 0. (Function 42 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.favorite.ArticleFavoriteRepository.remove. Complexity: 0. (Function 43 / 31)
+20:52:33,167 INFO  PointsToPass Analyzing function io.spring.core.favorite.ArticleFavorite.ArticleFavorite. Complexity: 0. (Function 44 / 31)
+20:52:33,169 INFO  PointsToPass Analyzing function io.spring.graphql.ArticleMutation.ArticleMutation. Complexity: 0. (Function 50 / 31)
+20:52:33,170 INFO  PointsToPass Analyzing function io.spring.graphql.types.CreateArticleInput.getTitle. Complexity: 0. (Function 51 / 31)
+20:52:33,170 INFO  PointsToPass Analyzing function io.spring.graphql.types.CreateArticleInput.getDescription. Complexity: 0. (Function 52 / 31)
+20:52:33,170 INFO  PointsToPass Analyzing function io.spring.graphql.types.CreateArticleInput.getBody. Complexity: 0. (Function 53 / 31)
+20:52:33,170 INFO  PointsToPass Analyzing function io.spring.graphql.types.CreateArticleInput.getTagList. Complexity: 0. (Function 54 / 31)
+20:52:33,170 INFO  PointsToPass Analyzing function io.spring.graphql.types.UpdateArticleInput.getTitle. Complexity: 0. (Function 55 / 31)
+20:52:33,170 INFO  PointsToPass Analyzing function io.spring.graphql.types.UpdateArticleInput.getBody. Complexity: 0. (Function 56 / 31)
+20:52:33,170 INFO  PointsToPass Analyzing function io.spring.graphql.types.UpdateArticleInput.getDescription. Complexity: 0. (Function 57 / 31)
+20:52:33,170 INFO  PointsToPass Analyzing function io.spring.application.article.ArticleCommandService.createArticle. Complexity: 0. (Function 58 / 31)
+20:52:33,170 INFO  PointsToPass Analyzing function io.spring.application.article.ArticleCommandService.updateArticle. Complexity: 0. (Function 59 / 31)
+20:52:33,171 INFO  PointsToPass Analyzing function io.spring.application.article.UpdateArticleParam.UpdateArticleParam. Complexity: 0. (Function 60 / 31)
+20:52:33,171 INFO  PointsToPass Analyzing function io.spring.api.exception.NoAuthorizationException.NoAuthorizationException. Complexity: 0. (Function 61 / 31)
+20:52:33,171 INFO  MeasurementHolder PointsToPass: Executing Pass done in 83 ms
+20:52:33,171 INFO  MeasurementHolder LoadPersistedConcepts: Executing Pass
+20:52:33,256 INFO  MeasurementHolder LoadPersistedConcepts: Executing Pass done in 85 ms
+20:52:33,256 INFO  MeasurementHolder DynamicInvokeResolver: Executing Pass
+20:52:33,258 INFO  MeasurementHolder DynamicInvokeResolver: Executing Pass done in 1 ms
+20:52:33,258 INFO  MeasurementHolder TranslationManager: Translation into full graph done in 506 ms
+20:52:33,259 INFO  TranslationManager Translated 0 LoC in total (506,000ms / LoC)
+20:52:33,259 INFO  UcOdrl Benchmark: analyzed code in 0 s.
+
+--- CPG summary ---
+Build time: 0 s
+Components: 1
+  - application (2 translation units)
+Languages (1): JavaLanguage
+Translation units: 2
+Translated files: 2
+Functions: 31
+Records: 19
+Namespaces: 20
+--- LLM concepts ---
+Concepts: 8
+  - ArticleStore: Loads the article by its slug
+  - Authorization: Checks that the user is the author of the article
+  - ArticleStore: Saves the changed article
+  - ArticleStore: Loads the article by its slug
+  - ArticleStore: Loads the article by its slug
+  - ArticleStore: Loads the article by its slug
+  - Authorization: Checks that the user is the author of the article
+  - ArticleStore: Deletes the article
+Operations: 8
+  - Receive: Loads the article by its slug
+  - CheckUser: Checks that the user is the author of the article
+  - Store: Saves the changed article
+  - Receive: Loads the article by its slug
+  - Receive: Loads the article by its slug
+  - Receive: Loads the article by its slug
+  - CheckUser: Checks that the user is the author of the article
+  - Process: Deletes the article
+
+
+--- pc4-article-author ---
+PARSED rule: actions=[use] constraints=[user eq [author of the article]] target=http://example.com/ids/data/article
+PLAN permission[0].constraint[0] -> DOMINATING_GUARD CheckUser on sinks [use] | value=null | asset=http://example.com/ids/data/article
+    [trace] sinks labelled [ServeData, Send, Read, Distribute, Display, Store, Process] at lines [63, 112]; bound: 2, skipped: 0
+    [trace] sink at line 63: blockReached=true (a [CheckUser] node is reached), unblockedEnd=false, complete=true
+    [trace] guard calls before the sink: [UNKNOWN.canWriteArticle@59 ignored=false]
+    [trace] sink at line 112: blockReached=true (a [CheckUser] node is reached), unblockedEnd=false, complete=true
+    [trace] guard calls before the sink: [UNKNOWN.canWriteArticle@108 ignored=false]
+  SATISFIED  permission[0].constraint[0]: dominating_guard([CheckUser] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  ArticleMutation.java(63:9-65:98)  guard [CheckUser] precedes handover on all paths
+  SATISFIED  permission[0].constraint[0]: dominating_guard([CheckUser] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  ArticleMutation.java(112:5-112:39)  guard [CheckUser] precedes handover on all paths
+  POLICY VERDICT: SATISFIED
+
+BUILD SUCCESSFUL in 1s
+17 actionable tasks: 1 executed, 16 up-to-date

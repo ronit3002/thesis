@@ -8,4 +8,4 @@ examples/*/concepts/
 examples/*/policies/
 examples/*/manifest.tsv
 examples/javatest/
-DS_Store\n.kotlin/\n
+DS_Store\n.kotlin/\n.DS_Store

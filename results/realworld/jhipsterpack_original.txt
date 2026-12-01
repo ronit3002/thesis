@@ -1,0 +1,515 @@
+> Task :build-logic:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :build-logic:generateExternalPluginSpecBuilders UP-TO-DATE
+> Task :build-logic:extractPrecompiledScriptPluginPlugins UP-TO-DATE
+> Task :build-logic:compilePluginsBlocks UP-TO-DATE
+> Task :build-logic:generatePrecompiledScriptPluginAccessors UP-TO-DATE
+> Task :build-logic:generateScriptPluginAdapters UP-TO-DATE
+> Task :build-logic:compileKotlin UP-TO-DATE
+> Task :build-logic:compileJava NO-SOURCE
+> Task :build-logic:pluginDescriptors UP-TO-DATE
+> Task :build-logic:processResources UP-TO-DATE
+> Task :build-logic:classes UP-TO-DATE
+> Task :build-logic:jar UP-TO-DATE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :spotlessInternalRegisterDependencies UP-TO-DATE
+> Task :app:spotlessKotlin UP-TO-DATE
+> Task :app:spotlessKotlinApply UP-TO-DATE
+> Task :app:spotlessKotlinGradle UP-TO-DATE
+> Task :app:spotlessKotlinGradleApply UP-TO-DATE
+> Task :app:spotlessApply UP-TO-DATE
+> Task :app:compileKotlin UP-TO-DATE
+> Task :app:compileJava NO-SOURCE
+> Task :app:processResources UP-TO-DATE
+> Task :app:classes UP-TO-DATE
+
+> Task :app:run
+uc-odrl is starting... scanning: /Users/ronitsajnani/Desktop/thesis/examples/java/jhipsterpack/original
+20:52:36,211 INFO  ProjectBuilder Component 'application' rooted at /Users/ronitsajnani/Desktop/thesis/examples/java/jhipsterpack/original
+20:52:36,222 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaExternalTypeHierarchyResolver
+20:52:36,222 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaImportResolver
+20:52:36,222 INFO  TranslationConfiguration$Builder Registered an extra (frontend dependent) default dependency: class de.fraunhofer.aisec.cpg.passes.JavaExtraPass
+20:52:36,223 INFO  TranslationConfiguration$Builder Passes before enforcing order: [TypeHierarchyResolver, SymbolResolver, ImportResolver, DFGPass, DynamicInvokeResolver, EvaluationOrderGraphPass, TypeResolver, PointsToPass, ResolveCallAmbiguityPass, ResolveMemberAmbiguityPass, BasicBlockCollectorPass, SccPass, LoadPersistedConcepts, JavaExternalTypeHierarchyResolver, JavaImportResolver, JavaExtraPass]
+20:52:36,231 INFO  TranslationConfiguration$Builder The following mermaid graph represents the pass dependencies: 
+```mermaid
+flowchart TD;
+    subgraph FirstPassesSubgraph ["First Passes"];
+    end;
+    subgraph LastPassesSubgraph ["Last Passes"];
+    end;
+    FirstPassesSubgraph~~~NormalPassesSubgraph;
+    subgraph NormalPassesSubgraph ["Normal Passes"];
+        ControlFlowSensitiveDFGPass-.->DynamicInvokeResolver;
+        PointsToPass-.->DynamicInvokeResolver;
+        BasicBlockCollectorPass-.->SccPass;
+        ControlFlowSensitiveDFGPass-.->LoadPersistedConcepts;
+        TypeResolver-->TypeHierarchyResolver;
+        TypeResolver-->SymbolResolver;
+        TypeHierarchyResolver-->SymbolResolver;
+        EvaluationOrderGraphPass-->SymbolResolver;
+        ImportResolver-->SymbolResolver;
+        SymbolResolver-->DFGPass;
+        NonLocalVariablesIdentificationPass-->DFGPass;
+        SymbolResolver-->DynamicInvokeResolver;
+        DFGPass-->DynamicInvokeResolver;
+        ImportResolver-->TypeResolver;
+        SymbolResolver-->PointsToPass;
+        EvaluationOrderGraphPass-->PointsToPass;
+        DFGPass-->PointsToPass;
+        TypeResolver-->ResolveCallAmbiguityPass;
+        ImportResolver-->ResolveMemberAmbiguityPass;
+        EvaluationOrderGraphPass-->BasicBlockCollectorPass;
+        EvaluationOrderGraphPass-->SccPass;
+        DFGPass-->LoadPersistedConcepts;
+        TypeHierarchyResolver-->JavaExternalTypeHierarchyResolver;
+        TypeHierarchyResolver-->JavaImportResolver;
+        TypeResolver-->JavaExtraPass;
+        ResolveCallAmbiguityPass-.->EvaluationOrderGraphPass;
+        ResolveMemberAmbiguityPass-.->EvaluationOrderGraphPass;
+        ResolveMemberAmbiguityPass-.->ResolveCallAmbiguityPass;
+        LoadPersistedConcepts-.->ConceptPass;
+        JavaExternalTypeHierarchyResolver-.->JavaImportResolver;
+        JavaExtraPass-.->SymbolResolver;
+    end;
+    NormalPassesSubgraph~~~LastPassesSubgraph;
+```
+20:52:36,231 INFO  PassOrderingHelper Passes after enforcing order: [[ImportResolver], [TypeResolver, ResolveMemberAmbiguityPass], [TypeHierarchyResolver, ResolveCallAmbiguityPass, JavaExtraPass], [EvaluationOrderGraphPass, JavaExternalTypeHierarchyResolver], [SymbolResolver, BasicBlockCollectorPass, JavaImportResolver], [NonLocalVariablesIdentificationPass, SccPass], [DFGPass], [PointsToPass, LoadPersistedConcepts], [DynamicInvokeResolver]]
+20:52:36,242 INFO  MeasurementHolder TranslationManager: Translation into full graph
+20:52:36,243 INFO  MeasurementHolder TranslationManager: Executing Language Frontend
+20:52:36,246 INFO  TranslationManager Parsing /Users/ronitsajnani/Desktop/thesis/examples/java/jhipsterpack/original/UserService.java
+20:52:36,261 INFO  JavaLanguageFrontend Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/jhipsterpack/original
+20:52:36,283 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file
+20:52:36,341 INFO  MeasurementHolder JavaLanguageFrontend: Parsing source file done in 55 ms
+20:52:36,341 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG
+20:52:36,434 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,447 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,458 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,468 ERROR Handler UserService.java:85:21: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,469 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,478 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,497 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,514 ERROR Handler UserService.java:124:75: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,533 ERROR Handler UserService.java:165:22: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,533 ERROR Handler UserService.java:166:25: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,534 ERROR Handler UserService.java:167:22: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,542 ERROR Handler UserService.java:185:21: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,542 ERROR Handler UserService.java:186:18: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,542 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,552 ERROR Handler UserService.java:203:26: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,552 ERROR Handler UserService.java:204:29: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,552 ERROR Handler UserService.java:205:26: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,552 ERROR Handler UserService.java:206:30: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,557 ERROR Handler UserService.java:212:18: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,558 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,562 ERROR Handler UserService.java:234:22: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,563 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,569 ERROR Handler UserService.java:252:22: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,569 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,575 ERROR Handler UserService.java:267:53: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,576 ERROR Handler UserService.java:272:82: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,577 ERROR Handler UserService.java:282:60: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,579 WARN  JavaLanguageFrontend Unable to resolve type for 
+20:52:36,582 ERROR Handler UserService.java:307:59: Parsing of type class com.github.javaparser.ast.expr.MethodReferenceExpr is not supported (yet)
+20:52:36,596 INFO  MeasurementHolder JavaLanguageFrontend: Transform to CPG done in 254 ms
+20:52:36,597 INFO  MeasurementHolder TranslationManager: Executing Language Frontend done in 353 ms
+20:52:36,597 INFO  MeasurementHolder ImportResolver: Executing Pass
+20:52:36,605 WARN  ScopeManager unknown: Could not find the scope java needed to resolve java.lang
+20:52:36,613 INFO  MeasurementHolder ImportResolver: Executing Pass done in 15 ms
+20:52:36,613 INFO  MeasurementHolder TypeResolver: Executing Pass
+20:52:36,614 WARN  ScopeManager unknown: Could not find the scope org.slf4j needed to resolve org.slf4j.Logger
+20:52:36,614 WARN  ScopeManager unknown: Could not find the scope org.slf4j needed to resolve org.slf4j.Logger
+20:52:36,615 WARN  ScopeManager unknown: Could not find the scope org needed to resolve org.slf4j
+20:52:36,615 WARN  ScopeManager unknown: Could not find the scope io.github.jhipster.sample.repository needed to resolve io.github.jhipster.sample.repository.UserRepository
+20:52:36,615 WARN  ScopeManager unknown: Could not find the scope io.github.jhipster.sample.repository needed to resolve io.github.jhipster.sample.repository.UserRepository
+20:52:36,615 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.crypto.password needed to resolve org.springframework.security.crypto.password.PasswordEncoder
+20:52:36,615 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.crypto.password needed to resolve org.springframework.security.crypto.password.PasswordEncoder
+20:52:36,615 WARN  ScopeManager unknown: Could not find the scope org.springframework.security.crypto needed to resolve org.springframework.security.crypto.password
+20:52:36,615 WARN  ScopeManager unknown: Could not find the scope org.springframework.security needed to resolve org.springframework.security.crypto
+20:52:36,616 WARN  ScopeManager unknown: Could not find the scope org.springframework needed to resolve org.springframework.security
+20:52:36,616 WARN  ScopeManager unknown: Could not find the scope org.springframework.cache needed to resolve org.springframework.cache.CacheManager
+20:52:36,616 WARN  ScopeManager unknown: Could not find the scope org.springframework.cache needed to resolve org.springframework.cache.CacheManager
+20:52:36,617 WARN  ScopeManager unknown: Could not find the scope java.time needed to resolve java.time.Instant
+20:52:36,617 WARN  ScopeManager unknown: Could not find the scope java.time needed to resolve java.time.Instant
+20:52:36,617 WARN  ScopeManager unknown: Could not find the scope java.time.temporal needed to resolve java.time.temporal.ChronoUnit
+20:52:36,617 WARN  ScopeManager unknown: Could not find the scope java.time.temporal needed to resolve java.time.temporal.ChronoUnit
+20:52:36,618 WARN  ScopeManager unknown: Could not find the scope io.github.jhipster.sample.service.dto needed to resolve io.github.jhipster.sample.service.dto.AdminUserDTO
+20:52:36,618 WARN  ScopeManager unknown: Could not find the scope io.github.jhipster.sample.service.dto needed to resolve io.github.jhipster.sample.service.dto.AdminUserDTO
+20:52:36,618 WARN  ScopeManager unknown: Could not find the scope io.github.jhipster.sample.domain needed to resolve io.github.jhipster.sample.domain.User
+20:52:36,618 WARN  ScopeManager unknown: Could not find the scope io.github.jhipster.sample.domain needed to resolve io.github.jhipster.sample.domain.User
+20:52:36,620 WARN  ScopeManager unknown: Could not find the scope java.util needed to resolve java.util.HashSet
+20:52:36,620 WARN  ScopeManager unknown: Could not find the scope java.util needed to resolve java.util.HashSet
+20:52:36,621 WARN  ScopeManager unknown: Could not find the scope java.util.stream.Collector<T, ?, java.util needed to resolve java.util.stream.Collector<T, ?, java.util.Set<T>>
+20:52:36,621 WARN  ScopeManager unknown: Could not find the scope java.util.stream.Collector<T, ?, java.util needed to resolve java.util.stream.Collector<T, ?, java.util.Set<T>>
+20:52:36,621 WARN  ScopeManager unknown: Could not find the scope java.util.stream.Collector<T, ?, java needed to resolve java.util.stream.Collector<T, ?, java.util
+20:52:36,621 WARN  ScopeManager unknown: Could not find the scope java.util.stream needed to resolve java.util.stream.Collector<T, ?, java
+20:52:36,624 WARN  ScopeManager unknown: Could not find the scope org.springframework.data.domain needed to resolve org.springframework.data.domain.Pageable
+20:52:36,624 WARN  ScopeManager unknown: Could not find the scope org.springframework.data.domain needed to resolve org.springframework.data.domain.Pageable
+20:52:36,624 WARN  ScopeManager unknown: Could not find the scope org.springframework.data needed to resolve org.springframework.data.domain
+20:52:36,625 WARN  ScopeManager unknown: Could not find the scope java.util.List<java.lang needed to resolve java.util.List<java.lang.String>
+20:52:36,625 WARN  ScopeManager unknown: Could not find the scope java.util.List<java.lang needed to resolve java.util.List<java.lang.String>
+20:52:36,625 WARN  ScopeManager unknown: Could not find the scope java.util.List<java needed to resolve java.util.List<java.lang
+20:52:36,626 INFO  MeasurementHolder TypeResolver: Executing Pass done in 13 ms
+20:52:36,627 INFO  MeasurementHolder ResolveMemberAmbiguityPass: Executing Pass
+20:52:36,634 INFO  MeasurementHolder ResolveMemberAmbiguityPass: Executing Pass done in 7 ms
+20:52:36,634 INFO  MeasurementHolder TypeHierarchyResolver: Executing Pass
+20:52:36,639 INFO  MeasurementHolder TypeHierarchyResolver: Executing Pass done in 4 ms
+20:52:36,639 INFO  MeasurementHolder ResolveCallAmbiguityPass: Executing Pass
+20:52:36,639 INFO  MeasurementHolder ResolveCallAmbiguityPass: Executing Pass done in 0 ms
+20:52:36,639 INFO  MeasurementHolder JavaExtraPass: Executing Pass
+20:52:36,646 INFO  MeasurementHolder JavaExtraPass: Executing Pass done in 6 ms
+20:52:36,646 INFO  MeasurementHolder EvaluationOrderGraphPass: Executing Pass
+20:52:36,649 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,650 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,650 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,650 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,650 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,650 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,650 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,651 INFO  EvaluationOrderGraphPass Parsing of type class de.fraunhofer.aisec.cpg.graph.expressions.ProblemExpression is not supported (yet)
+20:52:36,655 INFO  MeasurementHolder EvaluationOrderGraphPass: Executing Pass done in 9 ms
+20:52:36,655 INFO  MeasurementHolder JavaExternalTypeHierarchyResolver: Executing Pass
+20:52:36,656 INFO  JavaExternalTypeHierarchyResolver Source file root used for type solver: /Users/ronitsajnani/Desktop/thesis/examples/java/jhipsterpack/original
+20:52:36,666 INFO  MeasurementHolder JavaExternalTypeHierarchyResolver: Executing Pass done in 11 ms
+20:52:36,666 INFO  MeasurementHolder SymbolResolver: Executing Pass
+20:52:36,673 WARN  SymbolResolver UserService.java:34:63: Did not find a declaration for class
+20:52:36,673 WARN  SymbolResolver UserService.java:34:39: Cannot resolve call to UNKNOWN.getLogger because the base type is unknown
+20:52:36,678 ERROR Inference UserService.java:58:16: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,679 ERROR Inference UserService.java:70:16: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,679 WARN  SymbolResolver UserService.java:70:16: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,679 ERROR Inference UserService.java:83:16: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,679 WARN  SymbolResolver UserService.java:83:16: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,680 ERROR Inference UserService.java:95:39: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,680 ERROR Inference UserService.java:95:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,680 ERROR Inference UserService.java:101:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,681 ERROR Inference UserService.java:109:26: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,682 ERROR Inference UserService.java:115:30: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,683 WARN  SymbolResolver UserService.java:122:34: Cannot resolve call to UNKNOWN.generateActivationKey because the base type is unknown
+20:52:36,684 ERROR Inference UserService.java:124:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,685 ERROR Inference UserService.java:144:23: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,689 ERROR Inference UserService.java:148:27: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,689 WARN  SymbolResolver UserService.java:156:59: Cannot resolve call to UNKNOWN.generatePassword because the base type is unknown
+20:52:36,690 WARN  SymbolResolver UserService.java:158:26: Cannot resolve call to UNKNOWN.generateResetKey because the base type is unknown
+20:52:36,690 WARN  SymbolResolver UserService.java:159:27: Cannot resolve call to UNKNOWN.now because the base type is unknown
+20:52:36,690 ERROR Inference UserService.java:162:42: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,690 WARN  SymbolResolver UserService.java:162:42: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,690 WARN  SymbolResolver UserService.java:162:42: Cannot resolve call to UNKNOWN.filter because the base type is unknown
+20:52:36,690 WARN  SymbolResolver UserService.java:162:42: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,691 WARN  SymbolResolver UserService.java:168:26: Cannot resolve call to UNKNOWN.toSet because the base type is unknown
+20:52:36,691 WARN  SymbolResolver UserService.java:162:42: Cannot resolve call to UNKNOWN.collect because the base type is unknown
+20:52:36,692 WARN  SymbolResolver UserService.java:184:16: Cannot resolve call to UNKNOWN.of because the base type is unknown
+20:52:36,692 WARN  SymbolResolver UserService.java:184:16: Cannot resolve call to UNKNOWN.filter because the base type is unknown
+20:52:36,692 WARN  SymbolResolver UserService.java:184:16: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,692 WARN  SymbolResolver UserService.java:184:16: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,692 WARN  SymbolResolver UserService.java:184:16: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,692 ERROR Inference UserService.java:216:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,692 WARN  SymbolResolver UserService.java:233:9: Cannot resolve call to UNKNOWN.getCurrentUserLogin because the base type is unknown
+20:52:36,692 WARN  SymbolResolver UserService.java:233:9: Cannot resolve call to UNKNOWN.flatMap because the base type is unknown
+20:52:36,692 WARN  SymbolResolver UserService.java:233:9: Cannot resolve call to UNKNOWN.ifPresent because the base type is unknown
+20:52:36,693 WARN  SymbolResolver UserService.java:251:9: Cannot resolve call to UNKNOWN.getCurrentUserLogin because the base type is unknown
+20:52:36,693 WARN  SymbolResolver UserService.java:251:9: Cannot resolve call to UNKNOWN.flatMap because the base type is unknown
+20:52:36,693 WARN  SymbolResolver UserService.java:251:9: Cannot resolve call to UNKNOWN.ifPresent because the base type is unknown
+20:52:36,693 ERROR Inference UserService.java:267:16: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,693 ERROR Inference UserService.java:272:16: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,693 WARN  SymbolResolver UserService.java:282:16: Cannot resolve call to UNKNOWN.getCurrentUserLogin because the base type is unknown
+20:52:36,693 WARN  SymbolResolver UserService.java:282:16: Cannot resolve call to UNKNOWN.flatMap because the base type is unknown
+20:52:36,694 WARN  SymbolResolver UserService.java:293:85: Cannot resolve call to UNKNOWN.now because the base type is unknown
+20:52:36,694 ERROR Inference UserService.java:292:9: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,694 ERROR Inference UserService.java:307:16: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,694 WARN  SymbolResolver UserService.java:307:16: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,694 WARN  SymbolResolver UserService.java:307:16: Cannot resolve call to UNKNOWN.toList because the base type is unknown
+20:52:36,695 WARN  SymbolResolver UserService.java:311:9: Cannot resolve call to UNKNOWN.requireNonNull because the base type is unknown
+20:52:36,695 WARN  SymbolResolver UserService.java:311:9: Cannot resolve call to UNKNOWN.evictIfPresent because the base type is unknown
+20:52:36,695 WARN  SymbolResolver UserService.java:313:13: Cannot resolve call to UNKNOWN.requireNonNull because the base type is unknown
+20:52:36,695 WARN  SymbolResolver UserService.java:313:13: Cannot resolve call to UNKNOWN.evictIfPresent because the base type is unknown
+20:52:36,697 WARN  SymbolResolver UserService.java:72:57: Cannot resolve call to UNKNOWN.now because the base type is unknown
+20:52:36,697 ERROR Inference UserService.java:72:29: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,697 WARN  SymbolResolver UserService.java:87:34: Cannot resolve call to UNKNOWN.generateResetKey because the base type is unknown
+20:52:36,697 WARN  SymbolResolver UserService.java:88:35: Cannot resolve call to UNKNOWN.now because the base type is unknown
+20:52:36,698 ERROR Inference UserService.java:189:31: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,698 ERROR Inference UserService.java:193:35: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,700 ERROR Inference UserService.java:200:17: Trying to infer a record declaration of a non-object type. Not sure what to do? Should we change the type?
+20:52:36,700 WARN  SymbolResolver UserService.java:200:17: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,700 WARN  SymbolResolver UserService.java:200:17: Cannot resolve call to UNKNOWN.filter because the base type is unknown
+20:52:36,700 WARN  SymbolResolver UserService.java:200:17: Cannot resolve call to UNKNOWN.map because the base type is unknown
+20:52:36,700 WARN  SymbolResolver UserService.java:200:17: Cannot resolve call to UNKNOWN.forEach because the base type is unknown
+20:52:36,701 WARN  ScopeManager UserService.java:239:35: Could not find the scope java.lang.String needed to resolve java.lang.String.toLowerCase
+20:52:36,701 WARN  ScopeManager UserService.java:239:35: Could not find the scope java.lang needed to resolve java.lang.String
+20:52:36,703 INFO  MeasurementHolder SymbolResolver: Executing Pass done in 36 ms
+20:52:36,703 INFO  MeasurementHolder BasicBlockCollectorPass: Executing Pass
+20:52:36,711 INFO  MeasurementHolder BasicBlockCollectorPass: Executing Pass done in 7 ms
+20:52:36,711 INFO  MeasurementHolder JavaImportResolver: Executing Pass
+20:52:36,713 INFO  MeasurementHolder JavaImportResolver: Executing Pass done in 1 ms
+20:52:36,713 INFO  MeasurementHolder NonLocalVariablesIdentificationPass: Executing Pass
+20:52:36,718 INFO  MeasurementHolder NonLocalVariablesIdentificationPass: Executing Pass done in 4 ms
+20:52:36,718 INFO  MeasurementHolder SccPass: Executing Pass
+20:52:36,724 INFO  MeasurementHolder SccPass: Executing Pass done in 6 ms
+20:52:36,725 INFO  MeasurementHolder DFGPass: Executing Pass
+20:52:36,725 INFO  DFGPass Function summaries database has 0 entries
+20:52:36,731 INFO  MeasurementHolder DFGPass: Executing Pass done in 6 ms
+20:52:36,731 INFO  MeasurementHolder PointsToPass: Executing Pass
+20:52:36,737 INFO  OrderingHelpersKt Ordering all functions according to their dependencies
+20:52:36,738 INFO  OrderingHelpersKt Ordered 113 functions
+20:52:36,746 INFO  PointsToPass Analyzing function .getAuthorities. Complexity: 0. (Function 1 / 113)
+20:52:36,756 INFO  PointsToPass Analyzing function .getLogin. Complexity: 0. (Function 2 / 113)
+20:52:36,756 INFO  PointsToPass Analyzing function .getPassword. Complexity: 0. (Function 3 / 113)
+20:52:36,756 INFO  PointsToPass Analyzing function .getResetDate. Complexity: 0. (Function 4 / 113)
+20:52:36,757 INFO  PointsToPass Analyzing function .setActivated. Complexity: 0. (Function 5 / 113)
+20:52:36,759 INFO  PointsToPass Analyzing function .setActivated. Complexity: 0. (Function 6 / 113)
+20:52:36,760 INFO  PointsToPass Analyzing function .setActivationKey. Complexity: 0. (Function 7 / 113)
+20:52:36,760 INFO  PointsToPass Analyzing function .setEmail. Complexity: 0. (Function 8 / 113)
+20:52:36,761 INFO  PointsToPass Analyzing function .setEmail. Complexity: 0. (Function 9 / 113)
+20:52:36,761 INFO  PointsToPass Analyzing function .setFirstName. Complexity: 0. (Function 10 / 113)
+20:52:36,761 INFO  PointsToPass Analyzing function .setFirstName. Complexity: 0. (Function 11 / 113)
+20:52:36,762 INFO  PointsToPass Analyzing function .setImageUrl. Complexity: 0. (Function 12 / 113)
+20:52:36,762 INFO  PointsToPass Analyzing function .setImageUrl. Complexity: 0. (Function 13 / 113)
+20:52:36,762 INFO  PointsToPass Analyzing function .setLangKey. Complexity: 0. (Function 14 / 113)
+20:52:36,763 INFO  PointsToPass Analyzing function .setLangKey. Complexity: 0. (Function 15 / 113)
+20:52:36,763 INFO  PointsToPass Analyzing function .setLastName. Complexity: 0. (Function 16 / 113)
+20:52:36,763 INFO  PointsToPass Analyzing function .setLastName. Complexity: 0. (Function 17 / 113)
+20:52:36,764 INFO  PointsToPass Analyzing function .setLogin. Complexity: 0. (Function 18 / 113)
+20:52:36,764 INFO  PointsToPass Analyzing function .setPassword. Complexity: 0. (Function 19 / 113)
+20:52:36,765 INFO  PointsToPass Analyzing function .setPassword. Complexity: 0. (Function 20 / 113)
+20:52:36,765 INFO  PointsToPass Analyzing function .setResetDate. Complexity: 0. (Function 21 / 113)
+20:52:36,765 INFO  PointsToPass Analyzing function .setResetDate. Complexity: 0. (Function 22 / 113)
+20:52:36,766 INFO  PointsToPass Analyzing function .setResetKey. Complexity: 0. (Function 23 / 113)
+20:52:36,766 INFO  PointsToPass Analyzing function .setResetKey. Complexity: 0. (Function 24 / 113)
+20:52:36,766 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.User. Complexity: 0. (Function 25 / 113)
+20:52:36,767 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.getEmail. Complexity: 0. (Function 26 / 113)
+20:52:36,767 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.getLogin. Complexity: 0. (Function 27 / 113)
+20:52:36,767 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.isActivated. Complexity: 0. (Function 28 / 113)
+20:52:36,767 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setActivated. Complexity: 0. (Function 29 / 113)
+20:52:36,767 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setActivationKey. Complexity: 0. (Function 30 / 113)
+20:52:36,768 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setAuthorities. Complexity: 0. (Function 31 / 113)
+20:52:36,768 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setEmail. Complexity: 0. (Function 32 / 113)
+20:52:36,768 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setFirstName. Complexity: 0. (Function 33 / 113)
+20:52:36,769 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setImageUrl. Complexity: 0. (Function 34 / 113)
+20:52:36,769 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setLangKey. Complexity: 0. (Function 35 / 113)
+20:52:36,769 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setLastName. Complexity: 0. (Function 36 / 113)
+20:52:36,770 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setLogin. Complexity: 0. (Function 37 / 113)
+20:52:36,770 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setPassword. Complexity: 0. (Function 38 / 113)
+20:52:36,771 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setResetDate. Complexity: 0. (Function 39 / 113)
+20:52:36,771 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setResetKey. Complexity: 0. (Function 40 / 113)
+20:52:36,771 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.AuthorityRepository.findAll. Complexity: 0. (Function 41 / 113)
+20:52:36,771 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.AuthorityRepository.findById. Complexity: 0. (Function 42 / 113)
+20:52:36,771 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.delete. Complexity: 0. (Function 43 / 113)
+20:52:36,772 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.delete. Complexity: 0. (Function 44 / 113)
+20:52:36,772 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findAll. Complexity: 0. (Function 45 / 113)
+20:52:36,772 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findAllByActivatedIsFalseAndActivationKeyIsNotNullAndCreatedDateBefore. Complexity: 0. (Function 46 / 113)
+20:52:36,772 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findAllByIdNotNullAndActivatedIsTrue. Complexity: 0. (Function 47 / 113)
+20:52:36,772 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findById. Complexity: 0. (Function 48 / 113)
+20:52:36,773 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByActivationKey. Complexity: 0. (Function 49 / 113)
+20:52:36,773 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByEmailIgnoreCase. Complexity: 0. (Function 50 / 113)
+20:52:36,773 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByEmailIgnoreCase. Complexity: 0. (Function 51 / 113)
+20:52:36,773 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByLogin. Complexity: 0. (Function 52 / 113)
+20:52:36,773 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByLogin. Complexity: 0. (Function 53 / 113)
+20:52:36,774 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByResetKey. Complexity: 0. (Function 54 / 113)
+20:52:36,774 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneWithAuthoritiesByLogin. Complexity: 0. (Function 55 / 113)
+20:52:36,774 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.flush. Complexity: 0. (Function 56 / 113)
+20:52:36,774 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.save. Complexity: 0. (Function 57 / 113)
+20:52:36,774 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.save. Complexity: 0. (Function 58 / 113)
+20:52:36,774 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.EmailAlreadyUsedException.EmailAlreadyUsedException. Complexity: 0. (Function 59 / 113)
+20:52:36,775 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.InvalidPasswordException.InvalidPasswordException. Complexity: 0. (Function 60 / 113)
+20:52:36,775 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.Set.clear. Complexity: 0. (Function 61 / 113)
+20:52:36,775 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.UserService. Complexity: 0. (Function 62 / 113)
+20:52:36,791 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.clearUserCaches. Complexity: 0. (Function 63 / 113)
+20:52:36,791 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.getUserWithAuthorities. Complexity: 0. (Function 64 / 113)
+20:52:36,797 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.removeNonActivatedUser. Complexity: 0. (Function 65 / 113)
+20:52:36,797 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UsernameAlreadyUsedException.UsernameAlreadyUsedException. Complexity: 0. (Function 66 / 113)
+20:52:36,797 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getAuthorities. Complexity: 0. (Function 67 / 113)
+20:52:36,797 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getEmail. Complexity: 0. (Function 68 / 113)
+20:52:36,797 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getFirstName. Complexity: 0. (Function 69 / 113)
+20:52:36,797 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getId. Complexity: 0. (Function 70 / 113)
+20:52:36,798 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getImageUrl. Complexity: 0. (Function 71 / 113)
+20:52:36,798 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getLangKey. Complexity: 0. (Function 72 / 113)
+20:52:36,798 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getLastName. Complexity: 0. (Function 73 / 113)
+20:52:36,798 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getLogin. Complexity: 0. (Function 74 / 113)
+20:52:36,798 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.isActivated. Complexity: 0. (Function 75 / 113)
+20:52:36,798 INFO  PointsToPass Analyzing function java.lang.String.toLowerCase. Complexity: 0. (Function 76 / 113)
+20:52:36,798 INFO  PointsToPass Analyzing function java.time.Instant.minus. Complexity: 0. (Function 77 / 113)
+20:52:36,798 INFO  PointsToPass Analyzing function java.util.HashSet.HashSet. Complexity: 0. (Function 78 / 113)
+20:52:36,799 INFO  PointsToPass Analyzing function org.slf4j.Logger.debug. Complexity: 0. (Function 79 / 113)
+20:52:36,799 INFO  PointsToPass Analyzing function org.slf4j.Logger.debug. Complexity: 0. (Function 80 / 113)
+20:52:36,799 INFO  PointsToPass Analyzing function org.slf4j.Logger.debug. Complexity: 0. (Function 81 / 113)
+20:52:36,799 INFO  PointsToPass Analyzing function org.slf4j.Logger.debug. Complexity: 0. (Function 82 / 113)
+20:52:36,799 INFO  PointsToPass Analyzing function org.springframework.cache.CacheManager.getCache. Complexity: 0. (Function 83 / 113)
+20:52:36,800 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.encode. Complexity: 0. (Function 84 / 113)
+20:52:36,800 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.encode. Complexity: 0. (Function 85 / 113)
+20:52:36,800 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.matches. Complexity: 0. (Function 86 / 113)
+20:52:36,800 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 0. (Function 87 / 113)
+20:52:36,819 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 1. (Function 88 / 113)
+20:52:36,824 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 0. (Function 89 / 113)
+20:52:36,826 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 1. (Function 90 / 113)
+20:52:36,828 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 1. (Function 91 / 113)
+20:52:36,834 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 0. (Function 92 / 113)
+20:52:36,837 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 1. (Function 93 / 113)
+20:52:36,843 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 0. (Function 94 / 113)
+20:52:36,846 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 0. (Function 95 / 113)
+20:52:36,849 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 1. (Function 96 / 113)
+20:52:36,861 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.. Complexity: 0. (Function 97 / 113)
+20:52:36,863 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.activateRegistration. Complexity: 0. (Function 98 / 113)
+20:52:36,865 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.changePassword. Complexity: 0. (Function 99 / 113)
+20:52:36,865 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.clearUserCaches. Complexity: 1. (Function 100 / 113)
+20:52:36,868 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.completePasswordReset. Complexity: 0. (Function 101 / 113)
+20:52:36,870 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.deleteUser. Complexity: 0. (Function 102 / 113)
+20:52:36,871 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.getAllManagedUsers. Complexity: 0. (Function 103 / 113)
+20:52:36,872 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.getAllPublicUsers. Complexity: 0. (Function 104 / 113)
+20:52:36,873 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.getAuthorities. Complexity: 0. (Function 105 / 113)
+20:52:36,873 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.getUserWithAuthoritiesByLogin. Complexity: 0. (Function 106 / 113)
+20:52:36,874 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.removeNotActivatedUsers. Complexity: 0. (Function 107 / 113)
+20:52:36,876 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.requestPasswordReset. Complexity: 0. (Function 108 / 113)
+20:52:36,876 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.updateUser. Complexity: 0. (Function 109 / 113)
+20:52:36,878 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.updateUser. Complexity: 0. (Function 110 / 113)
+20:52:36,879 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.createUser. Complexity: 4. (Function 111 / 113)
+20:52:36,894 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.registerUser. Complexity: 1. (Function 112 / 113)
+20:52:36,908 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.removeNonActivatedUser. Complexity: 1. (Function 113 / 113)
+20:52:36,910 INFO  PointsToPass Analyzing function .setActivated. Complexity: 0. (Function 114 / 113)
+20:52:36,910 INFO  PointsToPass Analyzing function .setActivationKey. Complexity: 0. (Function 115 / 113)
+20:52:36,910 INFO  PointsToPass Analyzing function .setPassword. Complexity: 0. (Function 116 / 113)
+20:52:36,910 INFO  PointsToPass Analyzing function .setResetKey. Complexity: 0. (Function 117 / 113)
+20:52:36,910 INFO  PointsToPass Analyzing function .setResetDate. Complexity: 0. (Function 118 / 113)
+20:52:36,910 INFO  PointsToPass Analyzing function .getResetDate. Complexity: 0. (Function 119 / 113)
+20:52:36,910 INFO  PointsToPass Analyzing function .setResetKey. Complexity: 0. (Function 120 / 113)
+20:52:36,910 INFO  PointsToPass Analyzing function .setResetDate. Complexity: 0. (Function 121 / 113)
+20:52:36,910 INFO  PointsToPass Analyzing function .setLogin. Complexity: 0. (Function 122 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setFirstName. Complexity: 0. (Function 123 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setLastName. Complexity: 0. (Function 124 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setEmail. Complexity: 0. (Function 125 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setImageUrl. Complexity: 0. (Function 126 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setActivated. Complexity: 0. (Function 127 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setLangKey. Complexity: 0. (Function 128 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .getAuthorities. Complexity: 0. (Function 129 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setFirstName. Complexity: 0. (Function 130 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setLastName. Complexity: 0. (Function 131 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setEmail. Complexity: 0. (Function 132 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setLangKey. Complexity: 0. (Function 133 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setImageUrl. Complexity: 0. (Function 134 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .getPassword. Complexity: 0. (Function 135 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .setPassword. Complexity: 0. (Function 136 / 113)
+20:52:36,911 INFO  PointsToPass Analyzing function .getLogin. Complexity: 0. (Function 137 / 113)
+20:52:36,913 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.clearUserCaches. Complexity: 0. (Function 155 / 113)
+20:52:36,913 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UserService.removeNonActivatedUser. Complexity: 0. (Function 156 / 113)
+20:52:36,913 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.UsernameAlreadyUsedException.UsernameAlreadyUsedException. Complexity: 0. (Function 158 / 113)
+20:52:36,913 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.EmailAlreadyUsedException.EmailAlreadyUsedException. Complexity: 0. (Function 159 / 113)
+20:52:36,913 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.Set.clear. Complexity: 0. (Function 160 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.InvalidPasswordException.InvalidPasswordException. Complexity: 0. (Function 161 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getLogin. Complexity: 0. (Function 162 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getEmail. Complexity: 0. (Function 163 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getFirstName. Complexity: 0. (Function 164 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getLastName. Complexity: 0. (Function 165 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getImageUrl. Complexity: 0. (Function 166 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getLangKey. Complexity: 0. (Function 167 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getAuthorities. Complexity: 0. (Function 168 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.getId. Complexity: 0. (Function 169 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.service.dto.AdminUserDTO.isActivated. Complexity: 0. (Function 170 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByActivationKey. Complexity: 0. (Function 171 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByResetKey. Complexity: 0. (Function 172 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByEmailIgnoreCase. Complexity: 0. (Function 173 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByLogin. Complexity: 0. (Function 174 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByEmailIgnoreCase. Complexity: 0. (Function 175 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.save. Complexity: 0. (Function 176 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.delete. Complexity: 0. (Function 177 / 113)
+20:52:36,914 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.flush. Complexity: 0. (Function 178 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findById. Complexity: 0. (Function 179 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneByLogin. Complexity: 0. (Function 180 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findAll. Complexity: 0. (Function 181 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findAllByIdNotNullAndActivatedIsTrue. Complexity: 0. (Function 182 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findOneWithAuthoritiesByLogin. Complexity: 0. (Function 183 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.findAllByActivatedIsFalseAndActivationKeyIsNotNullAndCreatedDateBefore. Complexity: 0. (Function 184 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.save. Complexity: 0. (Function 185 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.UserRepository.delete. Complexity: 0. (Function 186 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.AuthorityRepository.findById. Complexity: 0. (Function 187 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.repository.AuthorityRepository.findAll. Complexity: 0. (Function 188 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setLogin. Complexity: 0. (Function 189 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setPassword. Complexity: 0. (Function 190 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setFirstName. Complexity: 0. (Function 191 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setLastName. Complexity: 0. (Function 192 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setEmail. Complexity: 0. (Function 193 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setImageUrl. Complexity: 0. (Function 194 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setLangKey. Complexity: 0. (Function 195 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setActivated. Complexity: 0. (Function 196 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setActivationKey. Complexity: 0. (Function 197 / 113)
+20:52:36,915 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setAuthorities. Complexity: 0. (Function 198 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.isActivated. Complexity: 0. (Function 199 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setResetKey. Complexity: 0. (Function 200 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.setResetDate. Complexity: 0. (Function 201 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.getLogin. Complexity: 0. (Function 202 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.getEmail. Complexity: 0. (Function 203 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function io.github.jhipster.sample.domain.User.User. Complexity: 0. (Function 204 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function java.time.Instant.minus. Complexity: 0. (Function 205 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function java.util.HashSet.HashSet. Complexity: 0. (Function 206 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function java.lang.String.toLowerCase. Complexity: 0. (Function 207 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function org.slf4j.Logger.debug. Complexity: 0. (Function 208 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function org.slf4j.Logger.debug. Complexity: 0. (Function 209 / 113)
+20:52:36,916 INFO  PointsToPass Analyzing function org.slf4j.Logger.debug. Complexity: 0. (Function 210 / 113)
+20:52:36,917 INFO  PointsToPass Analyzing function org.slf4j.Logger.debug. Complexity: 0. (Function 211 / 113)
+20:52:36,917 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.encode. Complexity: 0. (Function 212 / 113)
+20:52:36,917 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.encode. Complexity: 0. (Function 213 / 113)
+20:52:36,917 INFO  PointsToPass Analyzing function org.springframework.security.crypto.password.PasswordEncoder.matches. Complexity: 0. (Function 214 / 113)
+20:52:36,917 INFO  PointsToPass Analyzing function org.springframework.cache.CacheManager.getCache. Complexity: 0. (Function 215 / 113)
+20:52:36,917 INFO  MeasurementHolder PointsToPass: Executing Pass done in 185 ms
+20:52:36,917 INFO  MeasurementHolder LoadPersistedConcepts: Executing Pass
+20:52:37,004 INFO  MeasurementHolder LoadPersistedConcepts: Executing Pass done in 86 ms
+20:52:37,004 INFO  MeasurementHolder DynamicInvokeResolver: Executing Pass
+20:52:37,006 INFO  MeasurementHolder DynamicInvokeResolver: Executing Pass done in 2 ms
+20:52:37,006 INFO  MeasurementHolder TranslationManager: Translation into full graph done in 762 ms
+20:52:37,007 INFO  TranslationManager Translated 0 LoC in total (762,000ms / LoC)
+20:52:37,007 INFO  UcOdrl Benchmark: analyzed code in 0 s.
+
+--- CPG summary ---
+Build time: 0 s
+Components: 1
+  - application (1 translation units)
+Languages (1): JavaLanguage
+Translation units: 1
+Translated files: 1
+Functions: 113
+Records: 26
+Namespaces: 28
+--- LLM concepts ---
+Concepts: 11
+  - UserStore: Sets the password on the user entity that is saved
+  - PasswordHashing: Hashes the password with the PasswordEncoder
+  - UserPassword: The clear-text password given to completePasswordReset
+  - PasswordHashing: Hashes the password with the PasswordEncoder
+  - UserStore: Sets the password on the user entity that is saved
+  - UserPassword: The clear-text password given to registerUser
+  - PasswordHashing: Hashes the password with the PasswordEncoder
+  - UserStore: Sets the password on the user entity that is saved
+  - PasswordHashing: Hashes the password with the PasswordEncoder
+  - UserStore: Sets the password on the user entity that is saved
+  - UserPassword: The clear-text password given to changePassword
+Operations: 11
+  - Store: Sets the password on the user entity that is saved
+  - Hash: Hashes the password with the PasswordEncoder
+  - Receive: The clear-text password given to completePasswordReset
+  - Hash: Hashes the password with the PasswordEncoder
+  - Store: Sets the password on the user entity that is saved
+  - Receive: The clear-text password given to registerUser
+  - Hash: Hashes the password with the PasswordEncoder
+  - Store: Sets the password on the user entity that is saved
+  - Hash: Hashes the password with the PasswordEncoder
+  - Store: Sets the password on the user entity that is saved
+  - Receive: The clear-text password given to changePassword
+
+
+--- pc-hash-password ---
+PARSED rule: actions=[use] constraints=[] target=http://example.com/ids/data/user-password
+PLAN permission[0].duty[0] -> PRECEDING_OP [Hash] on sinks [use] | value=null | asset=http://example.com/ids/data/user-password
+    [trace] sink at line 111: data argument ['encryptedPassword'], paths that reach [Hash]: 1, paths that do not: 0
+  NOT_APPLICABLE  permission[0].duty[0]: preceding_op([Hash] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UserService.java(74:17-74:71)  does not carry the protected asset http://example.com/ids/data/user-password
+  NOT_APPLICABLE  permission[0].duty[0]: preceding_op([Hash] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UserService.java(157:9-157:45)  does not carry the protected asset http://example.com/ids/data/user-password
+  NOT_APPLICABLE  permission[0].duty[0]: preceding_op([Hash] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UserService.java(259:17-259:53)  does not carry the protected asset http://example.com/ids/data/user-password
+  SATISFIED  permission[0].duty[0]: preceding_op([Hash] -> [ServeData, Send, Read, Distribute, Display, Store, Process])  UserService.java(111:9-111:48)  [Hash] applied before handover on all paths of the asset
+  POLICY VERDICT: SATISFIED
+
+BUILD SUCCESSFUL in 1s
+17 actionable tasks: 1 executed, 16 up-to-date

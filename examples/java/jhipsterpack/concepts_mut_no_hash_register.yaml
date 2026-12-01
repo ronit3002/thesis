@@ -17,7 +17,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/user-password"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/jhipsterpack/mut_no_hash_register/UserService.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/jhipsterpack/mut_no_hash_register/UserService.java"
       region: "68:49-68:67"
 
   - concept:
@@ -38,7 +38,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/user-password"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/jhipsterpack/mut_no_hash_register/UserService.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/jhipsterpack/mut_no_hash_register/UserService.java"
       region: "94:52-94:67"
 
   - concept:
@@ -59,7 +59,7 @@ concepts:
           properties: 
             asset: "http://example.com/ids/data/user-password"
     location:
-      file: "/Users/ronitsajnani/Desktop/thesis/examples/jhipsterpack/mut_no_hash_register/UserService.java"
+      file: "/Users/ronitsajnani/Desktop/thesis/examples/java/jhipsterpack/mut_no_hash_register/UserService.java"
       region: "250:65-250:83"
 
   - concept:
